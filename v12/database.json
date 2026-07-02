@@ -1,0 +1,103 @@
+{
+    "daily_data": {
+        "2026-05-23": {
+            "daily_values": {
+                "lv_production_value": 0,
+                "produced_qty_daily": 0,
+                "productivity_value": 0,
+                "schedule_average": 0,
+                "input_man_hours_msf": 0,
+                "input_man_hours_assy": 0,
+                "output_man_hours_msf": 0,
+                "output_man_hours_assy": 0
+            },
+            "monthly_totals": {
+                "auto_crimp_output": 0,
+                "semi_crimp_output": 0,
+                "soldering_output": 0,
+                "production_value_month": 0
+            },
+            "shift_breakdown": {
+                "auto_crimp": {
+                    "shift_a": 3000,
+                    "shift_b": 2000,
+                    "shift_c": 2000
+                },
+                "semi_crimp": {
+                    "shift_a": 0,
+                    "shift_b": 0,
+                    "shift_c": 0
+                },
+                "soldering": {
+                    "shift_a": 0,
+                    "shift_b": 0,
+                    "shift_c": 0
+                }
+            },
+            "cuts_averages": {
+                "auto_crimp_average": 2333.3333333333335,
+                "semi_crimp_average": 0,
+                "soldering_average": 0
+            },
+            "breakdown_time": {
+                "msf_plant_2": 0,
+                "msf_plant_7": 0,
+                "assembly_plant_2": 0,
+                "assembly_plant_7": 0,
+                "m_total_msf_p2": 0,
+                "m_total_msf_p7": 0,
+                "m_total_assembly_p2": 0,
+                "m_total_assembly_p7": 0,
+                "msf_p2_daily": 0,
+                "msf_p7_daily": 0,
+                "assembly_p2_daily": 0,
+                "assembly_p7_daily": 0
+            },
+            "head_count": {
+                "plant_2": 0,
+                "plant_7": 0
+            }
+        }
+    },
+    "trend_data": {},
+    "trend_chart_data": [
+        {
+            "date": "2026-05-23",
+            "lv_production_value": 0,
+            "produced_qty_daily": 0,
+            "input_man_hours_msf": 0,
+            "input_man_hours_assy": 0,
+            "output_man_hours_msf": 0,
+            "output_man_hours_assy": 0,
+            "auto_crimp_output": 0,
+            "semi_crimp_output": 0,
+            "soldering_output": 0,
+            "production_value_month": 0,
+            "msf_p2": 0,
+            "msf_p7": 0,
+            "assembly_p2": 0,
+            "assembly_p7": 0,
+            "msf_p2_daily": 0,
+            "msf_p7_daily": 0,
+            "assembly_p2_daily": 0,
+            "assembly_p7_daily": 0,
+            "auto_crimp_avg": 2333.3333333333335,
+            "semi_crimp_avg": 0,
+            "soldering_avg": 0,
+            "auto_crimp_a": 3000,
+            "auto_crimp_b": 2000,
+            "auto_crimp_c": 2000,
+            "semi_crimp_a": 0,
+            "semi_crimp_b": 0,
+            "semi_crimp_c": 0,
+            "soldering_a": 0,
+            "soldering_b": 0,
+            "soldering_c": 0,
+            "productivity_value": 0,
+            "schedule_average": 0,
+            "head_count_p2": 0,
+            "head_count_p7": 0
+        }
+    ],
+    "customer_daily_trend_data": {}
+}

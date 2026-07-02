@@ -1,0 +1,21 @@
+[
+    {
+        "start_time": "2026-04-08T14:24:00",
+        "end_time": "2026-04-08T14:26:00",
+        "total_hours": 0.03333333333333333,
+        "worker_name": "",
+        "shift": "B",
+        "machine_name": "AUM-001",
+        "fg_part_no": "N/A",
+        "cable_id": "N/A",
+        "reason": "Breakdown",
+        "t1_apl_no": "N/A",
+        "t2_apl_no": "N/A",
+        "t1_terminal_id": "N/A",
+        "t2_terminal_id": "N/A",
+        "t1_seal_1": "N/A",
+        "t2_seal_2": "N/A",
+        "status": "pending",
+        "received_at": "2026-04-08T15:28:59.848970"
+    }
+]

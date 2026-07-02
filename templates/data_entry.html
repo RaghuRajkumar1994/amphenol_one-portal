@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MIS_Data_ENTRY - MIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --sidebar-bg: #dcfce7;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-amber: #b45309;
+            --input-border: #cbd5e1;
+        }
+
+        body {
+            background: #f0fdf4;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.03);
+            min-height: 100vh;
+            z-index: 1000;
+            border-right: 1px solid #dcfce7;
+        }
+
+        .sidebar .nav-link {
+            color: #4b5563;
+            padding: 0.75rem 1.25rem;
+            margin: 0.3rem 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar .nav-link i {
+            font-size: 1.15rem;
+            width: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Colorful Icons System */
+        .icon-dashboard { color: #6366f1; }
+        .icon-reports { color: #10b981; }
+        .icon-forecast { color: #f59e0b; }
+        .icon-entry { color: #3b82f6; }
+        .icon-inventory { color: #06b6d4; }
+        .icon-prod { color: #f43f5e; }
+        .icon-quality { color: #8b5cf6; }
+        .icon-hr { color: #14b8a6; }
+        .icon-admin { color: #f97316; }
+
+        .sidebar .nav-link:hover i {
+            transform: scale(1.2) rotate(5deg);
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        .sidebar .nav-link:hover {
+            color: #111827 !important;
+            background: rgba(22, 101, 52, 0.08);
+            transform: translateX(10px) scale(1.02);
+        }
+
+        .sidebar .nav-link.active {
+            color: #ffffff !important;
+            background: var(--primary-blue);
+            font-weight: 600;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.5);
+        }
+
+        .sidebar .nav-link.active i { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)); }
+
+        .main-content { flex-grow: 1; }
+
+        /* Logo Alignment */
+        .brand-container {
+            letter-spacing: -1.5px;
+            line-height: 0.85;
+            cursor: pointer;
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+        }
+        .brand-amphenol {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        .brand-automotive {
+            color: var(--accent-amber);
+            font-weight: 700;
+            font-size: 0.55em;
+            padding-left: 3.95em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 0.1em;
+        }
+
+        .spreadsheet-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .table-responsive {
+            max-height: 75vh;
+            overflow: auto;
+            position: relative;
+            border-radius: 8px;
+        }
+        
+        .table {
+            border-collapse: separate !important;
+            border-spacing: 0;
+        }
+
+        .table thead th {
+            position: sticky;
+            top: 0;
+            background: #f1f5f9 !important;
+            z-index: 100; /* Increased to stay above body sticky columns during vertical scroll */
+            box-shadow: inset 0 -1px 0 var(--border-color);
+            color: var(--text-muted) !important;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border-color) !important;
+        }
+
+        .sticky-col {
+            position: sticky;
+            left: 0;
+            background-color: #ffffff !important;
+            z-index: 90; /* Higher than scrolling day cells but lower than header */
+            box-shadow: inset -1px 0 0 var(--border-color);
+            width: 50px; min-width: 50px;
+        }
+        .sticky-col-2 { left: 50px; width: 200px; min-width: 200px; z-index: 91; background-color: #ffffff !important; }
+        .sticky-col-3 { left: 250px; width: 180px; min-width: 180px; z-index: 92; background-color: #ffffff !important; }
+        .sticky-col-4 { left: 430px; width: 150px; min-width: 150px; z-index: 93; background-color: #ffffff !important; box-shadow: inset -1px 0 0 var(--border-color); }
+
+        /* Add shadow effect to the edge of the frozen column block when columns are frozen */
+        .table:not(.columns-unfrozen) .sticky-col-4,
+        .table:not(.columns-unfrozen) .sticky-f-col-6 {
+            box-shadow: 8px 0 15px -5px rgba(0,0,0,0.2), inset -1px 0 0 var(--border-color) !important;
+        }
+
+        /* Data Entry Table Scaling for Large Screens - Placed here to ensure overrides work */
+        @media (min-width: 1800px) {
+            .spreadsheet-container {
+                max-width: 100%;
+                padding: 2rem;
+            }
+            .day-input { width: 100px; padding: 10px; font-size: 1rem; }
+            .sticky-col { width: 60px; min-width: 60px; }
+            .sticky-col-2 { left: 60px; width: 240px; min-width: 240px; }
+            .sticky-col-3 { left: 300px; width: 180px; min-width: 180px; }
+            .sticky-col-4 { left: 480px; width: 180px; min-width: 180px; }
+        }
+
+        /* Ensure header cells stay above body sticky cells */
+        .table thead th.sticky-col { z-index: 110 !important; }
+        .table thead th.sticky-col-2 { z-index: 111 !important; }
+        .table thead th.sticky-col-3 { z-index: 112 !important; }
+        .table thead th.sticky-col-4 { z-index: 113 !important; }
+
+        /* Floating Totals on the right */
+        .sticky-total { position: sticky !important; right: 0; z-index: 94 !important; background-color: #f8fafc !important; box-shadow: inset 1px 0 0 var(--border-color); }
+        .table thead th.sticky-total { z-index: 120 !important; background-color: var(--primary-blue) !important; color: white !important; }
+
+        /* Column Freezing Toggle Logic */
+        .columns-unfrozen .sticky-col,
+        .columns-unfrozen .sticky-col-2,
+        .columns-unfrozen .sticky-col-3,
+        .columns-unfrozen .sticky-col-4,
+        .columns-unfrozen .sticky-total,
+        .columns-unfrozen .sticky-budget,
+        .columns-unfrozen .sticky-f-col-1,
+        .columns-unfrozen .sticky-f-col-2,
+        .columns-unfrozen .sticky-f-col-3,
+        .columns-unfrozen .sticky-f-col-4,
+        .columns-unfrozen .sticky-f-col-5,
+        .columns-unfrozen .sticky-f-col-6 {
+            position: static !important;
+            box-shadow: none !important;
+        }
+
+        /* Forecast Specific Sticky Columns */
+        .sticky-f-col-1 { left: 0; width: 50px; z-index: 90; }
+        .sticky-f-col-2 { left: 50px; width: 120px; z-index: 91; }
+        .sticky-f-col-3 { left: 170px; width: 200px; z-index: 92; }
+        .sticky-f-col-4 { left: 370px; width: 120px; z-index: 93; }
+        .sticky-f-col-5 { left: 490px; width: 100px; z-index: 94; }
+        .sticky-f-col-6 { left: 590px; width: 120px; z-index: 95; }
+
+        .sticky-budget {
+            position: sticky;
+            right: 100px;
+            background-color: #f8fafc !important;
+            z-index: 94;
+            box-shadow: inset 1px 0 0 var(--border-color);
+            min-width: 100px;
+            font-weight: 700;
+        }
+
+        .day-input {
+            width: 80px;
+            text-align: center;
+            border: 1px solid var(--input-border);
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        /* Ensure Day columns respect the hide/show logic */
+        .day-column.d-none { display: none !important; }
+
+        .day-input:hover { border-color: var(--primary-blue); background-color: #f8fafc; }
+        .day-input:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            background-color: #ffffff;
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .staff-input {
+            border: 1px solid var(--input-border);
+            font-weight: 600;
+            color: #111827;
+            background: #ffffff;
+            border-radius: 6px;
+        }
+
+        input[readonly] { background-color: #f1f5f9 !important; cursor: not-allowed; }
+
+        .percent-invalid {
+            border-color: #dc2626 !important;
+            background-color: #fef2f2 !important;
+            color: #b91c1c !important;
+        }
+
+        .row-total {
+            font-weight: 700;
+            color: var(--primary-blue);
+            min-width: 100px;
+        }
+
+        .dept-toggle {
+            background: #e2e8f0;
+            padding: 4px;
+            border-radius: 14px;
+            display: inline-flex;
+            gap: 4px;
+        }
+        .dept-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #64748b;
+            transition: all 0.2s ease;
+        }
+        
+        .dept-btn.active {
+            color: #ffffff !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dept-btn.btn-lv.active {
+            background: var(--primary-blue);
+        }
+
+        .dept-btn.btn-ev.active {
+            background: #f59e0b; /* Amber color for EV */
+        }
+
+        tbody tr:hover td {
+            background-color: #f8fafc !important;
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:focus-within td {
+            background-color: #eff6ff !important; /* Soft blue tint */
+            transition: background-color 0.2s ease;
+        }
+
+        .day-column.today-highlight-header {
+            background-color: var(--primary-blue) !important;
+            color: #ffffff !important;
+        }
+        .day-column.today-highlight-cell {
+            background-color: #f0f9ff !important; /* Soft tint for the whole column */
+        }
+
+        /* Manual Row Hiding System */
+        tr.manual-hidden { display: none !important; }
+        .row-hide-btn { 
+            opacity: 0.2; 
+            transition: all 0.2s ease; 
+            cursor: pointer; 
+        }
+        tr:hover .row-hide-btn { opacity: 1; }
+
+        /* Manual Column Hiding */
+        .day-column.column-hidden { display: none !important; }
+        .col-hide-btn { 
+            opacity: 0.3; 
+            transition: all 0.2s ease; 
+            cursor: pointer; 
+            font-size: 0.7rem;
+        }
+        th:hover .col-hide-btn { opacity: 1; }
+        
+        .table th, .table td {
+            color: #1e293b !important;
+            font-weight: 500;
+        }
+        .fw-bold { color: #000000 !important; font-weight: 700 !important; }
+
+        /* Hide the day-toggle button as requested */
+        .is-dirty {
+            background-color: #fffbeb !important; /* Light amber background */
+            border-color: #f59e0b !important;    /* Amber border */
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        #btnToggleDays { display: none; }
+
+        .navbar {
+            background: #ffffff !important;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        /* Classy Upload UI Styles */
+        .upload-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: 20px;
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+            background: #f8fafc;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+        .upload-zone:hover {
+            border-color: var(--primary-blue);
+            background: #f0f7ff;
+            transform: translateY(-2px);
+        }
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.25rem;
+            opacity: 0.8;
+        }
+        .file-input-hidden {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .entry-mode-toggle {
+            background: #ffffff;
+            padding: 4px;
+            border-radius: 12px;
+            display: inline-flex;
+            gap: 2px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .mode-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mode-btn.active-prod {
+            background: var(--primary-blue);
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .mode-btn.active-forecast {
+            background: var(--accent-amber);
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25);
+        }
+
+        .mode-btn:hover:not(.active-prod):not(.active-forecast) {
+            background: rgba(0,0,0,0.05);
+            color: var(--text-main);
+        }
+
+        /* Range Selection Highlighting */
+        .day-input.selected-range {
+            background-color: #dbeafe !important;
+            border-color: #3b82f6 !important;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3) !important;
+        }
+
+        .header-highlight {
+            background-color: #bfdbfe !important;
+            color: #1e40af !important;
+        }
+
+        .selectable-header:hover {
+            background-color: #e2e8f0 !important;
+            cursor: pointer;
+        }
+
+        /* Performance Highlighting Styles */
+        .meet-target { 
+            border-color: #10b981 !important; 
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important; 
+            color: #064e3b !important; /* Dark Green Text */
+        }
+        .below-target { 
+            border-color: #f59e0b !important; 
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2) !important; 
+            color: #78350f !important; /* Dark Amber Text */
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <nav class="sidebar d-none d-lg-block">
+            <div class="p-4 border-bottom border-success border-opacity-10 mb-2">
+                <div class="brand-container" onclick="window.location.href='/'">
+                    <span class="brand-amphenol text-primary" style="font-size: 1.5rem;">MIS</span>
+                    <span class="brand-automotive" style="padding-left: 1.8em; font-size: 0.5em; color: var(--text-muted);">PORTAL SYSTEM</span>
+                </div>
+            </div>
+            <ul class="nav flex-column">
+                {% if user == 'admin' or 'daily_report' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('daily_report') }}">
+                        <i class="fa-solid fa-chart-pie icon-reports"></i> <span>MIS Reports</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'sales_forecast' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('sales_forecast') }}">
+                        <i class="fa-solid fa-arrow-trend-up icon-forecast"></i> <span>IFIL Forecast</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'production' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('production_dashboard') }}">
+                        <i class="fa-solid fa-industry icon-prod"></i> <span>Production Dashboard</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'live_dashboard' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('live_dashboard') }}">
+                        <i class="fa-solid fa-tower-broadcast icon-dashboard"></i> <span>Live Dashboard</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'scrap' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('scrap_analytics') }}">
+                        <i class="fa-solid fa-recycle icon-hr"></i> <span>Scrap Analytics</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'maintenance' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('maintenance_dashboard') }}">
+                        <i class="fa-solid fa-screwdriver-wrench icon-quality"></i> <span>Maintenance</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('admin_panel') }}">
+                        <i class="fa-solid fa-user-shield icon-admin"></i> <span>Admin Panel</span>
+                        {% if pending_reset_count > 0 %}<span class="badge rounded-pill bg-danger ms-auto">{{ pending_reset_count }}</span>{% endif %}
+                    </a>
+                </li>
+                {% endif %}
+                {% if user in ['dataentry', 'admin', 'manager'] %}
+                <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="collapse" href="#dataEntryMenu" role="button">
+                        <i class="fa-solid fa-file-pen icon-entry"></i> <span>Data Entry</span> <i class="fa-solid fa-chevron-down ms-auto small opacity-50"></i>
+                    </a>
+                    <div class="collapse show" id="dataEntryMenu">
+                        <ul class="nav flex-column ps-3 mt-1">
+                            <li class="nav-item"><a class="nav-link active py-2" href="{{ url_for('data_entry_page') }}"><i class="fa-solid fa-table-list me-2"></i>Production</a></li>
+                            <li class="nav-item"><a class="nav-link py-2" href="#" onclick="switchEntryMode('forecast')"><i class="fa-solid fa-map-location-dot me-2"></i>Sales Forecast</a></li>
+                            <li class="nav-item"><a class="nav-link py-2" href="#" data-bs-toggle="modal" data-bs-target="#fgUploadModal"><i class="fa-solid fa-file-excel me-2"></i>FG Upload</a></li>
+                        </ul>
+                    </div>
+                </li>
+                {% endif %}
+                {% if user != 'dataentry' %}
+                <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-boxes-stacked icon-inventory"></i> <span>Inventory</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-gears icon-prod"></i> <span>Production</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-shield-check icon-quality"></i> <span>Quality</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-users icon-hr"></i> <span>HR Dept</span></a></li>
+                
+                {% if user == 'admin' %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('admin_panel') }}">
+                        <i class="fa-solid fa-shield-halved icon-admin"></i> <span>Admin Panel</span>
+                        {% if pending_reset_count > 0 %}<span class="badge rounded-pill bg-danger ms-auto">{{ pending_reset_count }}</span>{% endif %}
+                    </a>
+                </li>
+                {% endif %}
+                {% endif %}
+            </ul>
+            
+            <div class="mt-auto p-4 border-top border-white border-opacity-10">
+                <button id="syncNowBtn" class="btn btn-primary w-100 rounded-pill mb-3 shadow-sm d-flex align-items-center justify-content-center gap-2 py-2" onclick="syncAllData()">
+                    <i class="fa-solid fa-sync" id="syncIcon"></i> <span id="syncText">Sync Now</span>
+                </button>
+                <a class="nav-link text-danger p-0 opacity-75" href="/logout">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i> <span>Sign Out</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <nav class="navbar sticky-top shadow-sm">
+                <div class="container-fluid">
+                    <div class="brand-container me-auto" onclick="window.location.href='/'">
+                        <span class="brand-amphenol">Amphenol</span>
+                        <span class="brand-automotive">Automotive</span>
+                    </div>
+                    <span class="navbar-brand fw-bold text-dark">Manual Data Entry</span>
+                    <div class="ms-auto d-flex align-items-center gap-3">
+                        <span class="text-secondary small"><i class="bi bi-person-circle me-1"></i> {{ user }}</span>
+                        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm rounded-pill px-3">
+                            <i class="bi bi-box-arrow-right me-1"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid py-4">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    {% for category, message in messages %}
+                      <div class="alert alert-{{ category if category != 'message' else 'info' }} alert-dismissible fade show mb-4 shadow-sm border-0" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+                <div class="spreadsheet-container">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex align-items-center">
+                            <div class="entry-mode-toggle me-3">
+                                <button type="button" class="mode-btn active-prod" id="btnModeProd" onclick="switchEntryMode('production')">Production</button>
+                                <button type="button" class="mode-btn" id="btnModeForecast" onclick="switchEntryMode('forecast')">Sales Forecast</button>
+                            </div>
+                            <h4 class="fw-bold mb-0 text-dark" id="entryTitle"><i class="bi bi-table me-2 text-primary"></i>Production Data</h4>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="input-group input-group-sm shadow-sm" style="width: 250px;">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                                <input type="text" id="tableSearch" class="form-control border-start-0" placeholder="Search parameters..." onkeyup="filterTable()">
+                            </div>
+                            <div class="btn-group btn-group-sm rounded-pill border shadow-sm mx-2 bg-white">
+                                <button type="button" class="btn btn-dark px-3 rounded-pill-start" onclick="adjustVisibleDays(-1)" style="border-top-left-radius: 50rem; border-bottom-left-radius: 50rem;"><i class="bi bi-dash-lg"></i></button>
+                                <div class="btn-group" role="group">
+                                    <button id="visibleDaysDisplay" type="button" class="btn btn-white px-3 fw-bold border-start border-end dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" style="min-width: 100px;">
+                                        1 Day
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0" id="daysSelectionList" style="max-height: 300px; overflow-y: auto; border-radius: 12px; padding: 0.5rem;">
+                                        <!-- Populated via JavaScript -->
+                                    </ul>
+                                </div>
+                                <button type="button" class="btn btn-dark px-3 rounded-pill-end" onclick="adjustVisibleDays(1)" style="border-top-right-radius: 50rem; border-bottom-right-radius: 50rem;"><i class="bi bi-plus-lg"></i></button>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold mx-2 shadow-sm" id="btnToggleFreeze" onclick="toggleFreezeColumns()">
+                                <i class="bi bi-pin-angle-fill me-1"></i> Unfreeze Columns
+                            </button>
+                            <div class="dept-toggle shadow-sm border" id="prodDeptToggle">
+                                <button type="button" class="dept-btn btn-lv active" onclick="filterDepartment('LV', this)">LV Plant</button>
+                                <button type="button" class="dept-btn btn-ev" onclick="filterDepartment('EV', this)">EV Plant</button>
+                            </div>
+                            <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3 fw-bold ms-2" onclick="unhideAllRows()">
+                                <i class="bi bi-eye me-1"></i> Unhide All Rows
+                            </button>
+                            <button type="button" class="btn btn-outline-warning btn-sm rounded-pill px-3 fw-bold ms-2" onclick="unhideAllColumns()">
+                                <i class="bi bi-calendar-check me-1"></i> Unhide All Columns
+                            </button>
+                            <button type="button" class="btn btn-danger btn-sm rounded-pill px-3 fw-bold ms-2 shadow-sm" onclick="openWipeModal()">
+                                <i class="bi bi-trash-fill me-1"></i> Wipe All Data
+                            </button>
+                            <form action="{{ url_for('data_entry_page') }}" method="GET" class="d-flex align-items-center gap-3">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-calendar-month text-primary"></i></span>
+                                    <input type="month" name="month" class="form-control border-start-0" value="{{ selected_month }}" onchange="this.form.submit()">
+                                </div>
+                                <span class="badge bg-primary px-3 py-2">Month: {{ display_month }}</span>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div id="productionView">
+                        <form id="productionForm" action="/update-manual-data" method="POST">
+                        <input type="hidden" name="selected_month" value="{{ selected_month }}">
+                        <input type="hidden" name="active_dept" id="activeDeptInput" value="LV">
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="sticky-col">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <span>S.NO</span>
+                                                <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                            </div>
+                                        </th>
+                                        <th class="sticky-col sticky-col-2 selectable-header" style="min-width: 200px;">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <span onclick="selectColumnOrRow(event, 'all-params')">Parameters</span>
+                                                <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                            </div>
+                                        </th>
+                                        <th class="sticky-col sticky-col-3" style="min-width: 180px;">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <span>Staff names</span>
+                                                <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                            </div>
+                                        </th>
+                                        <th class="sticky-col sticky-col-4" style="min-width: 150px;">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <span>Details</span>
+                                                <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                            </div>
+                                        </th>
+                                        {% for i in range(1, num_days + 1) %}
+                                        <th class="day-column selectable-header" data-day="{{ i }}">
+                                            <div class="d-flex align-items-center justify-content-center gap-1">
+                                                <span onclick="selectColumnOrRow(event, 'col', { i })">{{ "%02d"|format(i) }}-{{ month_abbr }}</span>
+                                                <i class="bi bi-eye-slash col-hide-btn text-danger" onclick="toggleColumnVisibility({ i })" title="Hide column"></i>
+                                            </div>
+                                        </th>
+                                        {% endfor %}
+                                        <th class="sticky-total text-white text-center">TOTAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- LV DEPARTMENT ROWS -->
+                                    {% for p in lv_full_data %}
+                                        {% set row_count = p.rows | length %}
+                                        {% for row_def in p.rows %}
+                                        {% set sub_idx = loop.index %}
+                                        <tr data-dept="LV" class="{{ 'parent-row' if loop.first else 'subrow-group-' ~ p.id }}" data-sno="{{ p.id }}">
+                                            {% if loop.first %}
+                                            <td class="sticky-col text-center" rowspan="{{ row_count }}">
+                                                <div class="d-flex flex-column align-items-center gap-1">
+                                                    <span class="small">{{ p.no }}</span>
+                                                    <i class="bi bi-eye-slash row-hide-btn text-danger small" onclick="toggleRowVisibility(this, 'prod', '{{ p.id }}')" title="Hide group"></i>
+                                                </div>
+                                            </td>
+                                            <td class="sticky-col sticky-col-2 text-nowrap selectable-header" rowspan="{{ row_count }}" onclick="selectColumnOrRow(event, 'row', this)">{{ p.name }}</td>
+                                            {% elif row_def.name %}
+                                            <td class="sticky-col sticky-col-2 text-nowrap selectable-header" rowspan="{{ row_def.rowspan_name if row_def.rowspan_name else 1 }}" onclick="selectColumnOrRow(event, 'row', this)">
+                                                {{ row_def.name }}
+                                            </td>
+                                            {% endif %}
+
+                                            {% if row_def.render_staff %}
+                                            <td class="sticky-col sticky-col-3 p-0" rowspan="{{ row_def.rowspan if row_def.rowspan else 1 }}">
+                                                <input type="text" name="staff_{{ p.id }}_{{ sub_idx }}" class="form-control form-control-sm border-0 h-100 rounded-0 shadow-none staff-input" 
+                                                       value="{{ staff_map.get(row_def.param.strip() ~ '_LV', row_def.staff) }}">
+                                            </td>
+                                            {% endif %}
+
+                                            <td class="sticky-col sticky-col-4 text-nowrap small">
+                                                <input type="hidden" name="meta_param_{{ p.id }}_{{ sub_idx }}" value="{{ row_def.param }}">
+                                                <input type="hidden" name="meta_dept_{{ p.id }}_{{ sub_idx }}" value="LV">
+                                                {{ row_def.label }}
+                                            </td>
+                                            {% for i in range(1, num_days + 1) %}
+                                            <td class="day-column" data-day="{{ i }}">
+                                                <div class="position-relative d-inline-block">
+                                                    <input type="number" name="val_{{ p.id }}_{{ sub_idx }}_{{i}}" 
+                                                           class="day-input {{ 'percent' if p.is_percent or row_def.is_percent }} {{ row_def.class if row_def.class }}" step="any"
+                                                           {{ 'data-calc="avg"' if p.is_percent or row_def.is_percent }}
+                                                           {{ 'readonly' if row_def.readonly }}
+                                                           value="{{ data_map.get(row_def.param.strip() ~ '_LV_' ~ i, '') }}">
+                                                    {% if p.is_percent or row_def.is_percent %}<span class="position-absolute end-0 top-50 translate-middle-y me-1 text-muted small" style="pointer-events: none;">%</span>{% endif %}
+                                                </div>
+                                            </td>
+                                            {% endfor %}
+                                            <td class="row-total sticky-total text-center">0</td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% endfor %}
+
+                                    <!-- EV DEPARTMENT ROWS -->
+                                    {% for p in ev_full_data %}
+                                        {% set row_count = p.rows | length %}
+                                        {% for row_def in p.rows %}
+                                        {% set sub_idx = loop.index %}
+                                        <tr class="{{ 'parent-row' if loop.first else 'subrow-group-' ~ p.id }}" data-sno="{{ p.id }}" data-dept="EV">
+                                            {% if loop.first %}
+                                            <td class="sticky-col text-center" rowspan="{{ row_count }}">
+                                                <div class="d-flex flex-column align-items-center gap-1">
+                                                    <span class="small">{{ p.no }}</span>
+                                                    <i class="bi bi-eye-slash row-hide-btn text-danger small" onclick="toggleRowVisibility(this, 'prod', '{{ p.id }}')" title="Hide group"></i>
+                                                </div>
+                                            </td>
+                                            <td class="sticky-col sticky-col-2 text-nowrap selectable-header" rowspan="{{ row_count }}" onclick="selectColumnOrRow(event, 'row', this)">{{ p.name }}</td>
+                                            {% endif %}
+
+                                            {% if row_def.render_staff %}
+                                            <td class="sticky-col sticky-col-3 p-0" rowspan="{{ row_def.rowspan if row_def.rowspan else 1 }}">
+                                                <input type="text" name="staff_{{ p.id }}_{{ sub_idx }}" class="form-control form-control-sm border-0 h-100 rounded-0 shadow-none staff-input" 
+                                                       value="{{ staff_map.get(row_def.param.strip() ~ '_EV', row_def.staff) }}">
+                                            </td>
+                                            {% endif %}
+
+                                            <td class="sticky-col sticky-col-4 text-nowrap small">
+                                                <input type="hidden" name="meta_param_{{ p.id }}_{{ sub_idx }}" value="{{ row_def.param }}">
+                                                <input type="hidden" name="meta_dept_{{ p.id }}_{{ sub_idx }}" value="EV">
+                                                {{ row_def.label }}
+                                            </td>
+                                            {% for i in range(1, num_days + 1) %}
+                                            <td class="day-column" data-day="{{ i }}">
+                                                <div class="position-relative d-inline-block">
+                                                    <input type="number" name="val_{{ p.id }}_{{ sub_idx }}_{{i}}" step="any"
+                                                           class="day-input {{ 'percent' if p.is_percent or row_def.is_percent }}"
+                                                           {{ 'data-calc="avg"' if p.is_percent or row_def.is_percent }}
+                                                           value="{{ data_map.get(row_def.param.strip() ~ '_EV_' ~ i, '') }}">
+                                                    {% if p.is_percent or row_def.is_percent %}<span class="position-absolute end-0 top-50 translate-middle-y me-2 text-muted small" style="pointer-events: none;">%</span>{% endif %}
+                                                </div>
+                                            </td>
+                                            {% endfor %}
+                                            <td class="row-total sticky-total text-center">0</td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-4 d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-light px-4" onclick="clearDataEntryForm('productionView')">Clear All</button>
+                            <span id="productionAutoSaveStatus" class="align-self-center me-3 small text-muted"></span>
+                            <button type="submit" class="btn btn-primary px-5 fw-bold rounded-pill shadow">
+                                <i class="bi bi-cloud-arrow-up me-2"></i> Save Data..
+                            </button>
+                        </div>
+                        </form>
+                    </div>
+
+                    <div id="forecastView" style="display: none;">
+                        {% set gl_items = [
+                            ('701000', 'Consumable Store and Tools', 'Operating Supplies'), ('702000', 'Power', 'Operating Supplies'),
+                            ('702200', 'Fuel for Generator', 'Operating Supplies'), ('714100', 'Testing Charges', 'Operating Supplies'),
+                            ('754000', 'Software Expenses', 'Operating Supplies'), ('704000', 'Repairs & Maintenence', 'Repairs &maintenance'),
+                            ('704100', 'Repairs- Building', 'Repairs &maintenance'), ('704200', 'Repairs - P&M', 'Repairs &maintenance'),
+                            ('708000', 'Depreciation', 'Depreciation'), ('727000', 'Rent - Office', 'Rent'),
+                            ('729000', 'Rent - Machine', 'Rent'), ('680001', 'Income - Mark up', 'Others'),
+                            ('706000', 'Security Expenses', 'Others'), ('709000', 'Out Side Processing Charges', 'Others'),
+                            ('711000', 'Printing & Stationary', 'Others'), ('712110', 'Club Subscriptions', 'Others'),
+                            ('714000', 'Expenses - Misc', 'Others'), ('723000', 'Advt & Sales Promotion', 'Others'),
+                            ('751001', 'Rates & Taxes-GST', 'Others'), ('770000', 'Telephone & Mobile', 'Others'),
+                            ('810150', 'CSR Expenses (DR)', 'Others'), ('970000', 'Calculation Differences', 'Others'),
+                            ('724000', 'Freight Outward - Domestic', 'Freight outward'), ('724100', 'Freight Outward - Export', 'Freight outward'),
+                            ('724200', 'Freight Outward - Intra Co', 'Freight outward'), ('702300', 'Water', 'labour'),
+                            ('702400', 'Food Expenses', 'labour'), ('705000', 'Insurance', 'labour'),
+                            ('741000', 'Salary', 'Salary'), ('741050', 'Salary - Gen Prod', 'Salary'),
+                            ('741400', 'Salary- Leave Encashment', 'Salary'), ('741200', 'Salary- Incentive', 'Salary'),
+                            ('743000', 'Contribution to Funds', 'Salary'), ('744000', 'staff welfare', 'labour'),
+                            ('762050', 'Travel Exp - Gen. Prod.', 'labour'), ('739000', 'Bank Charges', 'Bank Charges'),
+                            ('780100', 'Exch. Flex - AR', 'Forex'), ('780200', 'Exch. Flux - AP', 'Forex'),
+                            ('780300', 'Exch Flux - Others', 'Forex'), ('761000', 'Travelling - Foreign', 'Travel - Selling'),
+                            ('762000', 'Travel - Domestic', 'Travel - Selling'), ('713000', 'Auditors Expenses - Statutory', 'Accounting/Audit'),
+                            ('713200', 'Auditors - Cerification Fee', 'Accounting/Audit'), ('713300', 'Auditors- Out of Pocket Exp.', 'Accounting/Audit'),
+                            ('715000', 'Professional Fees', 'Accounting/Audit'), ('723600', 'Directors Fees', 'Accounting/Audit'),
+                            ('751000', 'Rates & Taxes - Others', 'Accounting/Audit'), ('700116', 'PPV - Freight & Other Charges', 'Freight Duty/Transportation Costs'),
+                            ('703000', 'Freight Expenses', 'Freight Duty/Transportation Costs'), ('610000', 'Sales - Scrap', 'consumption'),
+                            ('680002', 'Income - Duty Drawback', 'consumption'), ('680003', 'Income - RODTEP', 'consumption'),
+                            ('700001', 'Comsumption- RM', 'consumption'), ('700101', 'Inventory - Receipt & Issue', 'consumption'),
+                            ('700102', 'Inventory - CA', 'consumption'), ('700103', 'Inventory - QA', 'consumption'),
+                            ('700104', 'Material Transfer Cost Variance', 'consumption'), ('700110', 'WIP- Variance', 'consumption'),
+                            ('700111', 'PPV Cost - Variance', 'consumption'), ('700112', 'PPV Qty - Variance', 'consumption'),
+                            ('700115', 'Materials - SAM', 'consumption'), ('905000', 'Cost of Goods Sold', 'consumption'),
+                            ('905010', 'Cost of Goods sold Trade', 'consumption'), ('910000', 'Fixed Burden Absorption', 'consumption'),
+                            ('915000', 'Variable Burden Absorption', 'consumption'), ('920000', 'Outside Process Absorption', 'consumption'),
+                            ('960000', 'Outside Process Expense', 'consumption'), ('970005', 'PPV Suspense Account', 'consumption'),
+                            ('600100', 'Sales- Indigenous', 'Sales'), ('600200', 'Sales - Export', 'Sales')
+                        ] %}
+                        <form id="forecastForm" action="{{ url_for('update_forecast_entry') }}" method="POST">
+                            <input type="hidden" name="selected_month" value="{{ selected_month }}">
+                            <div class="table-responsive">
+                                <table class="table table-bordered align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="sticky-col sticky-f-col-1">
+                                                <div class="d-flex align-items-center justify-content-between">
+                                                    <span>S.NO</span>
+                                                    <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                                </div>
+                                            </th>
+                                            <th class="sticky-col sticky-f-col-2 selectable-header">
+                                                <div class="d-flex align-items-center justify-content-between">
+                                                    <span onclick="selectColumnOrRow(event, 'row', this.closest('tr'))">GL account</span>
+                                                    <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                                </div>
+                                            </th>
+                                            <th class="sticky-col sticky-f-col-3 selectable-header">
+                                                <div class="d-flex align-items-center justify-content-between">
+                                                    <span onclick="selectColumnOrRow(event, 'all-params')">Description (Select All)</span>
+                                                    <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                                </div>
+                                            </th>
+                                            <th class="sticky-col sticky-f-col-4">
+                                                <div class="d-flex align-items-center justify-content-between">
+                                                    <span>Grouping</span>
+                                                    <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                                </div>
+                                            </th>
+                                            <th class="sticky-col sticky-f-col-5">
+                                                <div class="d-flex align-items-center justify-content-between">
+                                                    <span>Allocated %</span>
+                                                    <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                                </div>
+                                            </th>
+                                            <th class="sticky-col sticky-f-col-6">
+                                                <div class="d-flex align-items-center justify-content-between">
+                                                    <span>Budget Allocated</span>
+                                                    <i class="bi bi-pin-angle-fill text-primary ms-2 freeze-indicator" onclick="toggleFreezeColumns(); event.stopPropagation();" style="cursor: pointer;" title="Toggle Column Freeze"></i>
+                                                </div>
+                                            </th>
+                                            {% for i in range(1, (num_days | default(31)) + 1) %}
+                                            <th class="day-column selectable-header" data-day="{{ i }}">
+                                                <div class="d-flex align-items-center justify-content-center gap-1">
+                                                    <span onclick="selectColumnOrRow(event, 'col', { i })">{{ "%02d-%s-%s"|format(i, view_date.strftime('%m'), view_date.strftime('%Y')) }}</span>
+                                                    <i class="bi bi-eye-slash col-hide-btn text-danger" onclick="toggleColumnVisibility({ i })" title="Hide column"></i>
+                                                </div>
+                                            </th>
+                                            {% endfor %}
+                                            <th class="sticky-budget text-center">Budget</th>
+                                            <th class="sticky-total text-center">Remaining Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for gl, desc, group in gl_items %}
+                                        {% set r = loop.index %}
+                                        <tr>
+                                            <td class="sticky-col sticky-f-col-1 text-center small text-muted">
+                                                <div class="d-flex flex-column align-items-center gap-1">
+                                                    <span>{{ r }}</span>
+                                                    <i class="bi bi-eye-slash row-hide-btn text-danger" onclick="toggleRowVisibility(this, 'forecast')" title="Hide row"></i>
+                                                </div>
+                                            </td>
+                                            <td class="sticky-col sticky-f-col-2 p-2 small fw-bold selectable-header" onclick="selectColumnOrRow(event, 'row', this)">
+                                                <input type="hidden" name="row_{{r}}_gl" value="{{ gl }}"> {{ gl }}
+                                            </td>
+                                            <td class="sticky-col sticky-f-col-3 p-2 small selectable-header" onclick="selectColumnOrRow(event, 'row', this)">
+                                                <input type="hidden" name="row_{{r}}_desc" value="{{ desc }}"> {{ desc }}
+                                            </td>
+                                            <td class="sticky-col sticky-f-col-4 p-2 small text-muted">
+                                                <input type="hidden" name="row_{{r}}_group" value="{{ group }}"> {{ group }}
+                                            </td>
+                                            <td class="sticky-col sticky-f-col-5 p-0">
+                                                <div class="position-relative">
+                                                    <input type="number" name="row_{{r}}_allocated_pct" class="form-control border-0 bg-transparent rounded-0 shadow-none px-2 text-center"
+                                                           value="{{ forecast_data.get('row_'~r~'_allocated_pct', '') }}" placeholder="0" min="0" max="100" step="any" oninput="calcForecastTotals()">
+                                                    <span class="position-absolute end-0 top-50 translate-middle-y me-2 text-muted small" style="pointer-events: none;">%</span>
+                                                </div>
+                                            </td>
+                                            <td class="sticky-col sticky-f-col-6 p-0">
+                                                <input type="number" name="row_{{r}}_budget_allocated_value" class="form-control border-0 bg-transparent rounded-0 shadow-none px-2 text-center"
+                                                       value="{{ forecast_data.get('row_'~r~'_budget_allocated_value', '') }}" placeholder="0" readonly>
+                                            </td>
+                                            {% for i in range(1, num_days + 1) %}
+                                            <td class="day-column" data-day="{{ i }}">
+                                                <input type="number" name="row_{{r}}_day_{{i}}" class="day-input" 
+                                                       step="any" placeholder="0"
+                                                       value="{{ forecast_data.get('row_'~r~'_day_'~i) if forecast_data.get('row_'~r~'_day_'~i) != None else '' }}" oninput="calcForecastTotals()">
+                                            </td>
+                                            {% endfor %}
+                                            <td class="sticky-budget p-0">
+                                                <input type="number" name="row_{{r}}_budget" class="form-control border-0 bg-transparent rounded-0 shadow-none px-2 text-center fw-semibold" 
+                                                       step="any" placeholder="0"
+                                                       value="{{ forecast_data.get('row_'~r~'_budget') if forecast_data.get('row_'~r~'_budget') not in [None, ''] else prev_balances.get('row_'~r, '') }}" oninput="calcForecastTotals()">
+                                            </td>
+                                            <td class="sticky-total text-center fw-bold text-primary" id="f_total_row_{{r}}">0</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-4 d-flex justify-content-end gap-2">
+                                <button type="button" class="btn btn-light px-4" onclick="clearDataEntryForm('forecastView')">Clear All</button>
+                                <span id="forecastAutoSaveStatus" class="align-self-center me-3 small text-muted"></span>
+                                <button type="submit" class="btn btn-primary px-5 fw-bold rounded-pill shadow"><i class="bi bi-cloud-arrow-up me-2"></i> Save Forecast</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FG Data Upload Modal -->
+    <div class="modal fade" id="fgUploadModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-md">
+            <div class="modal-content shadow-lg border-0 rounded-5">
+                <div class="modal-header border-0 pb-0 pt-4 px-4">
+                    <h5 class="modal-title fw-bold text-dark"><i class="fa-solid fa-cloud-arrow-up me-2 text-primary"></i>Upload FG Stock</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ url_for('upload_fg_stock') }}" method="POST" enctype="multipart/form-data">
+                    <div class="modal-body p-4">
+                        <div class="upload-zone mb-4 border-2 shadow-sm" id="dropZone">
+                            <i class="fa-solid fa-file-invoice-dollar upload-icon text-success"></i>
+                            <div id="upload-instruction" class="fw-bold text-dark mb-1">Click or drag Excel file to upload</div>
+                            <div id="file-name-display" class="text-muted small">Only .xlsx and .xls files are supported</div>
+                            <input type="file" name="fg_stock_file" class="file-input-hidden" accept=".xlsx, .xls" required onchange="handleFileSelect(this)">
+                        </div>
+                        
+                        <div class="p-3 rounded-4 bg-light border border-secondary-subtle border-opacity-10">
+                            <h6 class="fw-bold text-uppercase x-small text-muted mb-2 ls-1">Data Requirements</h6>
+                            <ul class="x-small text-muted mb-0 ps-3">
+                                <li>The sheet must contain: <span class="fw-bold text-dark">Customer Name, Part No, Coverage, Should be Coverage, Schedule, Material Supportability</span>.</li>
+                                <li>Data will automatically overwrite previous stock records.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pb-4 px-4">
+                        <a href="{{ url_for('download_fg_template') }}" class="btn btn-outline-success rounded-pill px-3 me-auto small fw-bold">
+                            <i class="fa-solid fa-file-excel me-2"></i>Download Template
+                        </a>
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm">Start Upload</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Wipe Confirmation Modal -->
+    <div class="modal fade" id="wipeDataModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="modal-header border-0 bg-danger text-white justify-content-center py-3" style="background: linear-gradient(135deg, #f43f5e 0%, #9f1239 100%);">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-exclamation-triangle me-2"></i>Confirm Purge</h5>
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center bg-white">
+                    <div class="mb-4">
+                        <div class="rounded-circle bg-danger bg-opacity-10 d-inline-flex align-items-center justify-content-center shadow-sm mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-trash fs-1 text-danger"></i>
+                        </div>
+                        <p class="text-muted small mb-0 fw-bold">Enter admin password to wipe all operational data</p>
+                    </div>
+                    <form action="{{ url_for('admin_clear_dashboard') }}" method="POST">
+                        <div class="form-floating mb-3">
+                            <input type="password" name="password" class="form-control text-center fw-bolder fs-5" id="wipePasswordInput" placeholder="Password" style="border-radius: 12px;" required>
+                            <label for="wipePasswordInput" class="w-100 text-center">Admin Password</label>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 py-2 fw-bold shadow-sm" style="border-radius: 12px;" onclick="return confirm('DANGER: This will permanently wipe all Production, Forecast, and FG Stock data. This action is irreversible. Are you absolutely sure?')">
+                            PURGE DATA
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Verification Modal -->
+    <div class="modal fade" id="staffVerifyModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header border-0 pb-0">
+                    <h6 class="modal-title fw-bold"><i class="bi bi-shield-lock me-2 text-primary"></i>Verify Authority</h6>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted mb-3">Please enter your login password to change the staff name.</p>
+                    <input type="password" id="verifyPasswordInput" class="form-control form-control-sm" placeholder="Password">
+                    <div id="verifyError" class="text-danger x-small mt-2" style="display: none;">Incorrect password</div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-link btn-sm text-secondary text-decoration-none" onclick="cancelStaffChange()">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-sm px-3" onclick="confirmStaffChange()">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Access Modal -->
+    <div class="modal fade" id="adminAccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header border-0 pb-0">
+                    <h6 class="modal-title fw-bold text-danger"><i class="bi bi-shield-lock-fill me-2"></i>Admin Access Required</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="x-small text-muted mb-3">Please enter Admin or Manager credentials to view the MIS Reports.</p>
+                    <div class="mb-2">
+                        <input type="text" id="adminUserId" class="form-control form-control-sm mb-2" placeholder="Admin ID">
+                        <input type="password" id="adminPassword" class="form-control form-control-sm" placeholder="Password" onkeyup="if(event.key === 'Enter') confirmAdminAccess()">
+                    </div>
+                    <div id="adminAccessError" class="text-danger x-small mt-2" style="display: none;">Invalid admin credentials.</div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-danger btn-sm w-100 rounded-pill py-2" onclick="confirmAdminAccess()">Unlock Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function handleFileSelect(input) {
+            const display = document.getElementById('file-name-display');
+            const instruction = document.getElementById('upload-instruction');
+            if (input.files && input.files[0]) {
+                display.innerHTML = `<span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2 mt-2 rounded-pill"><i class="fa-solid fa-paperclip me-1"></i> ${input.files[0].name}</span>`;
+                instruction.innerText = "Ready to Upload:";
+            }
+        }
+
+        let activeInput = null;
+        let verifyModal;
+        let adminModal;
+        let pendingDestination = "";
+        let undoStack = [];
+        const MAX_HISTORY = 25;
+        const totalDays = parseInt('{{ num_days or 31 }}');
+        const forecastRowCount = document.querySelectorAll('#forecastView tbody tr').length || 70;
+        const selMonth = "{{ selected_month }}";
+        const now = new Date();
+        const todayMonth = now.toISOString().slice(0, 7);
+
+        // --- Local Storage Draft System ---
+        function getDraftKey(mode) {
+            return `MIS_Draft_{{ user }}_${selMonth}_${mode}`;
+        }
+
+        function safeStorageGet(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch (e) {
+                console.warn("Storage access blocked by browser tracking prevention.");
+                return null;
+            }
+        }
+
+        function safeStorageSet(key, value) {
+            try {
+                localStorage.setItem(key, value);
+                return true;
+            } catch (e) {
+                console.warn("Storage access blocked by browser tracking prevention.");
+                return false;
+            }
+        }
+
+        let localSaveTimers = { production: null, forecast: null };
+        function saveToLocal(mode) {
+            if (localSaveTimers[mode]) clearTimeout(localSaveTimers[mode]);
+            localSaveTimers[mode] = setTimeout(() => {
+                const formId = mode === 'forecast' ? 'forecastForm' : 'productionForm';
+                const form = document.getElementById(formId);
+                if (!form) return;
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+                safeStorageSet(getDraftKey(mode), JSON.stringify(data));
+            }, 500);
+        }
+
+        function loadFromLocal() {
+            ['production', 'forecast'].forEach(mode => {
+                const key = getDraftKey(mode);
+                const saved = safeStorageGet(key);
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    const formSelector = mode === 'forecast' ? '#forecastForm' : '#productionForm';
+                    Object.keys(data).forEach(name => {
+                        const input = document.querySelector(`${formSelector} [name="${name}"]`);
+                        // Restore draft if it differs from current server value
+                        if (input && data[name] !== "" && input.value !== data[name]) {
+                            input.value = data[name];
+                            input.classList.add('is-dirty');
+                            if (mode === 'production') window.isProductionDirty = true;
+                            if (mode === 'forecast') window.isForecastDirty = true;
+                        }
+                    });
+                }
+            });
+            calculateTotals();
+            calcForecastTotals();
+        }
+
+        function switchEntryMode(mode) {
+            const prodBtn = document.getElementById('btnModeProd');
+            const forecastBtn = document.getElementById('btnModeForecast');
+            const prodView = document.getElementById('productionView');
+            const forecastView = document.getElementById('forecastView');
+            const deptToggle = document.getElementById('prodDeptToggle');
+            const title = document.getElementById('entryTitle');
+
+            if (mode === 'production') {
+                prodBtn.classList.add('active-prod');
+                forecastBtn.classList.remove('active-forecast');
+            } else {
+                prodBtn.classList.remove('active-prod');
+                forecastBtn.classList.add('active-forecast');
+            }
+
+            prodView.style.display = mode === 'production' ? 'block' : 'none';
+            forecastView.style.display = mode === 'forecast' ? 'block' : 'none';
+            deptToggle.style.visibility = mode === 'production' ? 'visible' : 'hidden';
+            title.innerHTML = mode === 'production' 
+                ? '<i class="bi bi-table me-2 text-primary"></i>Production Data' 
+                : '<i class="bi bi-graph-up me-2" style="color: var(--accent-amber);"></i>Sales Forecast';
+        }
+
+        function clearDataEntryForm(viewId) {
+            if (!confirm('Are you sure you want to clear all entered values? This will empty all inputs in the current view.')) return;
+            captureState(); // Snapshot before full clear
+            
+            const container = document.getElementById(viewId);
+            container.querySelectorAll('input:not([type="hidden"]):not([readonly])').forEach(input => {
+                if (input.value !== '') {
+                    input.value = '';
+                    input.classList.add('is-dirty');
+                }
+            });
+            
+            if (viewId === 'productionView') {
+                window.isProductionDirty = true;
+                calculateTotals();
+            } 
+            if (viewId === 'forecastView') {
+                window.isForecastDirty = true;
+                calcForecastTotals();
+            }
+        }
+
+        function handleReportAccess() {
+            const currentUser = "{{ user }}";
+            const isUnlocked = "{{ 'True' if session.get('admin_unlocked') else 'False' }}" === "True";
+            if (currentUser === 'dataentry' && !isUnlocked) {
+                if (!adminModal) adminModal = new bootstrap.Modal(document.getElementById('adminAccessModal'));
+                document.getElementById('adminAccessError').style.display = 'none';
+                pendingDestination = "{{ url_for('daily_report') }}";
+                adminModal.show();
+            } else {
+                window.location.href = "{{ url_for('daily_report') }}";
+            }
+        }
+
+        function handleForecastAccess() {
+            const currentUser = "{{ user }}";
+            const isUnlocked = "{{ 'True' if session.get('admin_unlocked') else 'False' }}" === "True";
+            if (currentUser === 'dataentry' && !isUnlocked) {
+                if (!adminModal) adminModal = new bootstrap.Modal(document.getElementById('adminAccessModal'));
+                document.getElementById('adminAccessError').style.display = 'none';
+                pendingDestination = "{{ url_for('sales_forecast') }}";
+                adminModal.show();
+            } else {
+                window.location.href = "{{ url_for('sales_forecast') }}";
+            }
+        }
+
+        async function confirmAdminAccess() {
+            const user_id = document.getElementById('adminUserId').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            const response = await fetch('/api/verify-admin-link', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ user_id, password })
+            });
+
+            if (response.ok) {
+                window.location.href = pendingDestination || "{{ url_for('daily_report') }}";
+            } else {
+                document.getElementById('adminAccessError').style.display = 'block';
+            }
+        }
+
+        // Determine natural anchor (Today if viewing current month, else last day of selected month)
+        const naturalAnchor = (selMonth === todayMonth) ? now.getDate() : (selMonth < todayMonth ? totalDays : 1);
+        let anchorDay = naturalAnchor;
+        
+        // Start by showing only the anchor day (Today)
+        let visibleStartDay = anchorDay;
+
+        function updateColumnVisibility() {
+            const systemToday = now.getDate();
+            const isViewingCurrentMonth = (selMonth === todayMonth);
+            
+            document.querySelectorAll('.day-column').forEach(col => {
+                const day = parseInt(col.getAttribute('data-day'));
+
+                // Reset any existing highlighting
+                col.classList.remove('today-highlight-header', 'today-highlight-cell');
+
+                // Show only if day is within the range [visibleStartDay, anchorDay]
+                if (day >= visibleStartDay && day <= anchorDay) {
+                    col.classList.remove('d-none');
+                    // Apply highlight if this column matches system today
+                    if (isViewingCurrentMonth && day === systemToday) {
+                        const isHeader = col.tagName === 'TH';
+                        col.classList.add(isHeader ? 'today-highlight-header' : 'today-highlight-cell');
+                    }
+                } else {
+                    col.classList.add('d-none');
+                }
+            });
+            const count = anchorDay - visibleStartDay + 1;
+            document.getElementById('visibleDaysDisplay').innerText = count + (count === 1 ? ' Day' : ' Days');
+        }
+
+        function calcForecastTotals() {
+            for (let r = 1; r <= forecastRowCount; r++) {
+                let rowSum = 0;
+                for (let d = 1; d <= totalDays; d++) {
+                    let input = document.getElementsByName(`row_${r}_day_${d}`)[0];
+                    if (input) rowSum += parseFloat(input.value) || 0;
+                }
+                
+                const allocatedPctInput = document.getElementsByName(`row_${r}_allocated_pct`)[0];
+                const allocatedPct = parseFloat(allocatedPctInput.value) || 0;
+                const budgetInput = document.getElementsByName(`row_${r}_budget`)[0];
+                const budgetVal = parseFloat(budgetInput.value) || 0;
+                let calculatedAllocatedBudget = 0;
+
+                const budgetAllocatedValueInput = document.getElementsByName(`row_${r}_budget_allocated_value`)[0];
+                if (budgetAllocatedValueInput) {
+                    calculatedAllocatedBudget = (allocatedPct / 100) * budgetVal;
+                    budgetAllocatedValueInput.value = calculatedAllocatedBudget.toFixed(2);
+                }
+
+                const display = document.getElementById(`f_total_row_${r}`);
+                if (display) {
+                    const balance = budgetVal - rowSum;
+                    display.innerText = balance % 1 === 0 ? balance.toLocaleString() : balance.toFixed(2);
+                    
+                    // Apply red outline if the Remaining Balance is negative (Sum exceeds Budget)
+                    if (balance < 0) {
+                        display.style.outline = "2px solid #dc3545";
+                        display.style.outlineOffset = "-2px";
+                    } else {
+                        display.style.outline = "none";
+                    }
+
+                    const usageRatio = calculatedAllocatedBudget > 0 ? (rowSum / calculatedAllocatedBudget) : 0;
+                    display.classList.remove('text-primary', 'text-success', 'text-warning', 'text-danger');
+                    if (balance < 0 || usageRatio >= 1.0) display.classList.add('text-danger');
+                    else if (usageRatio >= 0.7) display.classList.add('text-warning');
+                    else display.classList.add('text-success');
+                }
+            }
+        }
+
+        function adjustVisibleDays(delta) {
+            if (delta > 0) {
+                // Plus: Show more older days (move start backward)
+                visibleStartDay = Math.max(1, visibleStartDay - 1);
+            } else {
+                // Minus: Hide old days (move start forward, but don't cross today)
+                visibleStartDay = Math.min(anchorDay, visibleStartDay + 1);
+            }
+            updateColumnVisibility();
+        }
+
+        function jumpToDays(count) {
+            // Reset anchorDay to natural Today/End of month before applying preset
+            anchorDay = naturalAnchor;
+            visibleStartDay = Math.max(1, anchorDay - count + 1);
+            updateColumnVisibility();
+        }
+
+        function applyCustomRange() {
+            const from = parseInt(document.getElementById('customFrom').value);
+            const to = parseInt(document.getElementById('customTo').value);
+            
+            if (isNaN(from) || isNaN(to) || from < 1 || to > totalDays || from > to) {
+                alert(`Please enter a valid day range (1 to ${totalDays}).`);
+                return;
+            }
+            
+            visibleStartDay = from;
+            anchorDay = to;
+            updateColumnVisibility();
+        }
+
+        function populateDaysDropdown() {
+            const list = document.getElementById('daysSelectionList');
+            if(!list) return;
+            list.innerHTML = '';
+            
+            // Add standard range options for quick selection
+            const presets = [1, 3, 7, 15, totalDays];
+            presets.forEach(p => {
+                const label = p === totalDays ? 'Full Month' : p + ' Day' + (p > 1 ? 's' : '');
+                list.innerHTML += '<li><a class="dropdown-item py-2 rounded-3" href="#" onclick="jumpToDays(' + p + ')">' + label + '</a></li>';
+            });
+
+            // Add custom range picker
+            list.innerHTML += `<li><hr class="dropdown-divider"></li>`;
+            list.innerHTML += `
+                <li onclick="event.stopPropagation()">
+                    <div class="px-3 py-2">
+                        <label class="small fw-bold mb-2 d-block text-dark">Custom Day Range</label>
+                        <div class="d-flex gap-2 align-items-center">
+                            <input type="number" id="customFrom" class="form-control form-control-sm text-center fw-bold" min="1" max="${totalDays}" value="${visibleStartDay}" style="width: 80px; border-color: #cbd5e1;">
+                            <span class="text-muted small">to</span>
+                            <input type="number" id="customTo" class="form-control form-control-sm text-center fw-bold" min="1" max="${totalDays}" value="${anchorDay}" style="width: 80px; border-color: #cbd5e1;">
+                            <button type="button" class="btn btn-primary btn-sm px-2 fw-bold" onclick="applyCustomRange()">Apply</button>
+                        </div>
+                    </div>
+                </li>`;
+        }
+
+        function calculateTotals() {
+            document.querySelectorAll('tbody tr').forEach(row => {
+                const inputs = row.querySelectorAll('.day-input');
+                // Skip rows that have no inputs
+                if (inputs.length === 0) return;
+
+                let rSum = 0;
+                let rAvgCount = 0;
+                let isAvgRow = false;
+
+                inputs.forEach(input => {
+                    // Check if the row is a percentage row using data attribute or class
+                    if (input.dataset.calc === 'avg' || input.classList.contains('percent')) {
+                        isAvgRow = true;
+                    }
+
+                    const val = parseFloat(input.value);
+                    if (!isNaN(val)) {
+                        rSum += val;
+                        rAvgCount++;
+                    }
+                });
+
+                const totalCell = row.querySelector('.row-total');
+                if (totalCell) {
+                    // Precise Calculation: Average for % rows, Sum for Numeric rows
+                    let rowResult = isAvgRow 
+                        ? (rAvgCount > 0 ? rSum / rAvgCount : 0) 
+                        : rSum;
+
+                    // Format: Show 1 decimal place if not a whole number
+                    const rowResultStr = (rowResult % 1 === 0) ? rowResult.toLocaleString() : rowResult.toFixed(1);
+
+                    if (isAvgRow) {
+                        totalCell.innerText = (rAvgCount > 0 ? rowResultStr + '%' : '-'); 
+                        totalCell.style.color = '#059669'; // Emerald Green for Percentages
+                    } else {
+                        totalCell.innerText = (rAvgCount > 0 ? rowResultStr : '0'); 
+                        totalCell.style.color = '#2563eb'; // Blue for Numerical Totals
+                    }
+                }
+            });
+        }
+
+        function validatePercentageInputs() {
+            document.querySelectorAll('.day-input.percent').forEach(input => {
+                const val = parseFloat(input.value) || 0;
+                if (val > 100) {
+                    input.classList.add('percent-invalid');
+                } else {
+                    input.classList.remove('percent-invalid');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Bootstrap components
+            const modalEl = document.getElementById('staffVerifyModal');
+            if (modalEl) verifyModal = new bootstrap.Modal(modalEl);
+
+            updateColumnVisibility();
+            populateDaysDropdown();
+            
+            // Auto-restore department filter from URL query parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            let deptParam = urlParams.get('dept');
+            if (!deptParam || deptParam === 'ALL') deptParam = 'LV';
+
+            const btnClass = deptParam === 'LV' ? '.btn-lv' : '.btn-ev';
+            const btn = document.querySelector(`.dept-toggle ${btnClass}`);
+            if (btn) filterDepartment(deptParam, btn);
+
+            // Auto-switch to forecast mode if accessed via sidebar link with #forecast hash
+            if (window.location.hash === '#forecast') {
+                switchEntryMode('forecast');
+            }
+
+            // Add event listeners to all inputs for real-time calculation
+            // Specific listener for Productivity Average logic
+            document.querySelectorAll('.prod-lv, .prod-saf').forEach(input => {
+                input.addEventListener('input', function() {
+                    const day = this.name.split('_').pop();
+                    const lvInput = document.getElementsByName(`val_9_2_${day}`)[0];
+                    const safInput = document.getElementsByName(`val_9_3_${day}`)[0];
+                    const bothInput = document.getElementsByName(`val_9_4_${day}`)[0];
+                    
+                    if(lvInput && safInput && bothInput) {
+                        const lvVal = parseFloat(lvInput.value) || 0;
+                        const safVal = parseFloat(safInput.value) || 0;
+                        bothInput.value = lvVal > 0 || safVal > 0 ? ((lvVal + safVal) / 2).toFixed(1) : "";
+                        if (bothInput.value !== "") bothInput.classList.add('is-dirty');
+                        validatePercentageInputs();
+                        calculateTotals(); // Trigger horizontal total update for the Both Plant row
+                    }
+                });
+            });
+
+            // Efficient single initialization
+            validatePercentageInputs();
+            calculateTotals();
+            calcForecastTotals();
+
+            // Logic to highlight Actual vs Target performance in real-time
+            function refreshTargetHighlighting(sno, day) {
+                const rows = document.querySelectorAll(`tr[data-sno="${sno}"]`);
+                let targetVal = null;
+                let actualInputs = [];
+
+                rows.forEach(row => {
+                    const subIdx = row.querySelector('input[name^="meta_param_"]').name.split('_')[3];
+                    const paramName = document.getElementsByName(`meta_param_${sno}_${subIdx}`)[0].value.toLowerCase();
+                    const input = document.getElementsByName(`val_${sno}_${subIdx}_${day}`)[0];
+                    if (!input) return;
+
+                    // Identify if row is a Target source or an Actual observer
+                    if (paramName.includes('target') || paramName.includes('plan')) {
+                        const val = parseFloat(input.value);
+                        if (!isNaN(val)) targetVal = val;
+                    } else if (paramName.includes('actual') || paramName.includes('(lv)') || paramName.includes('(saf)') || paramName.includes('both plant')) {
+                        actualInputs.push(input);
+                    }
+                });
+
+                actualInputs.forEach(input => {
+                    input.classList.remove('meet-target', 'below-target');
+                    const val = parseFloat(input.value);
+                    if (targetVal !== null && !isNaN(val) && input.value !== "") {
+                        if (val >= targetVal) input.classList.add('meet-target');
+                        else input.classList.add('below-target');
+                    }
+                });
+            }
+
+            document.querySelectorAll('#productionView .day-input').forEach(input => {
+                input.addEventListener('input', function() {
+                    const parts = this.name.split('_');
+                    if (parts.length === 4) refreshTargetHighlighting(parts[1], parts[3]);
+                });
+            });
+
+            // Auto-propagate Target/Plan values from Day 1 to all other days in Production View
+            document.querySelectorAll('#productionView .day-column[data-day="1"] .day-input').forEach(day1Input => {
+                day1Input.addEventListener('input', function() {
+                    const row = this.closest('tr');
+                    const sno = row.dataset.sno;
+                    const parts = this.name.split('_');
+                    if (parts.length !== 4) return;
+                    const subIdx = parts[2];
+                    const paramInput = document.getElementsByName(`meta_param_${sno}_${subIdx}`)[0];
+                    const paramName = paramInput ? paramInput.value : "";
+                    if (paramName.toLowerCase().includes('target') || paramName.toLowerCase().includes('plan')) {
+                        const val = this.value;
+                        for (let d = 2; d <= totalDays; d++) {
+                            const targetInput = document.getElementsByName(`val_${sno}_${subIdx}_${d}`)[0];
+                            if (targetInput && !targetInput.readOnly) {
+                                targetInput.value = val;
+                                targetInput.classList.add('is-dirty');
+                                window.isProductionDirty = true;
+                            }
+                        }
+                        calculateTotals();
+                    }
+                });
+            });
+
+            // Enter key navigation: Move to the input box directly below
+            // Added logic to trigger highlights on initial load
+            document.querySelectorAll('#productionView tbody tr.parent-row').forEach(row => {
+                const sno = row.dataset.sno;
+                for (let d = 1; d <= totalDays; d++) {
+                    refreshTargetHighlighting(sno, d);
+                }
+            });
+
+            // Added Ctrl+S and Ctrl+Z support
+            document.addEventListener('keydown', function(e) {
+                // Ctrl + S: Save All Data
+                if (e.ctrlKey && e.key.toLowerCase() === 's') {
+                    e.preventDefault();
+                    window.syncAllData();
+                    return;
+                }
+
+                // Ctrl + Z: Undo Last Action
+                if (e.ctrlKey && e.key.toLowerCase() === 'z') {
+                    if (undoStack.length > 0) {
+                        e.preventDefault();
+                        applyUndo();
+                    }
+                    return;
+                }
+
+                if (e.key === 'Enter' && e.target.classList.contains('day-input')) {
+                    e.preventDefault();
+                    const currentTd = e.target.closest('td');
+                    const day = currentTd.dataset.day;
+                    const currentRow = currentTd.parentElement;
+                    // Filter for rows that are actually visible to the user
+                    const allVisibleRows = Array.from(document.querySelectorAll('tbody tr')).filter(row => row.offsetParent !== null);
+                    const currentIndex = allVisibleRows.indexOf(currentRow);
+                    
+                    if (currentIndex > -1 && currentIndex < allVisibleRows.length - 1) {
+                        const nextInput = allVisibleRows[currentIndex + 1].querySelector(`td[data-day="${day}"] input:not([readonly])`);
+                        if (nextInput) {
+                            nextInput.focus();
+                            nextInput.select(); // Select text for easier overwriting
+                        }
+                    }
+                }
+            });
+
+            // Multi-row and Multi-column Paste functionality (Excel/Sheets block copy)
+            document.addEventListener('paste', function(e) {
+                let target = e.target;
+                if (target.tagName !== 'INPUT') {
+                    const possibleInput = target.closest('td')?.querySelector('input:not([readonly])');
+                    if (possibleInput) {
+                        target = possibleInput;
+                    }
+                }
+                if (!target || target.tagName !== 'INPUT' || target.readOnly) return;
+
+                const pasteData = (e.clipboardData || window.clipboardData).getData('text');
+                if (!pasteData) return;
+
+                const lines = pasteData.trim().split(/\r?\n/);
+                if (lines.length === 0) return;
+
+                const targetTd = target.closest('td');
+                const targetTr = target.closest('tr');
+                if (!targetTd || !targetTr) return;
+
+                const forecastView = document.getElementById('forecastView');
+                const productionView = document.getElementById('productionView');
+                const isForecast = forecastView && forecastView.contains(target);
+                const isProduction = productionView && productionView.contains(target);
+
+                const activeView = isForecast ? forecastView : productionView;
+                if (!activeView) return;
+
+                e.preventDefault();
+                captureState();
+
+                // Get visible rows in current active view (respects search and dept filters)
+                const allVisibleRows = Array.from(activeView.querySelectorAll('tbody tr')).filter(row => row.offsetParent !== null);
+                const startRowIndex = allVisibleRows.indexOf(targetTr);
+                if (startRowIndex === -1) return;
+
+                // Detect if pasting into the day grid (Stable against rowspans)
+                const startTdDay = target.closest('.day-column');
+                const startDayNum = startTdDay ? parseInt(startTdDay.dataset.day) : null;
+
+                // Fallback index logic for static columns (Staff, GL, Budget etc)
+                const startRowInputs = Array.from(targetTr.querySelectorAll('input:not([type="hidden"]):not([readonly])'))
+                    .filter(input => input.offsetParent !== null);
+                const startInputIdx = startRowInputs.indexOf(target);
+
+                lines.forEach((line, rowOffset) => {
+                    const targetRow = allVisibleRows[startRowIndex + rowOffset];
+                    if (!targetRow) return;
+
+                    // Split by tab (Excel/Google Sheets standard)
+                    const values = line.split(/\t/);
+                    values.forEach((val, colOffset) => {
+                        let input = null;
+                        if (startDayNum !== null) {
+                            // Numerical Grid Coordinate Lookup
+                            const currentDay = startDayNum + colOffset;
+                            input = targetRow.querySelector(`td.day-column[data-day="${currentDay}"] input:not([readonly])`);
+                        } else {
+                            // Static Column Index Fallback
+                            const targetRowInputs = Array.from(targetRow.querySelectorAll('input:not([type="hidden"]):not([readonly])'))
+                                .filter(input => input.offsetParent !== null);
+                            input = targetRowInputs[startInputIdx + colOffset];
+                        }
+
+                        if (input) {
+                            const rawVal = val.trim();
+                            // Only strip currency/percentage symbols and spaces for numerical cells
+                            let cleanVal = (input.type === 'number') ? rawVal.replace(/[₹%,\s]/g, '') : rawVal;
+                            
+                            // Smart extraction: if target is number but value is mixed, try to extract numeric portion
+                            if (input.type === 'number' && isNaN(parseFloat(cleanVal)) && cleanVal !== "") {
+                                const numMatch = cleanVal.match(/-?\d+(\.\d+)?/);
+                                cleanVal = numMatch ? numMatch[0] : "";
+                            }
+                            
+                            input.value = cleanVal;
+                            input.classList.add('is-dirty');
+                            if (isProduction) window.isProductionDirty = true;
+                            if (isForecast) window.isForecastDirty = true;
+                            input.dispatchEvent(new Event('input', { bubbles: true }));
+                        }
+                    });
+                });
+
+                if (isProduction) calculateTotals();
+                if (isForecast) calcForecastTotals();
+            });
+
+            // AJAX Submission for Forecast Form
+            window.syncAllData = async function() {
+                const syncBtn = document.getElementById('syncNowBtn');
+                const syncIcon = document.getElementById('syncIcon');
+                const syncText = document.getElementById('syncText');
+                
+                // Start Animation
+                syncBtn.disabled = true;
+                syncIcon.className = "fa-solid fa-sync fa-spin";
+                syncText.innerText = "Syncing...";
+
+                let tasks = [];
+                if (window.isProductionDirty) tasks.push(saveProductionData(false));
+                if (window.isForecastDirty) tasks.push(saveForecastData(false));
+
+                if (tasks.length === 0) {
+                    syncIcon.className = "fa-solid fa-check-circle";
+                    syncText.innerText = "Up to Date";
+                    syncBtn.classList.replace('btn-primary', 'btn-success');
+                } else {
+                    try {
+                        await Promise.all(tasks);
+                        syncIcon.className = "fa-solid fa-check-circle";
+                        syncText.innerText = "Synced!";
+                        syncBtn.classList.replace('btn-primary', 'btn-success');
+                    } catch (err) {
+                        syncIcon.className = "fa-solid fa-exclamation-triangle";
+                        syncText.innerText = "Sync Error";
+                        syncBtn.classList.replace('btn-primary', 'btn-danger');
+                    }
+                }
+
+                // Reset button state after 3 seconds
+                setTimeout(() => {
+                    syncIcon.className = "fa-solid fa-sync";
+                    syncBtn.classList.remove('btn-success', 'btn-danger');
+                    syncBtn.classList.add('btn-primary');
+                    syncText.innerText = "Sync Now";
+                    syncBtn.disabled = false;
+                }, 3000);
+            };
+
+            window.isProductionDirty = false;
+
+            async function saveProductionData(isAuto = false) {
+                const form = document.getElementById('productionForm');
+                if (!form) return;
+                
+                const btn = form.querySelector('button[type="submit"]');
+                const statusEl = document.getElementById('productionAutoSaveStatus');
+                const originalContent = btn.innerHTML;
+
+                if (!isAuto) {
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Saving...';
+                    btn.disabled = true;
+                } else if (statusEl) {
+                    statusEl.innerHTML = '<i class="bi bi-cloud-arrow-up-fill text-muted me-1"></i>Auto-saving...';
+                }
+
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        body: JSON.stringify(data),
+                        headers: { 
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest' 
+                        }
+                    });
+
+                    const contentType = response.headers.get("content-type");
+                    if (!contentType || contentType.indexOf("application/json") === -1) {
+                        throw new Error('Server returned invalid response.');
+                    }
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        window.isProductionDirty = false;
+                        localStorage.removeItem(getDraftKey('production'));
+                        const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        
+                        if (!isAuto) {
+                            btn.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Saved!';
+                            btn.classList.replace('btn-primary', 'btn-success');
+                            setTimeout(() => {
+                                btn.innerHTML = originalContent;
+                                btn.classList.replace('btn-success', 'btn-primary');
+                                btn.disabled = false;
+                            }, 2500);
+                        }
+                        
+                        if (statusEl) {
+                            statusEl.innerHTML = `<i class="bi bi-check-all text-success me-1"></i>Last saved: ${now}`;
+                        }
+                        form.querySelectorAll('.is-dirty').forEach(el => el.classList.remove('is-dirty'));
+                        calculateTotals();
+                    } else {
+                        throw new Error(result.message || 'Save failed');
+                    }
+                } catch (err) {
+                    console.error('Save Error:', err);
+                    if (!isAuto) {
+                        btn.innerHTML = originalContent;
+                        btn.disabled = false;
+                        if (form && typeof form.submit === 'function') {
+                            // Fallback to a regular form POST if AJAX save fails.
+                            form.submit();
+                            return;
+                        }
+                        alert('Error saving data: ' + err.message);
+                    } else if (statusEl) {
+                        statusEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill text-danger me-1"></i>Auto-save failed';
+                    }
+                }
+            }
+
+            window.isForecastDirty = false;
+
+            async function saveForecastData(isAuto = false) {
+                const form = document.getElementById('forecastForm');
+                if (!form) return;
+                
+                const btn = form.querySelector('button[type="submit"]');
+                const statusEl = document.getElementById('forecastAutoSaveStatus');
+                const originalContent = btn.innerHTML;
+
+                if (!isAuto) {
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Saving...';
+                    btn.disabled = true;
+                } else if (statusEl) {
+                    statusEl.innerHTML = '<i class="bi bi-cloud-arrow-up-fill text-muted me-1"></i>Auto-saving...';
+                }
+
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        body: JSON.stringify(data),
+                        headers: { 
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest' 
+                        }
+                    });
+
+                    const contentType = response.headers.get("content-type");
+                    if (!contentType || contentType.indexOf("application/json") === -1) {
+                        throw new Error('Server returned invalid response. Your session might have expired.');
+                    }
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        window.isForecastDirty = false;
+                        localStorage.removeItem(getDraftKey('forecast'));
+                        const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        
+                        if (!isAuto) {
+                            btn.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Saved!';
+                            btn.classList.replace('btn-primary', 'btn-success');
+                            setTimeout(() => {
+                                btn.innerHTML = originalContent;
+                                btn.classList.replace('btn-success', 'btn-primary');
+                                btn.disabled = false;
+                            }, 2500);
+                        }
+                        
+                        if (statusEl) {
+                            statusEl.innerHTML = `<i class="bi bi-check-all text-success me-1"></i>Last saved: ${now}`;
+                        }
+                        form.querySelectorAll('.is-dirty').forEach(el => el.classList.remove('is-dirty'));
+                        calcForecastTotals();
+                    } else {
+                        throw new Error(result.message || 'Save failed');
+                    }
+                } catch (err) {
+                    console.error('Save Error:', err);
+                    if (!isAuto) {
+                        btn.innerHTML = originalContent;
+                        btn.disabled = false;
+                        if (form && typeof form.submit === 'function') {
+                            // Fallback to a regular form POST if AJAX save fails.
+                            form.submit();
+                            return;
+                        }
+                        alert('Error saving forecast: ' + err.message);
+                    } else if (statusEl) {
+                        statusEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill text-danger me-1"></i>Auto-save failed';
+                    }
+                }
+            }
+
+            const forecastForm = document.getElementById('forecastForm');
+            if (forecastForm) {
+                forecastForm.addEventListener('submit', (e) => { e.preventDefault(); saveForecastData(false); });
+                forecastForm.addEventListener('input', (e) => { 
+                    window.isForecastDirty = true;
+                    if (e.target.tagName === 'INPUT') e.target.classList.add('is-dirty');
+                    saveToLocal('forecast');
+                });
+
+                // Background Auto-save every 60 seconds if data has changed
+                setInterval(() => { if (window.isForecastDirty) saveForecastData(true); }, 60000);
+            }
+
+            const productionForm = document.getElementById('productionForm');
+            if (productionForm) {
+                productionForm.addEventListener('submit', (e) => { e.preventDefault(); saveProductionData(false); });
+                productionForm.addEventListener('input', (e) => { 
+                    window.isProductionDirty = true;
+                    if (e.target.tagName === 'INPUT') e.target.classList.add('is-dirty');
+                    saveToLocal('production');
+                });
+
+                // Background Auto-save every 60 seconds if data has changed
+                setInterval(() => { if (window.isProductionDirty) saveProductionData(true); }, 60000);
+            }
+
+            // --- Bulk Selection Logic ---
+            window.selectAllVisibleInputs = function() {
+                const activeView = document.getElementById('productionView').style.display !== 'none' ? '#productionView' : '#forecastView';
+                document.querySelectorAll('.day-input.selected-range').forEach(el => el.classList.remove('selected-range'));
+                document.querySelectorAll('.header-highlight').forEach(el => el.classList.remove('header-highlight'));
+                
+                document.querySelectorAll(`${activeView} .day-input`).forEach(input => {
+                    if (input.closest('tr').style.display !== 'none') {
+                        input.classList.add('selected-range');
+                    }
+                });
+
+                // Highlight all visible column headers
+                document.querySelectorAll(`${activeView} thead th.day-column:not(.d-none)`).forEach(th => th.classList.add('header-highlight'));
+                // Highlight all visible row headers
+                document.querySelectorAll(`${activeView} tbody tr`).forEach(tr => {
+                    if (tr.style.display !== 'none') {
+                        tr.querySelectorAll('.sticky-col').forEach(td => td.classList.add('header-highlight'));
+                    }
+                });
+            };
+
+            window.selectColumnOrRow = function(e, type, val) {
+                const activeView = document.getElementById('productionView').style.display !== 'none' ? '#productionView' : '#forecastView';
+                
+                if (!e.shiftKey) {
+                    document.querySelectorAll('.day-input.selected-range').forEach(el => el.classList.remove('selected-range'));
+                    document.querySelectorAll('.header-highlight').forEach(el => el.classList.remove('header-highlight'));
+                }
+
+                if (type === 'col') {
+                    // Highlight column header
+                    const header = document.querySelector(`${activeView} thead th.day-column[data-day="${val}"]`);
+                    if (header) header.classList.add('header-highlight');
+
+                    document.querySelectorAll(`${activeView} td[data-day="${val}"] .day-input`).forEach(input => {
+                        if (input.closest('tr').style.display !== 'none') input.classList.add('selected-range');
+                    });
+                } else if (type === 'row') {
+                    const tr = val.closest('tr');
+                    // Highlight row headers
+                    tr.querySelectorAll('.sticky-col').forEach(td => td.classList.add('header-highlight'));
+
+                    tr.querySelectorAll('.day-input').forEach(input => input.classList.add('selected-range'));
+                    if (tr.classList.contains('parent-row')) {
+                        const sno = tr.dataset.sno;
+                        document.querySelectorAll(`.subrow-group-${sno}`).forEach(child => {
+                            child.querySelectorAll('.sticky-col').forEach(td => td.classList.add('header-highlight'));
+                            child.querySelectorAll('.day-input').forEach(input => input.classList.add('selected-range'));
+                        });
+                    }
+                } else if (type === 'all-params') {
+                    selectAllVisibleInputs();
+                }
+            };
+
+            // --- Range Selection & Deletion Logic ---
+            let isSelecting = false;
+            let startCell = null;
+            let currentView = null;
+            let cellRegistry = null;
+            let lastTarget = null;
+            let visibleRegistry = null;
+
+            // --- Session Heartbeat ---
+            // Automatically pings the server every 5 minutes to prevent session expiration while typing
+            setInterval(() => { fetch('/api/heartbeat').catch(() => {}); }, 5 * 60 * 1000);
+
+            function refreshCellRegistry(viewId) {
+                const selector = viewId === 'prod' ? '#productionView' : '#forecastView';
+                const allCells = Array.from(document.querySelectorAll(`${selector} .day-input`));
+                cellRegistry = allCells.map(el => ({ el, info: getCellInfo(el) }));
+                // Pre-filter visible cells on mousedown to speed up mouseover loops
+                visibleRegistry = cellRegistry.filter(item => {
+                    return item.el.offsetParent !== null;
+                });
+            }
+
+            function getCellInfo(el) {
+                const td = el.closest('.day-column');
+                if (!td) return null;
+                const tr = td.parentElement;
+                const tbody = tr.parentElement;
+                return {
+                    day: parseInt(td.dataset.day),
+                    rowIdx: Array.from(tbody.rows).indexOf(tr),
+                    view: el.closest('#productionView') ? 'prod' : 'forecast'
+                   };
+            }
+
+            document.addEventListener('mousedown', (e) => {
+                if (e.target.classList.contains('day-input')) {
+                    const info = getCellInfo(e.target);
+                    if (info) {
+                        isSelecting = true;
+                        startCell = info;
+                        currentView = info.view;
+                        refreshCellRegistry(currentView);
+                        if (!e.shiftKey) {
+                            document.querySelectorAll('.day-input.selected-range').forEach(el => el.classList.remove('selected-range'));
+                            document.querySelectorAll('.header-highlight').forEach(el => el.classList.remove('header-highlight'));
+                        }
+                        e.target.classList.add('selected-range');
+
+                        // Highlight initial headers
+                        const viewSelector = currentView === 'prod' ? '#productionView' : '#forecastView';
+                        const th = document.querySelector(`${viewSelector} thead th.day-column[data-day="${info.day}"]`);
+                        if (th) th.classList.add('header-highlight');
+                        const row = e.target.closest('tr');
+                        if (row) {
+                            row.querySelectorAll('.sticky-col').forEach(td => td.classList.add('header-highlight'));
+                        }
+                    }
+                } else if (!e.target.closest('.day-input')) {
+                    document.querySelectorAll('.day-input.selected-range').forEach(el => el.classList.remove('selected-range'));
+                    document.querySelectorAll('.header-highlight').forEach(el => el.classList.remove('header-highlight'));
+                }
+            });
+
+            document.addEventListener('mouseover', (e) => {
+                if (isSelecting && e.target.classList.contains('day-input') && e.target !== lastTarget) {
+                    lastTarget = e.target;
+                    const info = getCellInfo(e.target);
+                    if (info && info.view === currentView) {
+                        const minDay = Math.min(startCell.day, info.day);
+                        const maxDay = Math.max(startCell.day, info.day);
+                        const minRow = Math.min(startCell.rowIdx, info.rowIdx);
+                        const maxRow = Math.max(startCell.rowIdx, info.rowIdx);
+                        
+                        const viewSelector = currentView === 'prod' ? '#productionView' : '#forecastView';
+                        document.querySelectorAll(`${viewSelector} .header-highlight`).forEach(el => el.classList.remove('header-highlight'));
+
+                        visibleRegistry.forEach(item => {
+                            const c = item.info;
+                            if (c && c.day >= minDay && c.day <= maxDay && c.rowIdx >= minRow && c.rowIdx <= maxRow) {
+                                item.el.classList.add('selected-range');
+                            } else {
+                                item.el.classList.remove('selected-range');
+                            }
+                        });
+
+                        // Highlight Column Headers
+                        for (let d = minDay; d <= maxDay; d++) {
+                            const th = document.querySelector(`${viewSelector} thead th.day-column[data-day="${d}"]`);
+                            if (th) th.classList.add('header-highlight');
+                        }
+
+                        // Highlight Row Headers
+                        const tbody = document.querySelector(`${viewSelector} tbody`);
+                        for (let r = minRow; r <= maxRow; r++) {
+                            const row = tbody.rows[r];
+                            if (row) {
+                                row.querySelectorAll('.sticky-col').forEach(td => td.classList.add('header-highlight'));
+                            }
+                        }
+                    }
+                }
+            });
+
+            document.addEventListener('mouseup', () => { isSelecting = false; });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Delete' || e.key === 'Backspace') {
+                    const selected = document.querySelectorAll('.day-input.selected-range');
+                    if (selected.length > 1 || (selected.length === 1 && e.key === 'Delete')) {
+                        captureState(); // Snapshot before range delete
+
+                        selected.forEach(input => {
+                            if (!input.readOnly) {
+                                input.value = '';
+                                input.classList.add('is-dirty');
+                                if (input.closest('#productionForm')) window.isProductionDirty = true;
+                                if (input.closest('#forecastForm')) window.isForecastDirty = true;
+                            }
+                        });
+                        calculateTotals();
+                        calcForecastTotals();
+                        validatePercentageInputs();
+                        if (selected.length > 1) e.preventDefault();
+                    }
+                }
+            });
+
+            // Warn user before leaving if there are unsaved changes
+            window.addEventListener('beforeunload', (e) => { if (window.isForecastDirty || window.isProductionDirty) { e.preventDefault(); e.returnValue = ''; } });
+
+            loadFromLocal();
+        });
+        function captureState() {
+            const activeViewId = document.getElementById('productionView').style.display !== 'none' ? 'productionView' : 'forecastView';
+            const container = document.getElementById(activeViewId);
+            // Capture all relevant inputs in the current view
+            const inputs = container.querySelectorAll('.day-input, .staff-input, input[name*="allocated_pct"], input[name*="budget"]');
+            const state = [];
+            inputs.forEach(input => {
+                state.push({ name: input.name, value: input.value });
+            });
+            undoStack.push(state);
+            if (undoStack.length > MAX_HISTORY) undoStack.shift();
+        }
+
+        function applyUndo() {
+            const state = undoStack.pop();
+            if (!state || !Array.isArray(state)) return;
+            
+            state.forEach(item => {
+                const el = document.getElementsByName(item.name)[0];
+                if (el && el.value !== item.value) {
+                    el.value = item.value;
+                    el.classList.add('is-dirty');
+                    if (el.closest('#productionForm')) window.isProductionDirty = true;
+                    if (el.closest('#forecastForm')) window.isForecastDirty = true;
+                }
+            });
+            
+            // Refresh UI calculations
+            calculateTotals();
+            calcForecastTotals();
+            validatePercentageInputs();
+        }
+
+        // --- Row Visibility Functions ---
+        window.toggleRowVisibility = function(el, view, sno = null) {
+            if (view === 'prod' && sno) {
+                // For Production: find all rows in the group to handle rowspans correctly
+                const rows = document.querySelectorAll(`#productionView tr[data-sno="${sno}"]`);
+                rows.forEach(r => r.classList.add('manual-hidden'));
+            } else {
+                // For Forecast: hide the immediate row
+                const row = el.closest('tr');
+                if (row) row.classList.add('manual-hidden');
+            }
+        };
+
+        window.unhideAllRows = function() {
+            document.querySelectorAll('tr.manual-hidden').forEach(r => {
+                r.classList.remove('manual-hidden');
+            });
+        };
+
+        window.toggleColumnVisibility = function(day) {
+            document.querySelectorAll(`.day-column[data-day="${day}"]`).forEach(col => {
+                col.classList.add('column-hidden');
+            });
+        };
+
+        window.unhideAllColumns = function() {
+            document.querySelectorAll('.day-column.column-hidden').forEach(col => {
+                col.classList.remove('column-hidden');
+            });
+            if (typeof updateColumnVisibility === 'function') updateColumnVisibility();
+        };
+
+        function filterDepartment(dept, btn) {
+            document.getElementById('activeDeptInput').value = dept;
+            const buttons = btn.parentElement.querySelectorAll('.dept-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.getElementById('tableSearch').value = ''; // Clear search input
+            filterTable(); // Re-apply table filter to ensure all rows are considered
+
+            const rows = document.querySelectorAll('tbody tr[data-dept]');
+            rows.forEach(row => {
+                if (dept === 'ALL') {
+                    row.style.display = '';
+                } else {
+                    row.style.display = (row.getAttribute('data-dept') === dept) ? '' : 'none';
+                }
+            });
+            try {
+                calculateTotals();
+            } catch(e) {
+                console.error("Calculation skipped during filter:", e);
+            }
+        }
+
+        function toggleRowGroup(sno) {
+            const parentRow = document.querySelector(`.parent-row[data-sno="${sno}"]`);
+            const childRows = document.querySelectorAll(`.subrow-group-${sno}`);
+            const toggleIcon = parentRow.querySelector('.row-toggle');
+            
+            const isExpanded = !parentRow.classList.contains('row-collapsed');
+            
+            if (isExpanded) {
+                parentRow.classList.add('row-collapsed');
+                toggleIcon.classList.replace('bi-dash-square', 'bi-plus-square');
+                // When collapsing, we need to temporarily set rowspan of sticky cells to 1
+                parentRow.querySelectorAll('[rowspan]').forEach(el => {
+                    el.dataset.origRowspan = el.rowSpan;
+                    el.rowSpan = 1;
+                });
+                childRows.forEach(row => row.classList.add('hidden-subrow'));
+            } else {
+                parentRow.classList.remove('row-collapsed');
+                toggleIcon.classList.replace('bi-plus-square', 'bi-dash-square');
+                parentRow.querySelectorAll('[rowspan]').forEach(el => {
+                    el.rowSpan = el.dataset.origRowspan || 1;
+                });
+                childRows.forEach(row => row.classList.remove('hidden-subrow'));
+            }
+        }
+
+        function toggleAllRows() {
+            document.querySelectorAll('.parent-row[data-sno]').forEach(row => {
+                toggleRowGroup(row.dataset.sno);
+            });
+        }
+
+        function toggleDayColumns() {
+            const table = document.querySelector('.table');
+        }
+
+        let allDayColumnsHidden = false;
+        function toggleAllDayColumnsVisibility() {
+            const dayColumns = document.querySelectorAll('.day-column');
+            const btn = document.getElementById('btnToggleAllDays');
+            
+            allDayColumnsHidden = !allDayColumnsHidden;
+
+            dayColumns.forEach(col => {
+                if (allDayColumnsHidden) {
+                    col.style.display = 'none';
+                } else {
+                    col.style.display = 'table-cell';
+                }
+            });
+
+            if (allDayColumnsHidden) {
+                btn.innerHTML = '<i class="bi bi-calendar-check me-1"></i> Show All Days';
+                btn.classList.replace('btn-outline-primary', 'btn-primary');
+            } else {
+                btn.innerHTML = '<i class="bi bi-calendar-x me-1"></i> Hide All Days';
+                btn.classList.replace('btn-primary', 'btn-outline-primary');
+                updateColumnVisibility();
+            }
+        }
+
+        function filterTable() {
+            const query = document.getElementById('tableSearch').value.toLowerCase();
+            const activeDept = document.getElementById('activeDeptInput').value;
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                const dept = row.getAttribute('data-dept');
+                
+                const matchesSearch = text.includes(query);
+                const matchesDept = !dept || activeDept === 'ALL' || dept === activeDept;
+                
+                row.style.display = (matchesSearch && matchesDept) ? '' : 'none';
+            });
+        }
+
+        function openWipeModal() {
+            document.getElementById('wipePasswordInput').value = '';
+            new bootstrap.Modal(document.getElementById('wipeDataModal')).show();
+        }
+
+        function requestPassword(input) {
+            activeInput = input;
+            document.getElementById('verifyPasswordInput').value = '';
+            document.getElementById('verifyError').style.display = 'none';
+            verifyModal.show();
+        }
+
+        function cancelStaffChange() {
+            if (activeInput) {
+                activeInput.value = activeInput.getAttribute('data-original');
+            }
+            verifyModal.hide();
+        }
+
+        async function confirmStaffChange() {
+            const password = document.getElementById('verifyPasswordInput').value;
+            const response = await fetch('/verify-password', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ password })
+            });
+
+            if (response.ok) {
+                const newValue = activeInput.value;
+                activeInput.setAttribute('data-original', newValue);
+                
+                // Update linked hidden inputs for database saving
+                const metaFields = activeInput.getAttribute('data-meta').split(',');
+                metaFields.forEach(id => {
+                    const hidden = document.getElementsByName(id)[0];
+                    if (hidden) hidden.value = newValue;
+                });
+                
+                verifyModal.hide();
+            } else {
+                document.getElementById('verifyError').style.display = 'block';
+            }
+        }
+
+        let columnsFrozen = true;
+        function toggleFreezeColumns() {
+            const tables = document.querySelectorAll('.table');
+            const btn = document.getElementById('btnToggleFreeze');
+            const indicators = document.querySelectorAll('.freeze-indicator');
+            columnsFrozen = !columnsFrozen;
+            
+            tables.forEach(table => {
+                if (columnsFrozen) {
+                    table.classList.remove('columns-unfrozen');
+                } else {
+                    table.classList.add('columns-unfrozen');
+                }
+            });
+
+            indicators.forEach(icon => {
+                if (columnsFrozen) {
+                    icon.classList.replace('bi-pin-angle', 'bi-pin-angle-fill');
+                    icon.classList.add('text-primary');
+                } else {
+                    icon.classList.replace('bi-pin-angle-fill', 'bi-pin-angle');
+                    icon.classList.remove('text-primary');
+                }
+            });
+
+            if (columnsFrozen) {
+                btn.innerHTML = '<i class="bi bi-pin-angle-fill me-1"></i> Unfreeze Identity';
+                btn.classList.replace('btn-primary', 'btn-outline-primary');
+            } else {
+                btn.innerHTML = '<i class="bi bi-pin-angle me-1"></i> Freeze Identity';
+                btn.classList.replace('btn-outline-primary', 'btn-primary');
+            }
+        }
+    </script>
+</body>
+</html> 

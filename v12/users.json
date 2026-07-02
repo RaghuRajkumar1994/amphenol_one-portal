@@ -1,0 +1,26 @@
+{
+    "admin": {
+        "password": "admin123",
+        "redirect": "/server_control"
+    },
+    "production": {
+        "password": "prod123",
+        "redirect": "/production_dashboard"
+    },
+    "scrap": {
+        "password": "scrap123",
+        "redirect": "/scrapdashboard"
+    },
+    "live": {
+        "password": "live123",
+        "redirect": "/dashboard"
+    },
+    "maint": {
+        "password": "maint123",
+        "redirect": "/maintenance"
+    },
+    "maintenance": {
+        "password": "maint123",
+        "redirect": "/maintenance"
+    }
+}

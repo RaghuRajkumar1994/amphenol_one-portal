@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Control Panel - MIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --admin-bg: #f8fafc;
+            --sidebar-bg: #ffffff;
+            --sidebar-border: #e2e8f0;
+            --primary-indigo: #4f46e5;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success-green: #10b981;
+            --danger-rose: #f43f5e;
+            --info-cyan: #06b6d4;
+        }
+
+        body { 
+            background: var(--admin-bg); 
+            font-family: 'Inter', sans-serif; 
+            min-height: 100vh; 
+            color: var(--text-main); 
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar { 
+            width: 260px; 
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--sidebar-border); 
+            min-height: 100vh; 
+            z-index: 1000; 
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02); 
+        }
+
+        .sidebar .nav-link { 
+            color: #64748b; 
+            padding: 0.8rem 1.25rem; 
+            margin: 0.2rem 1rem; 
+            border-radius: 10px; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            text-decoration: none; 
+            transition: all 0.2s ease; 
+            font-weight: 500;
+            font-size: 0.925rem;
+        }
+
+        .sidebar .nav-link i {
+            font-size: 1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar .nav-link:hover i {
+            transform: scale(1.1);
+        }
+
+        .sidebar .nav-link:hover { 
+            color: var(--primary-indigo); 
+            background: #f1f5f9; 
+        }
+
+        .sidebar .nav-link.active { 
+            color: #ffffff; 
+            background: var(--primary-indigo); 
+            font-weight: 600; 
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .main-content { flex-grow: 1; }
+
+        .admin-card { 
+            background: #ffffff; 
+            border: 1px solid var(--border-color); 
+            border-radius: 16px; 
+            padding: 1.75rem; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+            height: 100%;
+            position: relative;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .admin-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-accent-primary { border-top: 4px solid var(--primary-indigo); }
+        .card-accent-success { border-top: 4px solid var(--success-green); }
+        .card-accent-danger { border-top: 4px solid var(--danger-rose); }
+        .card-accent-info { border-top: 4px solid var(--info-cyan); }
+
+        .navbar { 
+            background: #ffffff !important; 
+            border-bottom: 1px solid var(--border-color); 
+            padding: 1rem 2rem;
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem;
+        }
+        .table tbody td {
+            padding: 1rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .badge-perm {
+            font-weight: 600;
+            padding: 0.4em 0.75em;
+            border-radius: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        {% include 'sidebar.html' %}
+
+        <div class="main-content">
+            <!-- System Alerts -->
+            <div class="container-fluid pt-4 px-4">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category if category != 'message' else 'info' }} alert-dismissible fade show shadow-sm border-0 rounded-4" role="alert">
+                                <i class="fa-solid {{ 'fa-circle-check' if category == 'success' else 'fa-circle-exclamation' }} me-2"></i> {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <nav class="navbar sticky-top">
+                <div class="container-fluid">
+                    <span class="navbar-brand fw-bold text-dark small text-uppercase ls-1"><i class="fa-solid fa-sliders me-2 text-primary"></i>Control Panel</span>
+                    <div class="ms-auto d-flex align-items-center gap-3">
+                        <a href="http://localhost:2417/server_control" target="_blank" class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold">
+                            <i class="fa-solid fa-server me-1"></i> Server Control
+                        </a>
+                        <span class="badge bg-light text-dark border py-2 px-3 rounded-pill fw-semibold">
+                            <i class="bi bi-person-circle me-2 text-primary"></i>Administrator: {{ user }}
+                        </span>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid py-4">
+                <!-- Pending Password Resets Section -->
+                <div class="row g-4 mb-4">
+                    <div class="col-12">
+                        <div class="admin-card card-accent-info">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-clock-rotate-left me-2 text-info"></i>Pending Password Resets</h6>
+                                <span class="badge bg-info-subtle text-info px-3" id="pending-badge-header">{{ reset_requests|length }} requests</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                        <tr class="text-secondary small">
+                                            <th>USER ID</th>
+                                            <th>REQUEST DATE</th>
+                                            <th class="text-end">ACTIONS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pending-requests-tbody">
+                                        {% if reset_requests %}
+                                            {% for r in reset_requests %}
+                                            <tr>
+                                                <td class="fw-bold">{{ r.user_id }}</td>
+                                                <td>{{ r.request_date }}</td>
+                                                <td class="text-end">
+                                                    <form action="{{ url_for('admin_approve_reset', req_id=r.id) }}" method="POST" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 me-1">Approve</button>
+                                                    </form>
+                                                    <form action="{{ url_for('admin_reject_reset', req_id=r.id) }}" method="POST" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Reject</button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        {% else %}
+                                            <tr><td colspan="3" class="text-center text-muted py-3">No pending requests.</td></tr>
+                                        {% endif %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="admin-card card-accent-primary">
+                            <h6 class="fw-bold mb-4 text-dark"><i class="bi bi-people-fill text-primary me-2"></i>Access Management</h6>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 200px;">USER IDENTITY</th>
+                                            <th>PASSWORD (ENCRYPTED)</th>
+                                            <th>DASHBOARD ACCESS</th>
+                                            <th class="text-end">ACTIONS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for u in users %}
+                                        <tr>
+                                            <td class="fw-bold text-dark">{{ u.user_id }}</td>
+                                            <td>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <span class="text-muted" id="pwd-{{ u.user_id | replace('.', '_') }}">••••••••••••</span>
+                                                    <i class="fa-solid fa-eye text-primary small" style="cursor: pointer;" onclick='toggleAdminPassword({{ u.user_id | tojson }}, {{ u.password | tojson }}, this)'></i>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex flex-wrap gap-1">
+                                                    {% for perm in (u.permissions or []) %}
+                                                        <span class="badge bg-info-subtle text-info border border-info-subtle" style="font-size: 0.7rem;">
+                                                            {{ perm | replace('_', ' ') | upper }}
+                                                        </span>
+                                                    {% endfor %}
+                                                    {% if not u.permissions %}
+                                                        <span class="text-muted small opacity-50">No access</span>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                            <td class="text-end">
+                                                <button type="button" class="btn btn-light btn-action text-info me-1" title="Manage Permissions" onclick='openPermissionModal({{ u.user_id | tojson }}, {{ (u.permissions or []) | tojson }})'><i class="bi bi-shield-lock"></i></button>
+                                                <button type="button" class="btn btn-light btn-action text-primary me-1" title="Reset Password" onclick='openResetModal({{ u.user_id | tojson }})'><i class="bi bi-key"></i></button>
+                                                {% if u.user_id != 'admin' %}
+                                                <form action="{{ url_for('admin_delete_user', u_id=u.user_id) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete user {{ u.user_id }}?')">
+                                                    <button type="submit" class="btn btn-light btn-action text-danger"><i class="bi bi-trash"></i></button>
+                                                </form>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="admin-card card-accent-success">
+                            <h6 class="fw-bold mb-4 text-dark"><i class="bi bi-person-plus-fill text-success me-2"></i>Provision New Account</h6>
+                            <form action="{{ url_for('admin_add_user') }}" method="POST">
+                                <div class="mb-3">
+                                    <label class="small fw-bold text-muted mb-2">USER ID</label>
+                                    <input type="text" name="new_user_id" class="form-control rounded-3" placeholder="e.g. planner_lv" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="small fw-bold text-muted mb-2">TEMPORARY PASSWORD</label>
+                                    <input type="password" name="new_password" class="form-control rounded-3" placeholder="••••••••" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 rounded-3 py-2 fw-bold shadow-sm">Create Account</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-12">
+                        <div class="admin-card card-accent-primary">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h6 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-link text-primary me-2"></i>Dashboard Link Configuration</h6>
+                                <small class="text-muted">Links will be opened inside the application frame.</small>
+                            </div>
+                            <form action="{{ url_for('update_dashboard_links') }}" method="POST">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">PRODUCTION DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-industry text-primary"></i></span>
+                                            <input type="url" name="link_production" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.production }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">LIVE DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-tower-broadcast text-info"></i></span>
+                                            <input type="url" name="link_live" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.live }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">SCRAP ANALYTICS URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-recycle text-success"></i></span>
+                                            <input type="url" name="link_scrap" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.scrap }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">MAINTENANCE DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-screwdriver-wrench text-secondary"></i></span>
+                                            <input type="url" name="link_maintenance" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.maintenance }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">PROJECT (NPD) DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-lightbulb text-info"></i></span>
+                                            <input type="url" name="link_project_npd" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.project_npd }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">PLANNING DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-calendar-days text-success"></i></span>
+                                            <input type="url" name="link_planning" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.planning }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">WIP DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-boxes-stacked text-warning"></i></span>
+                                            <input type="url" name="link_wip" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.wip }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">TRAINING DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-graduation-cap text-primary"></i></span>
+                                            <input type="url" name="link_training" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.training }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">DISPATCH DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-truck-fast text-danger"></i></span>
+                                            <input type="url" name="link_dispatch" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.dispatch }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">HR (ADMIN) DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-users-gear text-success"></i></span>
+                                            <input type="url" name="link_hr_admin" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.hr_admin }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">NRM DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-chart-line text-info"></i></span>
+                                            <input type="url" name="link_nrm" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.nrm }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">DEVELOPMENT DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-flask text-primary"></i></span>
+                                            <input type="url" name="link_development" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.development }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">PROCESS DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-gears text-warning"></i></span>
+                                            <input type="url" name="link_process" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.process }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="small fw-bold text-muted mb-2">IE DASHBOARD URL</label>
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-chart-area text-success"></i></span>
+                                            <input type="url" name="link_ie" class="form-control rounded-end-3" placeholder="https://..." value="{{ dashboard_links.ie }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-end">
+                                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm">
+                                        <i class="fa-solid fa-floppy-disk me-2"></i>Save Dashboard Links
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="admin-card card-accent-danger bg-danger bg-opacity-10" style="border: 1px solid rgba(244, 63, 94, 0.2);">
+                            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i>Administrative Maintenance</h6>
+                                    <p class="text-danger small mb-0 opacity-75">Purge system operational data including production logs and forecast records. <strong>Proceed with extreme caution.</strong></p>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" onclick="openAppUpdateModal()">
+                                        <i class="fa-solid fa-cloud-arrow-up me-2"></i>APP UPDATE
+                                    </button>
+                                    <button type="button" class="btn btn-danger rounded-pill px-4 fw-bold shadow-sm" onclick="openWipeModal()">
+                                        <i class="fa-solid fa-trash-can me-2"></i>Wipe Operational Data
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Reset Modal -->
+    <div class="modal fade" id="resetModal" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <form action="{{ url_for('admin_reset_password') }}" method="POST">
+                    <div class="modal-header border-0 pb-0">
+                        <h6 class="modal-title fw-bold">Reset Password</h6>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="small text-muted mb-3">Resetting password for <span id="resetTargetUser" class="fw-bold text-dark"></span></p>
+                        <input type="hidden" name="user_id" id="resetUserIdInput">
+                        <div class="mb-2">
+                            <input type="password" name="new_password" class="form-control form-control-sm" placeholder="New Password" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="submit" class="btn btn-primary btn-sm w-100 rounded-pill py-2">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Update Modal -->
+    <div class="modal fade" id="appUpdateModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="modal-header border-0 bg-primary text-white justify-content-center py-3" style="background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-cloud-arrow-up me-2"></i>Software Update</h5>
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center bg-white">
+                    <div class="mb-4">
+                        <div class="rounded-circle bg-primary bg-opacity-10 d-inline-flex align-items-center justify-content-center shadow-sm mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-upload fa-2x text-primary"></i>
+                        </div>
+                        <p class="text-muted small mb-0 fw-bold">Enter admin password to update application components</p>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control text-center fw-bolder fs-5" id="appUpdatePasswordInput" placeholder="Password" style="border-radius: 12px;" required>
+                        <label for="appUpdatePasswordInput" class="w-100 text-center">Admin Password</label>
+                    </div>
+                    <p id="app-update-error-message" class="text-danger small mt-2 d-none">Incorrect password.</p>
+                    <button type="button" class="btn btn-primary w-100 py-2 fw-bold shadow-sm" style="border-radius: 12px;" onclick="triggerAppFilePicker()">
+                        PROCEED TO UPDATE <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="wipeDataModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="modal-header border-0 bg-danger text-white justify-content-center py-3" style="background: linear-gradient(135deg, #f43f5e 0%, #9f1239 100%);">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-triangle-exclamation me-2"></i>Confirm Purge</h5>
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 text-center bg-white">
+                    <div class="mb-4">
+                        <div class="rounded-circle bg-danger bg-opacity-10 d-inline-flex align-items-center justify-content-center shadow-sm mb-3" style="width: 80px; height: 80px;">
+                            <i class="fas fa-trash-can fa-2x text-danger"></i>
+                        </div>
+                        <p class="text-muted small mb-0 fw-bold">Enter admin password to wipe all operational data</p>
+                    </div>
+                    <form action="{{ url_for('admin_clear_dashboard') }}" method="POST">
+                        <div class="form-floating mb-3">
+                            <input type="password" name="password" class="form-control text-center fw-bolder fs-5" id="wipePasswordInput" placeholder="Password" style="border-radius: 12px;" required>
+                            <label for="wipePasswordInput" class="w-100 text-center">Admin Password</label>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 py-2 fw-bold shadow-sm" style="border-radius: 12px;" onclick="return confirm('DANGER: This will permanently wipe all Production, Forecast, and FG Stock data. This action is irreversible. Are you absolutely sure?')">
+                            PURGE DATA <i class="fas fa-trash-can ms-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="permissionModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <form action="{{ url_for('admin_update_permissions') }}" method="POST">
+                    <div class="modal-header border-0 pb-0">
+                        <h6 class="modal-title fw-bold">Manage Dashboard Access</h6>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="small text-muted mb-3">Configuring permissions for <span id="permTargetUser" class="fw-bold text-dark"></span></p>
+                        <input type="hidden" name="user_id" id="permUserIdInput">
+                        
+                        <div class="list-group list-group-flush border rounded-3">
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="daily_report" id="perm_daily_report">
+                                <div>
+                                    <strong class="d-block">MIS Reports</strong>
+                                    <small class="text-muted">Grants access to the daily reports dashboard.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="sales_forecast" id="perm_sales_forecast">
+                                <div>
+                                    <strong class="d-block">IFIL Forecast</strong>
+                                    <small class="text-muted">Grants access to the sales forecasting module.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="production" id="perm_production">
+                                <div>
+                                    <strong class="d-block">Production Dashboard</strong>
+                                    <small class="text-muted">Grants access to production performance and metrics.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="scrap" id="perm_scrap">
+                                <div>
+                                    <strong class="d-block">Scrap Analytics</strong>
+                                    <small class="text-muted">Grants access to rejection and scrap reports.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="maintenance" id="perm_maintenance">
+                                <div>
+                                    <strong class="d-block">Maintenance Dashboard</strong>
+                                    <small class="text-muted">Grants access to machine breakdown and service logs.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="live_dashboard" id="perm_live_dashboard">
+                                <div>
+                                    <strong class="d-block">Live Dashboard</strong>
+                                    <small class="text-muted">Grants access to real-time shop floor status.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="dataentry" id="perm_dataentry">
+                                <div>
+                                    <strong class="d-block">Data Entry</strong>
+                                    <small class="text-muted">Grants access to production and forecast data entry module.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="project_npd" id="perm_project_npd">
+                                <div>
+                                    <strong class="d-block">PROJECT (NPD) Dashboard</strong>
+                                    <small class="text-muted">Grants access to New Product Development project tracking.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="planning" id="perm_planning">
+                                <div>
+                                    <strong class="d-block">PLANNING Dashboard</strong>
+                                    <small class="text-muted">Grants access to production planning and scheduling.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="wip" id="perm_wip">
+                                <div>
+                                    <strong class="d-block">WIP Dashboard</strong>
+                                    <small class="text-muted">Grants access to Work-In-Progress tracking.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="training" id="perm_training">
+                                <div>
+                                    <strong class="d-block">TRAINING Dashboard</strong>
+                                    <small class="text-muted">Grants access to employee training records and schedules.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="dispatch" id="perm_dispatch">
+                                <div>
+                                    <strong class="d-block">DISPATCH Dashboard</strong>
+                                    <small class="text-muted">Grants access to product dispatch and logistics.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="hr_admin" id="perm_hr_admin">
+                                <div>
+                                    <strong class="d-block">HR (ADMIN) Dashboard</strong>
+                                    <small class="text-muted">Grants access to Human Resources administration tools.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="nrm" id="perm_nrm">
+                                <div>
+                                    <strong class="d-block">NRM Dashboard</strong>
+                                    <small class="text-muted">Grants access to Non-Recurrent Material management.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="development" id="perm_development">
+                                <div>
+                                    <strong class="d-block">DEVELOPMENT Dashboard</strong>
+                                    <small class="text-muted">Grants access to R&D and product development metrics.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="process" id="perm_process">
+                                <div>
+                                    <strong class="d-block">PROCESS Dashboard</strong>
+                                    <small class="text-muted">Grants access to process control and optimization data.</small>
+                                </div>
+                            </label>
+                            <label class="list-group-item d-flex align-items-center gap-3 py-3">
+                                <input class="form-check-input flex-shrink-0" type="checkbox" name="permissions" value="ie" id="perm_ie">
+                                <div>
+                                    <strong class="d-block">IE Dashboard</strong>
+                                    <small class="text-muted">Grants access to Industrial Engineering analytics.</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="submit" class="btn btn-primary btn-sm w-100 rounded-pill py-2">Save Permissions</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for App Update -->
+    <input type="file" id="app-file-input" class="d-none" accept=".html,.py" onchange="handleAppUpdate(this)">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        async function refreshPendingRequests() {
+            try {
+                const response = await fetch('/api/admin/pending-resets');
+                if (response.ok) {
+                    const data = await response.json();
+                    const tbody = document.getElementById('pending-requests-tbody');
+                    const badge = document.getElementById('pending-badge-sidebar');
+                    const headerBadge = document.getElementById('pending-badge-header');
+
+                    // Update Header Card Badge
+                    if (headerBadge) {
+                        headerBadge.textContent = `${data.count} requests`;
+                    }
+
+                    // Update Sidebar Badge
+                    if (badge) {
+                        badge.textContent = data.count;
+                        if (data.count > 0) {
+                            badge.classList.remove('d-none');
+                        } else {
+                            badge.classList.add('d-none');
+                        }
+                    }
+
+                    // Update Table Content
+                    if (data.requests.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">No pending requests.</td></tr>';
+                    } else {
+                        tbody.innerHTML = data.requests.map(r => `
+                            <tr>
+                                <td class="fw-bold">${r.user_id}</td>
+                                <td>${r.request_date}</td>
+                                <td class="text-end">
+                                    <form action="/admin/approve-reset/${r.id}" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 me-1">Approve</button>
+                                    </form>
+                                    <form action="/admin/reject-reset/${r.id}" method="POST" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        `).join('');
+                    }
+                }
+            } catch (err) {
+                console.error("Auto-refresh error:", err);
+            }
+        }
+
+        // Auto-refresh every 10 seconds
+        setInterval(refreshPendingRequests, 10000);
+
+        function openAppUpdateModal() {
+            document.getElementById('appUpdatePasswordInput').value = '';
+            document.getElementById('app-update-error-message').classList.add('d-none');
+            new bootstrap.Modal(document.getElementById('appUpdateModal')).show();
+        }
+
+        function triggerAppFilePicker() {
+            const password = document.getElementById('appUpdatePasswordInput').value;
+            if (!password) {
+                document.getElementById('app-update-error-message').textContent = 'Password is required.';
+                document.getElementById('app-update-error-message').classList.remove('d-none');
+                return;
+            }
+            document.getElementById('app-file-input').click();
+        }
+
+        async function handleAppUpdate(input) {
+            if (!input.files || input.files.length === 0) return;
+            
+            const file = input.files[0];
+            const password = document.getElementById('appUpdatePasswordInput').value;
+            
+            if (!confirm(`Are you sure you want to update ${file.name}? This will replace the source code of the application component.`)) {
+                input.value = '';
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('password', password);
+
+            try {
+                const response = await fetch('/update_app_file', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert(result.message);
+                    bootstrap.Modal.getInstance(document.getElementById('appUpdateModal')).hide();
+                    // If the updated file is the current page, reload it
+                    if (file.name === 'admin_panel.html') location.reload();
+                } else {
+                    document.getElementById('app-update-error-message').textContent = result.message || 'Update failed.';
+                    document.getElementById('app-update-error-message').classList.remove('d-none');
+                }
+            } catch (error) {
+                console.error('Error updating app file:', error);
+                alert('Error uploading update file.');
+            } finally {
+                input.value = '';
+            }
+        }
+
+        function openResetModal(userId) {
+            document.getElementById('resetTargetUser').innerText = userId;
+            document.getElementById('resetUserIdInput').value = userId;
+            new bootstrap.Modal(document.getElementById('resetModal')).show();
+        }
+
+        function openWipeModal() {
+            document.getElementById('wipePasswordInput').value = '';
+            new bootstrap.Modal(document.getElementById('wipeDataModal')).show();
+        }
+
+        function openPermissionModal(userId, currentPerms) {
+            document.getElementById('permTargetUser').innerText = userId;
+            document.getElementById('permUserIdInput').value = userId;
+            
+            // Clear previous selections
+            const checkboxes = document.querySelectorAll('#permissionModal input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+            
+            // Set current permissions
+            if (currentPerms && Array.isArray(currentPerms)) {
+                currentPerms.forEach(p => {
+                    const cb = document.getElementById(`perm_${p}`);
+                    if (cb) cb.checked = true;
+                });
+            }
+            new bootstrap.Modal(document.getElementById('permissionModal')).show();
+        }
+
+        function toggleAdminPassword(userId, actualPwd, icon) {
+            const textEl = document.getElementById(`pwd-${userId.toString().replace(/\./g, '_')}`);
+            if (icon.classList.contains('fa-eye')) {
+                textEl.innerText = actualPwd;
+                textEl.classList.remove('text-muted');
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                textEl.innerText = '••••••••••••';
+                textEl.classList.add('text-muted');
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>

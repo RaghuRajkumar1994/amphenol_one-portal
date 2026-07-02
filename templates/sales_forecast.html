@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IFIL Sales Forecast - MIS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background: #f0fdf4;
+            font-family: 'Inter', sans-serif; 
+            min-height: 100vh; 
+            color: #0f172a; 
+        }
+        :root { --text-muted: #64748b; --primary-blue: #2563eb; --glass-border: #e2e8f0; }
+        .sidebar {
+            width: 260px;
+            background: #dcfce7;
+            border-right: 1px solid #dcfce7;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.03);
+            min-height: 100vh;
+            z-index: 1000;
+        }
+        .sidebar .nav-link {
+            color: #4b5563;
+            margin: 0.3rem 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar .nav-link i {
+            font-size: 1.15rem;
+            width: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Colorful Icons System */
+        .icon-dashboard { color: #6366f1; }
+        .icon-reports { color: #10b981; }
+        .icon-forecast { color: #f59e0b; }
+        .icon-entry { color: #3b82f6; }
+        .icon-inventory { color: #06b6d4; }
+        .icon-prod { color: #f43f5e; }
+        .icon-quality { color: #8b5cf6; }
+        .icon-hr { color: #14b8a6; }
+        .icon-admin { color: #f97316; }
+
+        .sidebar .nav-link:hover i {
+            transform: scale(1.2) rotate(5deg);
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        .sidebar .nav-link:hover {
+            color: #111827 !important;
+            background: rgba(22, 101, 52, 0.08);
+            transform: translateX(10px) scale(1.02);
+        }
+        .sidebar .nav-link.active {
+            color: #ffffff !important;
+            background: #2563eb;
+            font-weight: 600;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.5);
+        }
+        .sidebar .nav-link.active { border-left: none; }
+        .sidebar .nav-link.active i { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)); }
+        .main-content { flex-grow: 1; }
+
+        /* Logo Alignment */
+        .brand-container {
+            letter-spacing: -1.5px;
+            line-height: 0.85;
+            cursor: pointer;
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+        }
+        .brand-amphenol {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        .brand-automotive {
+            color: #b45309;
+            font-weight: 700;
+            font-size: 0.55em;
+            padding-left: 6.70em; /* Precisely aligns under the 'h' in Amphenol */
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 0.1em;
+        }
+        .forecast-layer {
+            background: transparent;
+            padding: 0; /* No padding needed here */
+        }
+        .rectangle-card {
+            background: #ffffff; /* Solid white for clarity */
+            backdrop-filter: blur(0px); /* Removed blur */
+            border: 2px solid #cbd5e1; /* High contrast border */
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1); /* Slightly stronger shadow */
+            position: relative;
+            overflow: hidden;
+            border-top: 6px solid transparent;
+            transition: all 0.3s ease; /* Simpler transition */
+        }
+        .chart-model-box canvas {
+            filter: drop-shadow(0px 10px 8px rgba(0, 0, 0, 0.04));
+        }
+        .rectangle-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .card-budget { border-top-color: #2563eb; background: #ffffff; }
+        /* Cleaner professional background for Forecast */
+        .card-forecast { border-top-color: #2563eb; background: #ffffff; }
+
+        /* Ultra-Wide Screen Optimization */
+        @media (min-width: 1800px) {
+            .main-content .container-fluid {
+                max-width: 1700px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        .card-balance-ok { border-top-color: #10b981; background: rgba(240, 253, 244, 0.6); }
+        .card-balance-warn { border-top-color: #f43f5e; background: rgba(255, 241, 242, 0.8) !important; }
+
+        /* Glossy shine effect on movement */
+        .rectangle-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 120%; /* Wider shine effect */
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent); /* Increased shine opacity */
+            transition: all 0.6s;
+        }
+        .rectangle-card:hover::before { left: 100%; }
+
+        .chart-model-box {
+            background: #ffffff; /* Solid white for clarity */
+            backdrop-filter: blur(0px); /* Removed blur */
+            border: 2px solid #cbd5e1; /* High contrast border */
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        .icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .icon-box-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        .chart-container { position: relative; height: 380px; width: 100%; }
+        .ls-1 { letter-spacing: 0.05em; }
+        .x-small { font-size: 0.9rem; font-weight: 700; } /* Increased size and weight for better visibility */
+
+        /* Modern Circular Progress Styling */
+        .circular-progress-wrapper {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            background: #f8fafc;
+            border-radius: 50%;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .liquid-wave {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: 100%;
+            left: -50%;
+            background: currentColor;
+            opacity: 0.2;
+            border-radius: 38%;
+            animation: rotate-wave 7s linear infinite;
+            transition: top 1.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s ease;
+            z-index: -1;
+        }
+        .liquid-wave::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: currentColor;
+            opacity: 0.3;
+            border-radius: 42%;
+            animation: rotate-wave 10s linear infinite;
+        }
+
+        @keyframes rotate-wave {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .circular-progress-wrapper svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .circular-progress-wrapper .bg {
+            fill: none;
+            stroke: #edf2f7;
+            stroke-width: 4;
+        }
+        .circular-progress-wrapper .meter {
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-dasharray: 100;
+            transition: stroke-dashoffset 1s ease-out;
+        }
+        .circular-progress-wrapper .percentage-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        /* Enhanced Alert Pulse Animations */
+        @keyframes critical-pulse {
+            0% { transform: rotate(-90deg) scale(1); filter: drop-shadow(0 0 2px rgba(244, 63, 94, 0.4)); }
+            50% { transform: rotate(-90deg) scale(1.1); filter: drop-shadow(0 0 15px rgba(244, 63, 94, 0.7)); }
+            100% { transform: rotate(-90deg) scale(1); filter: drop-shadow(0 0 2px rgba(244, 63, 94, 0.4)); }
+        }
+        .pulse-critical svg {
+            animation: critical-pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes warning-pulse {
+            0% { transform: rotate(-90deg) scale(1); filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.2)); }
+            50% { transform: rotate(-90deg) scale(1.05); filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.4)); }
+            100% { transform: rotate(-90deg) scale(1); filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.2)); }
+        }
+        .pulse-warning svg {
+            animation: warning-pulse 3s infinite ease-in-out;
+        }
+
+        .nav-item .nav-link.active i {
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <nav class="sidebar d-none d-lg-block">
+            <div class="p-4 border-bottom border-success border-opacity-10 mb-2">
+                <div class="brand-container" onclick="window.location.href='/'">
+                    <span class="brand-amphenol text-primary" style="font-size: 1.5rem;">MIS</span>
+                    <span class="brand-automotive" style="padding-left: 1.8em; font-size: 0.5em; color: var(--text-muted);">PORTAL SYSTEM</span>
+                </div>
+            </div>
+            <ul class="nav flex-column">
+                {% if user == 'admin' or 'daily_report' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('daily_report') }}">
+                        <i class="fa-solid fa-chart-pie icon-reports"></i> <span>MIS Reports</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'sales_forecast' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link active" href="{{ url_for('sales_forecast') }}">
+                        <i class="fa-solid fa-arrow-trend-up icon-forecast"></i> <span>IFIL Forecast</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'production' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('production_dashboard') }}">
+                        <i class="fa-solid fa-industry icon-prod"></i> <span>Production Dashboard</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'live_dashboard' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('live_dashboard') }}">
+                        <i class="fa-solid fa-tower-broadcast icon-dashboard"></i> <span>Live Dashboard</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'scrap' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('scrap_analytics') }}">
+                        <i class="fa-solid fa-recycle icon-hr"></i> <span>Scrap Analytics</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'maintenance' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('maintenance_dashboard') }}">
+                        <i class="fa-solid fa-screwdriver-wrench icon-quality"></i> <span>Maintenance</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user in ['dataentry', 'admin', 'manager'] %}
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#dataEntryMenu" role="button">
+                        <i class="fa-solid fa-file-pen icon-entry"></i> <span>Data Entry</span> <i class="fa-solid fa-chevron-down ms-auto small opacity-50"></i>
+                    </a>
+                    <div class="collapse" id="dataEntryMenu">
+                        <ul class="nav flex-column ps-3 mt-1">
+                            <li class="nav-item"><a class="nav-link py-2" href="{{ url_for('data_entry_page') }}"><i class="fa-solid fa-table-list me-2"></i>Production</a></li>
+                            <li class="nav-item"><a class="nav-link py-2" href="{{ url_for('data_entry_page') }}#forecast"><i class="fa-solid fa-map-location-dot me-2"></i>Sales Forecast</a></li>
+                        </ul>
+                    </div>
+                </li>
+                {% endif %}
+            </ul>
+            
+            <div class="mt-auto p-4 border-top border-white border-opacity-10">
+                <a class="nav-link text-danger p-0 opacity-75" href="/logout">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i> <span>Sign Out</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <nav class="navbar p-3 shadow-sm bg-white sticky-top">
+                <div class="container-fluid position-relative">
+                    <div class="brand-container" onclick="window.location.href='/'">
+                        <span class="brand-amphenol">Amphenol</span>
+                        <span class="brand-automotive">Automotive</span>
+                    </div>
+                    <div class="position-absolute start-50 translate-middle-x d-none d-md-block"> <!-- Hide on small screens -->
+                        <span class="navbar-brand fw-bold mx-0" style="font-size: 1.35rem; color: #000000;"><i class="bi bi-bar-chart-fill text-primary me-2"></i>IFIL Sales Forecast</span>
+                    </div>
+                    <div class="ms-auto d-flex align-items-center gap-3">
+                        <span class="text-secondary small"><i class="bi bi-person-circle"></i> {{ user }}</span>
+                        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm rounded-pill px-3">Logout</a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid py-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <form action="{{ url_for('sales_forecast') }}" method="GET" class="d-flex align-items-center gap-2">
+                        <input type="month" name="month" class="form-control form-control-sm rounded-pill px-3 border-0 shadow-sm" value="{{ selected_month }}" onchange="this.form.submit()" style="width: 160px;">
+                        <span class="badge bg-dark rounded-pill px-3 py-2 shadow-sm">{{ display_month }}</span>
+                    </form>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    {% for category, message in messages %}
+                      <div class="alert alert-{{ category }} alert-dismissible fade show mb-4 border-0 shadow-sm" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i> {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                      </div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <div class="forecast-layer">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="rectangle-card card-budget h-100">
+                                <div class="d-flex align-items-center justify-content-center mb-3 pb-2 border-bottom border-secondary-subtle">
+                                    <p class="text-dark x-small fw-bold text-uppercase ls-1 mb-0 me-2">Total Budget</p>
+                                    <div class="icon-box-sm bg-primary-subtle text-primary"><i class="bi bi-wallet2"></i></div>
+                                </div>
+                                <div class="text-center">
+                                    <h3 class="fw-bold text-dark mb-0" style="letter-spacing: -1px;">₹{{ "{:,.0f}".format(analytics.stats.total_budget) }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="rectangle-card card-forecast h-100">
+                                {% set util = (analytics.stats.total_actual / analytics.stats.total_budget * 100) if analytics.stats.total_budget > 0 else 0 %}
+                                {% if util > 90 %}
+                                    {% set meter_color = '#f43f5e' %}
+                                    {% set pulse_class = 'pulse-critical' %}
+                                    {% set text_class = 'text-danger' %}
+                                {% elif util > 70 %}
+                                    {% set meter_color = '#f59e0b' %}
+                                    {% set pulse_class = 'pulse-warning' %}
+                                    {% set text_class = 'text-warning' %}
+                                {% else %}
+                                    {% set meter_color = '#10b981' %}
+                                    {% set pulse_class = '' %}
+                                    {% set text_class = 'text-success' %}
+                                {% endif %}
+                                <div class="d-flex align-items-center justify-content-center mb-3 pb-2 border-bottom border-secondary-subtle">
+                                    <p class="text-dark x-small fw-bold text-uppercase ls-1 mb-0 me-2">Current Forecast</p>
+                                    <div class="icon-box-sm bg-primary-subtle text-primary"><i class="bi bi-graph-up-arrow"></i></div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <div style="width: 80px;"></div>
+                                    <h3 class="fw-bold text-dark mb-0 flex-grow-1 text-center" style="letter-spacing: -1px;">₹{{ "{:,.0f}".format(analytics.stats.total_actual if analytics.stats.total_actual else 0) }}</h3>
+                                    <div class="circular-progress-wrapper {{ pulse_class if pulse_class else '' }}" 
+                                         style="margin-bottom: 0;"
+                                         data-bs-toggle="tooltip" data-bs-placement="top" title="Utilization Thresholds: >90% Critical (Red), >70% Warning (Amber)">
+                                        <div class="liquid-wave" style="color: {{ meter_color if meter_color else 'currentColor' }}"></div>
+                                        <svg viewBox="0 0 36 36">
+                                            <circle class="bg" cx="18" cy="18" r="16"></circle>
+                                            <circle class="meter" cx="18" cy="18" r="16" stroke="{{ meter_color }}" 
+                                                    style="stroke-dashoffset: 100;" data-target="{{ 100 - (util if util <= 100 else 100) }}"></circle>
+                                        </svg>
+                                        <div class="percentage-label {{ text_class }}" data-value="{{ util | round | int }}">0%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="balance-card" class="rectangle-card {{ 'card-balance-ok' if analytics.stats.balance >= 0 else 'card-balance-warn' }} h-100">
+                                {% set avail = (analytics.stats.balance / analytics.stats.total_budget * 100) if analytics.stats.total_budget > 0 else 0 %}
+                                {% if avail < 10 %}
+                                    {% set avail_color = '#f43f5e' %}
+                                    {% set avail_pulse = 'pulse-critical' %}
+                                    {% set avail_text = 'text-danger' %}
+                                {% elif avail < 30 %}
+                                    {% set avail_color = '#f59e0b' %}
+                                    {% set avail_pulse = 'pulse-warning' %}
+                                    {% set avail_text = 'text-warning' %}
+                                {% else %}
+                                    {% set avail_color = '#10b981' %}
+                                    {% set avail_pulse = '' %}
+                                    {% set avail_text = 'text-success' %}
+                                {% endif %}
+                                <div class="d-flex align-items-center justify-content-center mb-3 pb-2 border-bottom border-secondary-subtle">
+                                    <p class="text-dark x-small fw-bold text-uppercase ls-1 mb-0 me-2">Funds Available</p>
+                                    <div id="balance-icon-box" class="icon-box-sm {{ 'bg-success-subtle text-success' if analytics.stats.balance >= 0 else 'bg-danger-subtle text-danger' }}">
+                                        <i class="bi {{ 'bi-check-circle' if analytics.stats.balance >= 0 else 'bi-exclamation-triangle' }}"></i>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between" style="min-height: 80px;">
+                                    <div style="width: 80px;"></div>
+                                    <h3 id="balance-display" class="fw-bold {{ 'text-success' if analytics.stats.balance >= 0 else 'text-danger' }} mb-0 flex-grow-1 text-center" style="letter-spacing: -1px;">
+                                        ₹{{ "{:,.0f}".format(analytics.stats.balance) }}
+                                    </h3>
+                                    <div class="circular-progress-wrapper {{ avail_pulse }}"
+                                         data-bs-toggle="tooltip" data-bs-placement="top" title="Availability Thresholds: <10% Critical (Red), <30% Warning (Amber)">
+                                        <div class="liquid-wave" style="color: {{ avail_color }};"></div>
+                                        <svg viewBox="0 0 36 36">
+                                            <circle class="bg" cx="18" cy="18" r="16"></circle>
+                                            <circle class="meter" cx="18" cy="18" r="16" 
+                                                    stroke="{{ avail_color }}" 
+                                                    style="stroke-dashoffset: 100;" data-target="{{ 100 - (avail if avail >= 0 else 0) if avail <= 100 else 0 }}"></circle>
+                                        </svg>
+                                        <div class="percentage-label {{ avail_text }}" data-value="{{ avail | round | int if avail >= 0 else '!' }}">
+                                            {{ '!' if avail < 0 else '0' }}%
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Layer: 2 Chart Models -->
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="chart-model-box">
+                                <h6 class="fw-bold text-dark mb-4 ls-1"><i class="bi bi-grid-fill me-2 text-primary"></i>BUDGET VS FORECAST BY GROUPING</h6>
+                                <div class="chart-container">
+                                    <canvas id="groupComparisonChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="chart-model-box">
+                                <h6 class="fw-bold text-dark mb-4 ls-1"><i class="bi bi-calendar-range-fill me-2 text-primary"></i>DAILY VOLUME DISTRIBUTION</h6>
+                                <div class="chart-container">
+                                    <canvas id="dailyTrendChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top 5 Radar Analysis Layer -->
+                    <div class="row g-4 mt-2">
+                        <div class="col-12">
+                            <div class="chart-model-box">
+                                <h6 class="fw-bold text-dark mb-4 ls-1 text-center"><i class="bi bi-bar-chart-line-fill me-2 text-primary"></i>TOP 5 GROUPINGS PERFORMANCE (BUDGET VS FORECAST)</h6>
+                                <div class="chart-container" style="height: 450px;">
+                                    <canvas id="top5RadarChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let forecastData = {{ analytics | tojson | safe }};
+        let groupChart, radarChart, trendChart;
+
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#1e293b'; // Darker text for better chart legibility
+
+        Chart.defaults.plugins.tooltip.backgroundColor = '#0f172a';
+        Chart.defaults.plugins.tooltip.titleColor = '#ffffff';
+        Chart.defaults.plugins.tooltip.bodyColor = '#ffffff';
+        Chart.defaults.plugins.tooltip.padding = 14;
+        Chart.defaults.plugins.tooltip.titleFont = { size: 14, weight: '700' };
+        Chart.defaults.plugins.tooltip.bodyFont = { size: 13, weight: '500' };
+        Chart.defaults.plugins.tooltip.cornerRadius = 8; /* Slightly less rounded */
+        Chart.defaults.plugins.tooltip.boxPadding = 8;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // Initialize tooltips
+                const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+                tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
+
+                // Check if forecastData is valid and contains necessary properties
+                if (!forecastData || !Array.isArray(forecastData.groups) || !Array.isArray(forecastData.daily_values) || 
+                    !Array.isArray(forecastData.top_5_labels) || !forecastData.stats ||
+                    !Array.isArray(forecastData.group_budgets) || !Array.isArray(forecastData.group_actuals) ||
+                    !Array.isArray(forecastData.top_5_budgets) || !Array.isArray(forecastData.top_5_actuals)) {
+                    console.error("Forecast data is incomplete or missing. Charts cannot be rendered.", forecastData);
+                    // Optionally, display a message to the user or hide chart containers
+                    document.getElementById('groupComparisonChart').closest('.chart-model-box').innerHTML = '<p class="text-center text-muted mt-5">No data available for Group Comparison Chart.</p>';
+                    document.getElementById('top5RadarChart').closest('.chart-model-box').innerHTML = '<p class="text-center text-muted mt-5">No data available for Top 5 Groupings Chart.</p>';
+                    document.getElementById('dailyTrendChart').closest('.chart-model-box').innerHTML = '<p class="text-center text-muted mt-5">No data available for Daily Volume Distribution Chart.</p>';
+                    return; // Stop further chart initialization
+                }
+
+                groupChart = new Chart(document.getElementById('groupComparisonChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: forecastData.groups,
+                        datasets: [
+                            { 
+                                label: 'Budget', 
+                                data: forecastData.group_budgets, 
+                                backgroundColor: (ctx) => {
+                                    const chart = ctx.chart;
+                                    const {ctx: canvas, chartArea} = chart;
+                                    if (!chartArea) return '#475569';
+                                    const g = canvas.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+                                    g.addColorStop(0, '#60a5fa'); g.addColorStop(1, '#1e40af'); // Vibrant Blue Gradient
+                                    return g;
+                                },
+                                borderRadius: 10, barThickness: 14, borderWidth: 1, borderColor: '#1e293b'
+                            },
+                            { 
+                                label: 'Forecast', 
+                                data: forecastData.group_actuals, 
+                                backgroundColor: (ctx) => {
+                                    const chart = ctx.chart;
+                                    const {ctx: canvas, chartArea} = chart;
+                                    if (!chartArea) return '#4338ca';
+                                    const g = canvas.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+                                    g.addColorStop(0, '#818cf8'); g.addColorStop(1, '#3730a3');
+                                    return g;
+                                },
+                                borderRadius: 10, barThickness: 14, borderWidth: 1, borderColor: '#312e81'
+                            }
+                        ]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { 
+                            legend: { position: 'bottom', labels: { usePointStyle: true, padding: 25, font: { size: 11, weight: '600' } } },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const label = context.dataset.label || '';
+                                        const val = context.parsed.x;
+                                        const budget = forecastData.group_budgets[context.dataIndex];
+                                        let text = `${label}: ₹${val.toLocaleString()}`;
+                                        if (context.datasetIndex === 1 && budget > 0) {
+                                            const pct = ((val / budget) * 100).toFixed(1);
+                                            text += ` (${pct}% of Budget)`;
+                                        }
+                                        return text;
+                                    }
+                                }
+                            }
+                        },
+                        scales: { 
+                            y: { grid: { display: false }, ticks: { color: '#0f172a', font: { weight: '600', size: 11 } } },
+                            x: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } }
+                        }
+                    }
+                });
+
+                radarChart = new Chart(document.getElementById('top5RadarChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: forecastData.top_5_labels,
+                        datasets: [
+                            {
+                                label: 'Budget',
+                                data: forecastData.top_5_budgets,
+                                backgroundColor: (ctx) => {
+                                    const chart = ctx.chart;
+                                    const {ctx: canvas, chartArea} = chart;
+                                    if (!chartArea) return '#334155';
+                                    const g = canvas.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                                    g.addColorStop(0, '#3b82f6'); g.addColorStop(1, '#172554'); // Deep Ocean Blue
+                                    return g;
+                                },
+                                borderColor: '#020617',
+                                borderWidth: 1,
+                                borderRadius: 12,
+                                maxBarThickness: 50
+                            },
+                            {
+                                label: 'Forecast',
+                                data: forecastData.top_5_actuals,
+                                backgroundColor: (ctx) => {
+                                    const chart = ctx.chart;
+                                    const {ctx: canvas, chartArea} = chart;
+                                    if (!chartArea) return '#4338ca';
+                                    const val = forecastData.top_5_actuals[ctx.dataIndex];
+                                    const bud = forecastData.top_5_budgets[ctx.dataIndex];
+                                    const isOver = val > bud;
+                                    const g = canvas.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                                    if (isOver) {
+                                        g.addColorStop(0, '#fb7185'); // Rose 400
+                                        g.addColorStop(1, '#9f1239'); // Rose 800
+                                    } else {
+                                        g.addColorStop(0, '#6366f1'); // Indigo 500
+                                        g.addColorStop(1, '#312e81'); // Indigo 900
+                                    }
+                                    return g;
+                                },
+                                borderColor: (ctx) => forecastData.top_5_actuals[ctx.dataIndex] > forecastData.top_5_budgets[ctx.dataIndex] ? '#4c0519' : '#1e1b4b',
+                                borderWidth: 1,
+                                borderRadius: 12,
+                                maxBarThickness: 50
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { 
+                            legend: { position: 'bottom', labels: { padding: 25, font: { weight: '600' } } },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        const label = context.dataset.label || '';
+                                        const val = context.raw;
+                                        const budget = forecastData.top_5_budgets[context.dataIndex];
+                                        let text = `${label}: ₹${val.toLocaleString()}`;
+                                        if (context.datasetIndex === 1 && budget > 0) {
+                                            const pct = ((val / budget) * 100).toFixed(1);
+                                            text += ` (${pct}% of Budget)`;
+                                        }
+                                        return text;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: { 
+                                beginAtZero: true, 
+                                grid: { color: '#f1f5f9' },
+                                ticks: { font: { weight: '600' }, callback: (v) => '₹' + v.toLocaleString() }
+                            },
+                            x: { grid: { display: false }, ticks: { font: { weight: '600' } } }
+                        }
+                    }
+                });
+
+                trendChart = new Chart(document.getElementById('dailyTrendChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: Array.from({length: forecastData.num_days}, (_, i) => i + 1),
+                        datasets: [{
+                            label: 'Planned Volume',
+                            data: forecastData.daily_values,
+                            backgroundColor: function(context) {
+                                const chart = context.chart;
+                                const {ctx, chartArea} = chart;
+                                if (!chartArea) return null;
+                                const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
+                                gradient.addColorStop(0, '#dbeafe'); // Blue 100
+                                gradient.addColorStop(1, '#1d4ed8'); // Blue 700
+                                return gradient;
+                            },
+                            borderRadius: 8,
+                            hoverBackgroundColor: '#2563eb',
+                            maxBarThickness: 30
+                        }]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { 
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    title: (items) => `Day ${items[0].label}`,
+                                    label: (item) => `Planned: ₹${item.raw.toLocaleString()}`
+                                }
+                            }
+                        },
+                        scales: { 
+                            y: { 
+                                beginAtZero: true, 
+                                grid: { color: 'rgba(0,0,0,0.03)', drawBorder: false },
+                                ticks: { 
+                                    font: { size: 10, weight: '600' },
+                                    callback: (v) => v >= 1000 ? '₹' + (v/1000).toFixed(0) + 'k' : '₹' + v
+                                }
+                            },
+                            x: { 
+                                grid: { display: false }, 
+                                ticks: { font: { size: 10, weight: '600' } } 
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error("Error initializing charts:", error);
+                // Fallback UI for chart errors
+                document.getElementById('groupComparisonChart').closest('.chart-model-box').innerHTML = '<p class="text-center text-danger mt-5">Error loading Group Comparison Chart.</p>';
+                document.getElementById('top5RadarChart').closest('.chart-model-box').innerHTML = '<p class="text-center text-danger mt-5">Error loading Top 5 Groupings Chart.</p>';
+                document.getElementById('dailyTrendChart').closest('.chart-model-box').innerHTML = '<p class="text-center text-danger mt-5">Error loading Daily Volume Distribution Chart.</p>';
+            }
+
+            // Start background refresh every 30 seconds
+            setInterval(refreshForecastData, 30000);
+            triggerAnimations();
+        });
+
+        async function refreshForecastData() {
+            const response = await fetch(`/api/forecast-data?month={{ selected_month }}`);
+            if (!response.ok) return;
+            
+            const newData = await response.json();
+
+            // Basic validation for newData structure
+            if (!newData || !Array.isArray(newData.groups) || !Array.isArray(newData.daily_values) || 
+                !Array.isArray(newData.top_5_labels) || !newData.stats ||
+                !Array.isArray(newData.group_budgets) || !Array.isArray(newData.group_actuals) ||
+                !Array.isArray(newData.top_5_budgets) || !Array.isArray(newData.top_5_actuals)) {
+                console.error("Refreshed forecast data is incomplete or missing. Charts cannot be updated.", newData);
+                // Optionally, display a message to the user or handle the error gracefully
+                return;
+            }
+
+            forecastData = newData; // Update local reference
+
+            // 1. Update Cards
+            document.querySelector('.card-budget h3').innerText = '₹' + newData.stats.total_budget.toLocaleString();
+            document.querySelector('.card-forecast h3').innerText = '₹' + newData.stats.total_actual.toLocaleString();
+            document.getElementById('balance-display').innerText = '₹' + newData.stats.balance.toLocaleString();
+
+            // 2. Update Charts
+            groupChart.data.labels = newData.groups;
+            groupChart.data.datasets[0].data = newData.group_budgets;
+            groupChart.data.datasets[1].data = newData.group_actuals;
+            groupChart.update('none');
+
+            radarChart.data.labels = newData.top_5_labels;
+            radarChart.data.datasets[0].data = newData.top_5_budgets;
+            radarChart.data.datasets[1].data = newData.top_5_actuals;
+            radarChart.data.datasets[1].backgroundColor = newData.top_5_actuals.map((val, i) => val > newData.top_5_budgets[i] ? '#9f1239' : '#4338ca');
+            radarChart.update('none');
+
+            trendChart.data.labels = Array.from({length: newData.num_days}, (_, i) => i + 1);
+            trendChart.data.datasets[0].data = newData.daily_values;
+            trendChart.update('none');
+
+            // 2.5 Update Dynamic Card States
+            const balCard = document.getElementById('balance-card');
+            const balIconBox = document.getElementById('balance-icon-box');
+            if (balCard) {
+                balCard.classList.toggle('card-balance-ok', newData.stats.balance >= 0);
+                balCard.classList.toggle('card-balance-warn', newData.stats.balance < 0);
+            }
+            if (balIconBox) {
+                balIconBox.className = 'icon-box-sm ' + (newData.stats.balance >= 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger');
+                balIconBox.innerHTML = `<i class="bi ${newData.stats.balance >= 0 ? 'bi-check-circle' : 'bi-exclamation-triangle'}"></i>`;
+            }
+
+            // 3. Update Progress Meters and Percentage Labels
+            const util = (newData.stats.total_actual / newData.stats.total_budget * 100) || 0;
+            const avail = (newData.stats.balance / newData.stats.total_budget * 100) || 0;
+
+            const meters = document.querySelectorAll('.meter');
+            meters[0].setAttribute('data-target', 100 - (util > 100 ? 100 : util));
+            meters[1].setAttribute('data-target', 100 - (avail < 0 ? 0 : (avail > 100 ? 100 : avail)));
+
+            const labels = document.querySelectorAll('.percentage-label');
+            labels[0].setAttribute('data-value', Math.round(util));
+            labels[1].setAttribute('data-value', avail >= 0 ? Math.round(avail) : '!');
+
+            triggerAnimations();
+        }
+
+        function triggerAnimations() {
+            document.querySelectorAll('.meter[data-target]').forEach(meter => {
+                const offset = meter.getAttribute('data-target');
+                const pct = 100 - parseFloat(offset);
+                meter.style.strokeDashoffset = offset;
+                
+                const wrapper = meter.closest('.circular-progress-wrapper');
+                const label = wrapper.querySelector('.percentage-label');
+                const wave = wrapper.querySelector('.liquid-wave');
+                const isUtilization = meter.closest('.card-forecast');
+
+                // Live color and pulse updates based on percentage
+                let color = '#10b981'; // Green
+                wrapper.classList.remove('pulse-critical', 'pulse-warning');
+                label.classList.remove('text-success', 'text-warning', 'text-danger');
+
+                if (isUtilization) {
+                    // For Utilization: High % is BAD
+                    if (pct > 90) { color = '#f43f5e'; wrapper.classList.add('pulse-critical'); label.classList.add('text-danger'); }
+                    else if (pct > 70) { color = '#f59e0b'; wrapper.classList.add('pulse-warning'); label.classList.add('text-warning'); }
+                    else { label.classList.add('text-success'); }
+                } else {
+                    // For Available Funds: Low % is BAD
+                    if (pct < 10) { color = '#f43f5e'; wrapper.classList.add('pulse-critical'); label.classList.add('text-danger'); }
+                    else if (pct < 30) { color = '#f59e0b'; wrapper.classList.add('pulse-warning'); label.classList.add('text-warning'); }
+                    else { label.classList.add('text-success'); }
+                }
+
+                meter.setAttribute('stroke', color);
+                if (wave) {
+                    // Handle the '!' case for the wave
+                    const waveOffset = isNaN(parseFloat(offset)) ? 100 : offset;
+                    wave.style.top = waveOffset + '%';
+                    wave.style.color = color;
+                }
+            });
+            document.querySelectorAll('.percentage-label[data-value]').forEach(label => {
+                animateCount(label, label.getAttribute('data-value') || 0);
+            });
+        }
+
+        // Helper function for text count-up animation
+        function animateCount(el, target) {
+            if (target === '!') {
+                el.innerHTML = "!%";
+                return;
+            }
+            let start = 0;
+            let end = parseInt(target);
+            let duration = 1000; // 1 second
+            let startTimestamp = null;
+            
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                el.innerHTML = Math.floor(progress * (end - start) + start) + "%";
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+    </script>
+</body>
+</html>

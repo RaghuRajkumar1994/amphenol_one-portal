@@ -1,0 +1,2680 @@
+[
+    {
+        "timestamp": "2026-06-11T15:02:55.237475",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-010",
+            "part": "TS079001",
+            "qty": 22
+        }
+    },
+    {
+        "timestamp": "2026-06-11T15:02:33.415492",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-010",
+            "part": "TS079001",
+            "qty": 22
+        }
+    },
+    {
+        "timestamp": "2026-06-02T15:27:05.833950",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-06-02T15:21:53.955932",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-06-02T15:20:06.100410",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-06-02T15:09:13.955508",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 15
+        }
+    },
+    {
+        "timestamp": "2026-06-02T15:08:03.572807",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-29T17:34:45.809387",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-003",
+            "reason": "cfa",
+            "hours": 0.27
+        }
+    },
+    {
+        "timestamp": "2026-05-26T21:01:08.017399",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-002",
+            "reason": "cfa",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-26T20:59:56.590683",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-002",
+            "part": "34232851",
+            "qty": 256
+        }
+    },
+    {
+        "timestamp": "2026-05-26T15:04:17.001389",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Scrap_Data_Library_2026-05-26 (1).xlsx",
+            "parts": 8564
+        }
+    },
+    {
+        "timestamp": "2026-05-26T15:03:29.462459",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-26T15:03:15.023012",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-26T14:57:16.721378",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Scrap_Data_Library_2026-05-26.xlsx",
+            "parts": 8564
+        }
+    },
+    {
+        "timestamp": "2026-05-26T14:56:53.609468",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Scrap_Data_Library_2026-05-26.xlsx",
+            "parts": 8564
+        }
+    },
+    {
+        "timestamp": "2026-05-26T14:55:16.994030",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-26T14:50:00.524098",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-26T14:33:49.588510",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-26T14:33:35.464619",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T22:57:14.671642",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 1
+        }
+    },
+    {
+        "timestamp": "2026-05-25T22:47:57.597175",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T22:41:05.900864",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T21:52:33.577262",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T21:23:30.829585",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T21:17:01.230141",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T21:16:19.048683",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T21:15:37.584657",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T21:15:12.530465",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T21:14:56.630833",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T21:14:27.819967",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T21:14:09.042572",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 3
+        }
+    },
+    {
+        "timestamp": "2026-05-25T20:55:41.155675",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T20:46:34.468364",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T20:33:31.526555",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T20:28:53.711000",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:48:26.188967",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:47:27.658352",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:44:13.425490",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:36:44.034040",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:35:58.855188",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:22:59.817309",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:01:36.531487",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:01:17.028996",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:01:02.012905",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:00:39.872543",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T19:00:15.171373",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 21
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:33:59.599507",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:22:22.004697",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:21:39.146191",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:19:26.428029",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:19:05.540842",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:18:51.368824",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:18:34.508071",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:18:16.379059",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:07:30.981841",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:05:54.146008",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T18:02:48.700987",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T17:54:40.549140",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T17:41:40.360193",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T17:35:50.805187",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T17:35:29.206501",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T17:33:41.999840",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T17:28:38.917752",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T17:25:30.686446",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T17:24:44.831691",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:52:14.284152",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:49:50.579732",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:49:18.443458",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:32:54.000124",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:32:31.194062",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "SQL_Scrap_Library_1779534443697.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:31:56.633166",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Scrap_Data_Template (1).xlsx",
+            "parts": 2
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:31:23.618840",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:31:07.934506",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:22:48.563523",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:16:49.017474",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:16:39.235683",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:16:13.530440",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:14:30.698588",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:03:34.744221",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:03:18.828145",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T15:03:03.448054",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:55:35.973886",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:55:20.385732",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:48:41.754521",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:48:28.283060",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 2
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:48:04.460797",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:44:13.882647",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:42:42.460438",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:22:15.447874",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:18:57.200645",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-25T14:18:45.862581",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T20:46:23.948995",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.28
+        }
+    },
+    {
+        "timestamp": "2026-05-23T20:29:23.527991",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 933
+        }
+    },
+    {
+        "timestamp": "2026-05-23T19:47:39.074169",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 500
+        }
+    },
+    {
+        "timestamp": "2026-05-23T19:26:58.531313",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 750
+        }
+    },
+    {
+        "timestamp": "2026-05-23T19:26:58.325077",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "STANDS OUT PROBLEM",
+            "hours": 0.25
+        }
+    },
+    {
+        "timestamp": "2026-05-23T18:23:33.251095",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1600
+        }
+    },
+    {
+        "timestamp": "2026-05-23T17:38:03.423548",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 800
+        }
+    },
+    {
+        "timestamp": "2026-05-23T17:20:40.062042",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 800
+        }
+    },
+    {
+        "timestamp": "2026-05-23T17:01:17.732398",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:58:28.035440",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:56:12.377383",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:51:23.932155",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:51:04.808361",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 18
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:50:22.221671",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:49:59.487140",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:49:08.960340",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:45:31.426261",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:40:22.379569",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.08
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:38:37.809319",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:37:14.631229",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:35:41.053663",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:35:08.963811",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:33:32.502474",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:32:27.816880",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:31:53.506422",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:31:16.749166",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:30:53.269243",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:30:40.552617",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:30:07.352503",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T16:12:57.320751",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:45:06.187538",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:44:41.740778",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:34:13.880705",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:32:03.098511",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "data lib scrap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:29:05.131336",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:23:18.036555",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:22:43.388154",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:22:09.569612",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:21:16.370469",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:12:35.888391",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T15:11:28.497305",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:59:52.549816",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 451
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:54:12.925084",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "1.200",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:52:52.483912",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1000
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:49:06.133824",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "BLO PROBLEM IPQC STOP",
+            "hours": 0.38
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:42:56.314487",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:21:25.465204",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:15:37.672218",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:09:44.337120",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.05
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:05:20.509320",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 400
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:00:58.760928",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:00:45.736192",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T14:00:26.365864",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:59:00.330587",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1600
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:58:04.689684",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:32:19.368803",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:32:07.352197",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:31:48.131781",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:31:24.715275",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:30:40.887253",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:27:50.474124",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:00:27.213243",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T13:00:08.637125",
+        "type": "App Data Update",
+        "details": {
+            "filename": "assy.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T12:59:48.774677",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T12:59:17.511195",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T12:58:38.160208",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 13
+        }
+    },
+    {
+        "timestamp": "2026-05-23T12:55:35.098977",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T12:43:59.603980",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T12:34:06.605731",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T12:06:46.245141",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T12:06:21.481216",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:53:18.881455",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:48:44.962048",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:43:45.051050",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:33:18.272770",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:33:01.993021",
+        "type": "App Data Update",
+        "details": {
+            "filename": "msf.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:29:36.528574",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:23:47.991224",
+        "type": "App Data Update",
+        "details": {
+            "filename": "Scrap_Data_Template (2).xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:23:25.436766",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:22:48.862239",
+        "type": "App Data Update",
+        "details": {
+            "filename": "Scrap_Data_Template (3).xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:18:27.320627",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:16:51.308073",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:14:59.584233",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:11:50.961980",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:10:39.178810",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:09:22.193405",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:06:08.841855",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T11:05:46.105167",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:59:05.321077",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:29:55.451073",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "1.440",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:29:14.035682",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:27:38.202310",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 3200
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:21:22.582667",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 3200
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:20:30.501517",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "0.720",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:19:38.844961",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.07
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:15:03.609934",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 800
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:12:50.215766",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "1.800",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:11:56.863922",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.05
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:04:05.860443",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "18.650",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:03:21.709297",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.03
+        }
+    },
+    {
+        "timestamp": "2026-05-23T10:00:20.305637",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.03
+        }
+    },
+    {
+        "timestamp": "2026-05-23T09:58:10.240325",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 800
+        }
+    },
+    {
+        "timestamp": "2026-05-23T09:55:15.964155",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-23T09:55:00.184900",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "7.640",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T09:52:40.617729",
+        "type": "App Data Update",
+        "details": {
+            "filename": "Scrap_Data_Template (2).xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-05-23T08:37:31.489755",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-22T22:51:28.285424",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1380
+        }
+    },
+    {
+        "timestamp": "2026-05-22T22:25:37.507453",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Breakdown MICROMETER  OFF",
+            "hours": 0.08
+        }
+    },
+    {
+        "timestamp": "2026-05-22T22:20:43.195608",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.22
+        }
+    },
+    {
+        "timestamp": "2026-05-22T22:07:24.534037",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 150
+        }
+    },
+    {
+        "timestamp": "2026-05-22T22:05:27.765476",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 600
+        }
+    },
+    {
+        "timestamp": "2026-05-22T21:56:08.943056",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1000
+        }
+    },
+    {
+        "timestamp": "2026-05-22T21:20:44.469579",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.15
+        }
+    },
+    {
+        "timestamp": "2026-05-22T21:11:08.761063",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1600
+        }
+    },
+    {
+        "timestamp": "2026-05-22T21:07:32.596480",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-22T20:26:47.147323",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "12.580",
+            "reason": "3 JOIND"
+        }
+    },
+    {
+        "timestamp": "2026-05-22T20:24:01.494857",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1600
+        }
+    },
+    {
+        "timestamp": "2026-05-22T19:17:34.492112",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1600
+        }
+    },
+    {
+        "timestamp": "2026-05-22T18:41:39.930804",
+        "type": "Production Scrap Cleared",
+        "details": {
+            "user": "Dashboard Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-22T18:20:54.112959",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-22T18:18:47.509056",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "1.480",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-22T17:58:07.396097",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.18
+        }
+    },
+    {
+        "timestamp": "2026-05-22T17:47:17.677050",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-22T17:43:17.987230",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "0.600",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-22T17:30:20.814373",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "0.600",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-22T17:25:30.858586",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 100
+        }
+    },
+    {
+        "timestamp": "2026-05-22T16:45:45.561582",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 856
+        }
+    },
+    {
+        "timestamp": "2026-05-22T16:45:30.853992",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "3.120",
+            "reason": "END_BT_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-22T16:44:58.560966",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "1.200",
+            "reason": "CFA"
+        }
+    },
+    {
+        "timestamp": "2026-05-22T16:35:05.351705",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.12
+        }
+    },
+    {
+        "timestamp": "2026-05-22T16:28:01.119671",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-22T16:27:16.311266",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Breakdown CFA ERROR",
+            "hours": 0.52
+        }
+    },
+    {
+        "timestamp": "2026-05-22T15:56:10.737511",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Breakdown CFA ERROR",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-22T15:52:49.844256",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.03
+        }
+    },
+    {
+        "timestamp": "2026-05-22T15:49:23.432557",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-22T15:48:26.542973",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Breakdown CFA ERROR APL-428",
+            "hours": 0.25
+        }
+    },
+    {
+        "timestamp": "2026-05-22T15:12:09.810772",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-22T15:10:57.896344",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-22T14:27:51.939702",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-21T22:32:49.933570",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.07
+        }
+    },
+    {
+        "timestamp": "2026-05-21T22:27:58.805718",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1600
+        }
+    },
+    {
+        "timestamp": "2026-05-21T22:27:24.706869",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "4.800",
+            "reason": "CFA ERROR"
+        }
+    },
+    {
+        "timestamp": "2026-05-21T21:50:33.527276",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Breakdown",
+            "hours": 0.03
+        }
+    },
+    {
+        "timestamp": "2026-05-21T21:48:19.948219",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-21T21:28:18.635556",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.07
+        }
+    },
+    {
+        "timestamp": "2026-05-21T21:24:05.812960",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-21T20:50:06.788481",
+        "type": "Production Scrap Received",
+        "details": {
+            "count": 8
+        }
+    },
+    {
+        "timestamp": "2026-05-21T20:46:14.247144",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.05
+        }
+    },
+    {
+        "timestamp": "2026-05-21T20:42:13.294229",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-21T20:42:09.565736",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "4.680",
+            "reason": "CFA"
+        }
+    },
+    {
+        "timestamp": "2026-05-21T20:27:21.720449",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-21T20:19:01.921491",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-21T20:16:52.932017",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-21T19:58:08.327451",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-21T19:56:42.363370",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "1.200",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-21T19:40:03.778378",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 200
+        }
+    },
+    {
+        "timestamp": "2026-05-21T19:39:48.214948",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "0.600",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-21T19:01:18.939160",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.05
+        }
+    },
+    {
+        "timestamp": "2026-05-21T18:57:40.900469",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 1200
+        }
+    },
+    {
+        "timestamp": "2026-05-21T18:57:37.038703",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "4.800",
+            "reason": "CFA ERROR"
+        }
+    },
+    {
+        "timestamp": "2026-05-21T18:39:20.392831",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-001",
+            "reason": "setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-21T18:33:23.285612",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.25
+        }
+    },
+    {
+        "timestamp": "2026-05-21T18:27:58.988738",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-001",
+            "meters": "1.200",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-21T17:41:09.357409",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-05-21T17:40:15.964951",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 1600
+        }
+    },
+    {
+        "timestamp": "2026-05-21T17:26:19.111797",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "1.320",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-05-21T17:25:38.001845",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "8.550",
+            "reason": "REJECTION"
+        }
+    },
+    {
+        "timestamp": "2026-05-21T17:07:02.787410",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "TS079001",
+            "qty": 2000
+        }
+    },
+    {
+        "timestamp": "2026-05-21T17:07:02.313581",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-21T17:06:57.411315",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "10.260",
+            "reason": "CFA"
+        }
+    },
+    {
+        "timestamp": "2026-05-20T22:49:10.239147",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-001",
+            "part": "34232851",
+            "qty": 256
+        }
+    },
+    {
+        "timestamp": "2026-05-19T17:41:24.885764",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-19T17:40:53.114056",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 14
+        }
+    },
+    {
+        "timestamp": "2026-05-19T16:48:11.044233",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-19T16:21:47.244747",
+        "type": "Maintenance Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-19T16:11:33.178617",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-19T15:31:48.205632",
+        "type": "Maintenance Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-19T14:56:54.680975",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-05-18T15:43:24.058367",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-16T19:48:04.731385",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-05-16T19:13:37.538319",
+        "type": "Global Redirection",
+        "details": {
+            "target": "login",
+            "admin": "Command Sent"
+        }
+    },
+    {
+        "timestamp": "2026-04-08T14:27:15.474310",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-001",
+            "reason": "Breakdown",
+            "hours": 0.03
+        }
+    },
+    {
+        "timestamp": "2026-04-08T11:54:09.324599",
+        "type": "Global Redirection",
+        "details": {
+            "target": "login",
+            "admin": "Command Sent"
+        }
+    },
+    {
+        "timestamp": "2026-04-08T11:53:53.821554",
+        "type": "Global Redirection",
+        "details": {
+            "target": "login",
+            "admin": "Command Sent"
+        }
+    },
+    {
+        "timestamp": "2026-04-08T11:53:43.276641",
+        "type": "Global Redirection",
+        "details": {
+            "target": "login",
+            "admin": "Command Sent"
+        }
+    },
+    {
+        "timestamp": "2026-04-08T09:04:16.231130",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-27T09:27:22.290734",
+        "type": "Customer Daily Trend Update",
+        "details": {
+            "month": "2026-03",
+            "entries": 413
+        }
+    },
+    {
+        "timestamp": "2026-03-26T14:52:10.161725",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T14:36:03.520573",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T14:29:38.274092",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-03-26T14:28:36.825881",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T13:46:02.604890",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T13:45:04.092569",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "All"
+        }
+    },
+    {
+        "timestamp": "2026-03-26T13:44:45.857849",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T13:44:30.346651",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-03-26T11:56:31.018965",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "2026-03-01 to 2026-03-25"
+        }
+    },
+    {
+        "timestamp": "2026-03-26T11:55:59.622040",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T11:55:40.734890",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-03-26T11:25:30.314053",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T10:30:51.329947",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "2026-03-01 to 2026-03-25"
+        }
+    },
+    {
+        "timestamp": "2026-03-26T10:30:26.878015",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T10:03:23.470184",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "2026-03-01 to 2026-03-25"
+        }
+    },
+    {
+        "timestamp": "2026-03-26T10:03:02.342644",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T09:58:26.946437",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 1
+        }
+    },
+    {
+        "timestamp": "2026-03-26T09:40:49.425469",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-26T08:45:38.711766",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-25T16:54:24.134722",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-25T16:53:51.406708",
+        "type": "Scrap Library Update",
+        "details": {
+            "filename": "Data_lib_srap.xlsx",
+            "parts": 31466
+        }
+    },
+    {
+        "timestamp": "2026-03-25T15:04:57.214089",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "2026-03-01 to 2026-03-24"
+        }
+    },
+    {
+        "timestamp": "2026-03-25T15:04:15.576647",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-03-25T14:40:57.474656",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "2026-03-01 to 2026-03-24"
+        }
+    },
+    {
+        "timestamp": "2026-03-25T14:33:51.302931",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "2026-03-01 to 2026-03-24"
+        }
+    },
+    {
+        "timestamp": "2026-03-25T14:33:20.317023",
+        "type": "Dashboard Data Cleared",
+        "details": {
+            "user": "Admin"
+        }
+    },
+    {
+        "timestamp": "2026-03-25T14:15:35.572463",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "2026-03-01 to 2026-03-24"
+        }
+    },
+    {
+        "timestamp": "2026-03-25T14:05:38.540142",
+        "type": "Backups Cleared",
+        "details": {
+            "count": 1
+        }
+    },
+    {
+        "timestamp": "2026-03-25T13:37:48.367713",
+        "type": "App Data Update",
+        "details": {
+            "filename": "MSF DATA SHEET.xlsx",
+            "date_range": "2026-03-01 to 2026-03-24"
+        }
+    },
+    {
+        "timestamp": "2026-03-19T11:32:14.728342",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "0.500",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-03-19T11:29:22.816941",
+        "type": "Production Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "part": "SZ700001",
+            "qty": 800
+        }
+    },
+    {
+        "timestamp": "2026-03-19T11:26:37.137664",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-012",
+            "meters": "0.713",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-03-19T11:22:16.670929",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.12
+        }
+    },
+    {
+        "timestamp": "2026-03-19T11:15:36.474182",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-03-19T11:13:14.394448",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-03-19T11:12:14.236734",
+        "type": "Downtime Logged",
+        "details": {
+            "machine": "AUM-012",
+            "reason": "Setting",
+            "hours": 0.02
+        }
+    },
+    {
+        "timestamp": "2026-03-19T11:06:31.813305",
+        "type": "Scrap Submitted",
+        "details": {
+            "machine": "AUM-013",
+            "meters": "1.000",
+            "reason": "SETTING_QUALITY_TESTING_SCRAP"
+        }
+    },
+    {
+        "timestamp": "2026-03-18T14:37:53.517317",
+        "type": "Backup Restored",
+        "details": {
+            "file": "database.json"
+        }
+    },
+    {
+        "timestamp": "2026-03-18T14:36:52.809045",
+        "type": "Backup Restored",
+        "details": {
+            "file": "database_backup_2026-03-18.json"
+        }
+    },
+    {
+        "timestamp": "2026-03-18T14:34:11.886341",
+        "type": "Backup Restored",
+        "details": {
+            "file": "database_backup_2026-03-18.json"
+        }
+    },
+    {
+        "timestamp": "2026-03-18T14:33:56.425948",
+        "type": "Backup Restored",
+        "details": {
+            "file": "upload_data_2026-03-18.json"
+        }
+    },
+    {
+        "timestamp": "2026-03-17T12:08:34.226620",
+        "type": "App Data Update",
+        "details": {
+            "filename": "DATA2.xlsx",
+            "date_range": "2026-03-13 to 2026-03-16"
+        }
+    },
+    {
+        "timestamp": "2026-03-17T11:16:09.503785",
+        "type": "App Data Update",
+        "details": {
+            "filename": "DATA2.xlsx",
+            "date_range": "2026-03-13 to 2026-03-16"
+        }
+    },
+    {
+        "timestamp": "2026-03-17T11:06:11.320197",
+        "type": "App Data Update",
+        "details": {
+            "filename": "DATA2.xlsx",
+            "date_range": "2026-03-13 to 2026-03-16"
+        }
+    },
+    {
+        "timestamp": "2026-03-17T10:38:57.506191",
+        "type": "App Data Update",
+        "details": {
+            "filename": "DATA2.xlsx",
+            "date_range": "2026-03-14 to 2026-03-17"
+        }
+    },
+    {
+        "timestamp": "2026-03-17T09:11:52.073701",
+        "type": "App Data Update",
+        "details": {
+            "filename": "DATA2.xlsx",
+            "date_range": "2026-03-12 to 2026-03-16"
+        }
+    },
+    {
+        "timestamp": "2026-03-17T09:11:26.635060",
+        "type": "App Data Update",
+        "details": {
+            "filename": "DATA2.xlsx",
+            "date_range": "2026-03-13 to 2026-03-13"
+        }
+    },
+    {
+        "timestamp": "2026-03-17T09:00:37.543009",
+        "type": "App Data Update",
+        "details": {
+            "filename": "DATA2.xlsx",
+            "date_range": "2026-03-14 to 2026-03-16"
+        }
+    }
+]

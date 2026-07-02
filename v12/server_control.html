@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Control Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f3f4f6; }
+        .glass-panel { 
+            background: rgba(30, 41, 59, 0.7); 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .glass-panel:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        
+        /* Button Glows */
+        .btn-glow-green { box-shadow: 0 0 15px rgba(16, 185, 129, 0.3); animation: pulse-green 2s infinite; }
+        .btn-glow-red:hover { box-shadow: 0 0 15px rgba(239, 68, 68, 0.5); }
+        .btn-glow-orange:hover { box-shadow: 0 0 15px rgba(249, 115, 22, 0.5); }
+        
+        .status-badge-active { background-color: #10b981; color: #022c22; border: 1px solid #34d399; }
+        .status-badge-inactive { background-color: #ef4444; color: #450a0a; border: 1px solid #f87171; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <nav class="bg-slate-800 border-b border-slate-700 shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center mr-3 shadow-lg shadow-indigo-500/20">
+                        <i class="fa-solid fa-server text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white">Server Control</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="text-slate-400 hover:text-white transition mr-4" title="Back to Dashboard"><i class="fa-solid fa-arrow-left text-lg"></i></a>
+                    <a href="/maintenance" class="text-slate-400 hover:text-orange-400 transition" title="Maintenance Dashboard"><i class="fa-solid fa-tools text-lg"></i></a>
+                    <span id="connection-status" class="px-3 py-1 rounded-full text-xs font-semibold bg-red-900/50 text-red-200 border border-red-700/50 flex items-center gap-2 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Disconnected
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-6 max-w-7xl mx-auto w-full space-y-6">
+        
+        <!-- Server Control Deck -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Status Panel -->
+            <div class="glass-panel p-6 rounded-xl shadow-xl flex items-center justify-between border-l-4 border-indigo-500">
+                <div>
+                    <p class="text-xs text-indigo-300 font-bold uppercase tracking-wider mb-1">System Health</p>
+                    <div class="flex items-center gap-3">
+                        <div class="text-4xl font-bold text-white tracking-tight" id="server-op-status">STANDBY</div>
+                        <span class="relative flex h-4 w-4">
+                          <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span id="status-dot" class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500"></span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 mt-2"><i class="fa-solid fa-users mr-1"></i> <span id="active-count" class="text-white font-bold">0</span> Active Clients</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <div class="text-right">
+                        <p class="text-[10px] text-slate-500 uppercase">Uptime</p>
+                        <p id="uptime-display" class="font-mono text-emerald-400">00:00:00</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Control Actions -->
+            <div class="glass-panel p-6 rounded-xl shadow-xl flex flex-col justify-center border-l-4 border-slate-500">
+                <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-4">Master Controls</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="toggle-server-btn" onclick="toggleServerState()" class="flex items-center justify-center gap-2 p-4 rounded-xl font-bold text-white transition-all transform active:scale-95 bg-slate-600 hover:bg-slate-500">
+                        <i class="fa-solid fa-play"></i> START SERVER
+                    </button>
+
+                    <button onclick="forceGlobalLogin()" class="flex items-center justify-center gap-2 p-4 rounded-xl font-bold text-white transition-all transform active:scale-95 bg-indigo-600 hover:bg-indigo-500">
+                        <i class="fa-solid fa-right-to-bracket"></i> FORCE LOGIN ALL
+                    </button>
+                    
+                    <button onclick="showShutdownModal()" class="flex items-center justify-center gap-2 p-4 rounded-xl font-bold text-white transition-all transform active:scale-95 bg-red-600 hover:bg-red-500 btn-glow-red">
+                        <i class="fa-solid fa-power-off"></i> SHUTDOWN PC
+                    </button>
+
+                    <button onclick="triggerAppUpdate()" class="flex items-center justify-center gap-2 p-4 rounded-xl font-bold text-white transition-all transform active:scale-95 bg-purple-600 hover:bg-purple-500 shadow-lg shadow-purple-500/20">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> APP UPDATE
+                    </button>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-2 text-center">"End Server" will completely shutdown the system. "Start/Stop" toggles data acceptance.</p>
+            </div>
+        </div>
+        
+        <!-- Scrap Library Management -->
+        <div class="glass-panel p-6 rounded-xl shadow-xl border-l-4 border-emerald-500">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-book text-emerald-400"></i> Scrap Data Library (Central)
+                </h3>
+                <span id="library-status" class="text-xs font-semibold text-slate-400"></span>
+            </div>
+            <div class="flex flex-col md:flex-row gap-4 items-center">
+                <p class="text-sm text-slate-400 flex-grow">Upload the central master data library (Excel/CSV) for scrap part pricing and automatic classification. This data is stored centrally on the server and synced to all dashboards.</p>
+                <div class="flex gap-3 w-full md:w-auto">
+                    <input type="file" id="scrap-library-upload" accept=".xlsx, .xls, .csv" class="hidden" onchange="handleScrapLibraryUpload(this)">
+                    <input type="file" id="app-update-input" class="hidden" accept=".html,.py,.js" onchange="handleAppFileUpdate(this)">
+                    <button onclick="document.getElementById('scrap-library-upload').click()" class="whitespace-nowrap flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-white transition-all transform active:scale-95 bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-500/20">
+                        <i class="fa-solid fa-upload"></i> UPLOAD LIBRARY
+                    </button>
+                    <button onclick="clearScrapLibrary()" class="flex items-center justify-center gap-2 p-3 rounded-xl font-bold text-slate-300 transition-all transform active:scale-95 bg-slate-700 hover:bg-slate-600 border border-slate-600" title="Clear Library">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Password Change Requests -->
+        <div id="password-requests-panel" class="glass-panel p-6 rounded-xl shadow-xl border-l-4 border-amber-500 hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-key text-amber-400"></i> Pending Password Requests
+                </h3>
+                <span class="bg-amber-900/50 text-amber-200 text-xs font-bold px-2 py-1 rounded border border-amber-700/50" id="req-count-badge">0</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-[10px] uppercase text-slate-500 bg-slate-800/50 border-b border-slate-700">
+                            <th class="px-4 py-2 font-bold tracking-widest">User ID</th>
+                            <th class="px-4 py-2 font-bold tracking-widest">Requested Pass</th>
+                            <th class="px-4 py-2 font-bold tracking-widest">Time</th>
+                            <th class="px-4 py-2 font-bold tracking-widest text-right">Approval</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requests-table-body" class="divide-y divide-slate-700 text-xs">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Resource Monitoring Charts -->
+        <div class="glass-panel p-6 rounded-xl shadow-xl border-l-4 border-cyan-500">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-microchip text-cyan-400"></i> Real-Time Resources
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-60">
+                <div class="relative w-full h-full">
+                    <canvas id="cpuChart"></canvas>
+                </div>
+                <div class="relative w-full h-full">
+                    <canvas id="memoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connections Table -->
+        <div class="glass-panel rounded-xl shadow-xl overflow-hidden">
+            <div class="p-5 border-b border-slate-700 flex justify-between items-center bg-slate-800/50">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-network-wired text-slate-400"></i> Connected Clients
+                </h3>
+                <button onclick="refreshConnections()" id="refresh-btn" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-bold rounded-lg transition text-slate-200 border border-slate-600">
+                    <i class="fa-solid fa-sync-alt mr-1"></i> REFRESH
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-xs uppercase text-slate-400 bg-slate-800/80 border-b border-slate-700">
+                            <th class="px-6 py-4 font-semibold tracking-wider">Machine Name</th>
+                            <th class="px-6 py-4 font-semibold tracking-wider">IP Address</th>
+                            <th class="px-6 py-4 font-semibold tracking-wider">Session ID</th>
+                            <th class="px-6 py-4 font-semibold tracking-wider">Connected At</th>
+                            <th class="px-6 py-4 font-semibold tracking-wider text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="connections-table-body" class="divide-y divide-slate-700 text-sm">
+                        <!-- Rows will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="empty-state" class="p-12 text-center text-slate-500 hidden flex flex-col items-center justify-center">
+                <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mb-4">
+                    <i class="fa-solid fa-plug-circle-xmark text-3xl opacity-50"></i>
+                </div>
+                <p class="text-lg font-medium">No active connections found.</p>
+                <p class="text-sm opacity-70 mt-1">Waiting for devices to join...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[100] flex items-center justify-center">
+        <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-700 animate-fade-in relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white transition"><i class="fa-solid fa-times text-lg"></i></button>
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 bg-slate-700/50 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                    <i class="fa-solid fa-user-shield text-3xl text-indigo-400"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white">Admin Access</h2>
+                <p class="text-slate-400 text-sm mt-2">Authentication required for server control</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5 uppercase tracking-wide">Server Password</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-500"><i class="fa-solid fa-lock"></i></span>
+                        <input type="password" id="admin-password" class="w-full bg-slate-900 border border-slate-600 rounded-lg pl-10 pr-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition placeholder-slate-600" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg shadow-lg shadow-indigo-500/20 transition transform active:scale-[0.98]">
+                    AUTHENTICATE
+                </button>
+                <p id="login-error" class="text-red-400 text-xs text-center font-bold hidden bg-red-900/20 py-2 rounded border border-red-900/50 mt-2"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Incorrect Password</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shutdown Confirmation Modal -->
+    <div id="shutdown-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+        <div class="bg-slate-800 p-6 rounded-2xl shadow-2xl w-full max-w-sm border border-red-500/30 animate-fade-in text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-red-600"></div>
+            <div class="w-16 h-16 bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4 text-red-500 animate-pulse">
+                <i class="fa-solid fa-power-off text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Shutdown Server?</h3>
+            <p class="text-slate-400 text-sm mb-6 leading-relaxed">This will stop all processes, save data, and disconnect all clients immediately.</p>
+            <div class="flex gap-3">
+                <button onclick="closeShutdownModal()" class="flex-1 px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition font-medium border border-slate-600">Cancel</button>
+                <button onclick="confirmShutdown()" class="flex-1 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold shadow-lg shadow-red-500/20 transition">Shutdown</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Message Modal -->
+    <div id="message-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+        <div class="bg-slate-800 p-6 rounded-2xl shadow-2xl w-full max-w-md border border-slate-700 animate-fade-in relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-sky-500"></div>
+            <div class="text-center mb-4">
+                <h3 class="text-xl font-bold text-white">Send Message</h3>
+                <p class="text-slate-400 text-sm">Send a message to a connected device.</p>
+            </div>
+            <div class="space-y-3">
+                <div class="text-sm text-slate-300">Target: <span id="message-target" class="font-semibold text-white">N/A</span></div>
+                <textarea id="message-text" rows="4" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-slate-100 focus:ring-2 focus:ring-sky-500 outline-none" placeholder="Type your message..."></textarea>
+                <div class="flex gap-3">
+                    <button onclick="closeMessageModal()" class="flex-1 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition">Cancel</button>
+                    <button onclick="sendMessageToDevice()" class="flex-1 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-lg font-bold transition">Send</button>
+                </div>
+                <p id="message-toast" class="text-xs text-emerald-300 hidden">Message sent.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const socket = io();
+        let adminToken = null;
+        let storedPassword = "";
+        
+        // NEW: Notification sound for new requests
+        const notificationSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
+        let lastRequestCount = 0;
+
+        // UI State Elements
+        const loginModal = document.getElementById('login-modal');
+        const loginError = document.getElementById('login-error');
+        const connectionStatus = document.getElementById('connection-status');
+        const tableBody = document.getElementById('connections-table-body');
+        const emptyState = document.getElementById('empty-state');
+        const activeCount = document.getElementById('active-count');
+        const shutdownModal = document.getElementById('shutdown-modal');
+        
+        // New UI Elements
+        const serverOpStatus = document.getElementById('server-op-status');
+        const statusPing = document.getElementById('status-ping');
+        const statusDot = document.getElementById('status-dot');
+        const toggleServerBtn = document.getElementById('toggle-server-btn');
+        const uptimeDisplay = document.getElementById('uptime-display');
+
+        let cpuChartInstance = null;
+        let memoryChartInstance = null;
+
+        let isServerActive = false; // Default to false until server says otherwise
+
+        // Socket Connection Handlers
+        socket.on('connect', () => {
+            connectionStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Connected';
+            connectionStatus.classList.replace('bg-red-900/50', 'bg-emerald-900/50');
+            connectionStatus.classList.replace('text-red-200', 'text-emerald-200');
+            connectionStatus.classList.replace('border-red-700/50', 'border-emerald-700/50');
+            
+            // If we have a password cached, try to re-login silently
+            if (storedPassword) {
+                socket.emit('admin_login', { password: storedPassword });
+            }
+            socket.emit('request_server_info'); // Fetch initial status
+        });
+
+        socket.on('disconnect', () => {
+            connectionStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Disconnected';
+            connectionStatus.classList.replace('bg-emerald-900/50', 'bg-red-900/50');
+            connectionStatus.classList.replace('text-emerald-200', 'text-red-200');
+            connectionStatus.classList.replace('border-emerald-700/50', 'border-red-700/50');
+        });
+
+        // Admin Auth Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            const password = document.getElementById('admin-password').value;
+            storedPassword = password; // Temporarily store for retries
+            socket.emit('admin_login', { password: password });
+        }
+
+        function closeLoginModal() {
+            loginModal.classList.add('hidden');
+        }
+
+        socket.on('admin_login_success', (data) => {
+            adminToken = data.token;
+            loginModal.classList.add('hidden');
+            loginError.classList.add('hidden');
+            
+            // If we logged in successfully, refresh status
+            socket.emit('request_server_info');
+        });
+
+        socket.on('admin_login_fail', (data) => {
+            loginError.textContent = `Error: ${data.message}`;
+            loginError.classList.remove('hidden');
+            document.getElementById('admin-password').classList.add('border-red-500');
+            adminToken = null;
+            storedPassword = "";
+        });
+
+        // Connection Data Handlers
+        let currentMessageTarget = null;
+
+        function refreshConnections() {
+            const btn = document.getElementById('refresh-btn');
+            btn.innerHTML = '<i class="fa-solid fa-spin fa-circle-notch mr-1"></i> LOADING';
+            socket.emit('admin_get_connections');
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-sync-alt mr-1"></i> REFRESH';
+            }, 500);
+        }
+
+        socket.on('admin_connections_update', (data) => {
+            renderTable(data.connections);
+        });
+
+        socket.on('message_sent_confirm', (data) => {
+            const toast = document.getElementById('message-toast');
+            if (!toast) return;
+
+            if (data.success) {
+                toast.textContent = `Message delivered to ${data.machineName}.`;
+                toast.classList.remove('hidden');
+            } else {
+                toast.textContent = `Failed: ${data.reason || 'Unknown error'}`;
+                toast.classList.remove('hidden');
+            }
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        });
+
+        function showMessageModal(machineName) {
+            currentMessageTarget = machineName;
+            document.getElementById('message-target').textContent = machineName;
+            document.getElementById('message-text').value = '';
+            document.getElementById('message-toast').classList.add('hidden');
+            document.getElementById('message-modal').classList.remove('hidden');
+        }
+
+        function closeMessageModal() {
+            document.getElementById('message-modal').classList.add('hidden');
+        }
+
+        function sendMessageToDevice() {
+            const text = document.getElementById('message-text').value.trim();
+            if (!text) {
+                alert('Please enter a message to send.');
+                return;
+            }
+            if (!currentMessageTarget) {
+                alert('No target selected.');
+                return;
+            }
+
+            socket.emit('send_live_message', {
+                targetMachine: currentMessageTarget,
+                messageText: text
+            });
+
+            const toast = document.getElementById('message-toast');
+            toast.textContent = `Sending to ${currentMessageTarget}...`;
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+            closeMessageModal();
+        }
+
+        // Update UI based on server info
+        socket.on('server_info', (data) => {
+            uptimeDisplay.textContent = data.stats.uptime;
+            isServerActive = data.stats.server_active;
+            updateServerStatusUI();
+            renderTable(data.connections);
+            updateCharts(data.stats.cpu, data.stats.ram);
+            renderPasswordRequests(data.password_requests || []);
+        });
+        
+        // Force an immediate refresh when a new request arrives on the server
+        socket.on('new_password_request_arrival', () => {
+            socket.emit('request_server_info');
+        });
+
+        // Handle real-time status changes
+        socket.on('server_status_change', (data) => {
+            isServerActive = data.active;
+            updateServerStatusUI();
+        });
+
+        function updateServerStatusUI() {
+            if (isServerActive) {
+                serverOpStatus.textContent = 'RUNNING';
+                serverOpStatus.className = 'text-4xl font-bold text-white tracking-tight';
+                statusPing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75';
+                statusDot.className = 'relative inline-flex rounded-full h-4 w-4 bg-emerald-500';
+                
+                toggleServerBtn.innerHTML = '<i class="fa-solid fa-pause"></i> STOP SERVER';
+                toggleServerBtn.className = 'flex items-center justify-center gap-2 p-4 rounded-xl font-bold text-white transition-all transform active:scale-95 bg-amber-600 hover:bg-amber-500 btn-glow-orange';
+            } else {
+                serverOpStatus.textContent = 'STOPPED';
+                serverOpStatus.className = 'text-4xl font-bold text-slate-400 tracking-tight';
+                statusPing.className = 'hidden';
+                statusDot.className = 'relative inline-flex rounded-full h-4 w-4 bg-red-500';
+                
+                toggleServerBtn.innerHTML = '<i class="fa-solid fa-play"></i> START SERVER';
+                toggleServerBtn.className = 'flex items-center justify-center gap-2 p-4 rounded-xl font-bold text-white transition-all transform active:scale-95 bg-emerald-600 hover:bg-emerald-500 btn-glow-green';
+            }
+        }
+
+        function toggleServerState() {
+            // If we don't have a token/password, show login modal
+            if (!adminToken && !storedPassword) {
+                loginModal.classList.remove('hidden');
+                document.getElementById('admin-password').focus();
+                return;
+            }
+
+            const action = isServerActive ? 'stop' : 'start';
+            const password = storedPassword;
+
+            // Confirm before stopping
+            if (isServerActive && !confirm("Are you sure you want to STOP server operations? Workers will not be able to submit data.")) {
+                return;
+            }
+
+            socket.emit('admin_toggle_server_active', { action: action, password: password });
+        }
+
+        async function handleScrapLibraryUpload(input) {
+            if (!input.files || input.files.length === 0) return;
+            
+            const file = input.files[0];
+            const statusEl = document.getElementById('library-status');
+            
+            statusEl.textContent = 'Processing...';
+            statusEl.className = 'text-xs font-semibold text-emerald-400 animate-pulse';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/upload_scrap_library', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    statusEl.textContent = 'Updated: ' + new Date().toLocaleTimeString();
+                    statusEl.className = 'text-xs font-semibold text-emerald-400';
+                    alert('Scrap Data Library updated successfully and saved on server!');
+                } else {
+                    statusEl.textContent = 'Upload Failed';
+                    statusEl.className = 'text-xs font-semibold text-red-400';
+                    alert('Upload failed: ' + (result.error || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error uploading library:', error);
+                statusEl.textContent = 'Error';
+                statusEl.className = 'text-xs font-semibold text-red-400';
+                alert('Error uploading scrap library file.');
+            }
+            input.value = '';
+        }
+
+        async function clearScrapLibrary() {
+            if (!confirm("Are you sure you want to WIPE the central scrap library? This will affect pricing calculations across all dashboards.")) return;
+            const response = await fetch('/clear_scrap_library', { method: 'POST' });
+            const result = await response.json();
+            if (response.ok) {
+                alert(result.message);
+                document.getElementById('library-status').textContent = 'Cleared';
+            } else {
+                alert('Error: ' + result.message);
+            }
+        }
+
+        function updateCharts(cpu, ram) {
+            const now = new Date().toLocaleTimeString();
+
+            // Initialize CPU Chart
+            if (!cpuChartInstance) {
+                const ctx = document.getElementById('cpuChart').getContext('2d');
+                cpuChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'CPU Usage',
+                            data: [],
+                            borderColor: '#22d3ee', // Cyan-400
+                            backgroundColor: 'rgba(34, 211, 238, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, max: 100, grid: { color: '#334155' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+                            x: { display: false }
+                        },
+                        animation: false
+                    }
+                });
+            }
+
+            // Initialize Memory Chart
+            if (!memoryChartInstance) {
+                const ctx = document.getElementById('memoryChart').getContext('2d');
+                memoryChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Memory Usage',
+                            data: [],
+                            borderColor: '#a78bfa', // Violet-400
+                            backgroundColor: 'rgba(167, 139, 250, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true,
+                            pointRadius: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, max: 100, grid: { color: '#334155' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+                            x: { display: false }
+                        },
+                        animation: false
+                    }
+                });
+            }
+
+            // Helper to add data
+            const addData = (chart, label, val) => {
+                chart.data.labels.push(label);
+                chart.data.datasets[0].data.push(val);
+                // Keep last 30 data points for smooth flow
+                if (chart.data.labels.length > 30) {
+                    chart.data.labels.shift();
+                    chart.data.datasets[0].data.shift();
+                }
+                chart.update();
+            };
+
+            addData(cpuChartInstance, now, cpu);
+            addData(memoryChartInstance, now, ram);
+        }
+
+        function renderTable(connections) {
+            tableBody.innerHTML = '';
+            activeCount.textContent = connections.length;
+
+            if (connections.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            connections.forEach(conn => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-800/50 transition border-b border-slate-800/50";
+                
+                // Format Date
+                let dateStr = "N/A";
+                try {
+                    const d = new Date(conn.connected_at);
+                    dateStr = d.toLocaleTimeString() + ' <span class="text-slate-500 text-xs ml-1">' + d.toLocaleDateString() + '</span>';
+                } catch(e) {}
+
+                tr.innerHTML = `
+                    <td class="px-6 py-4">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center mr-3 font-bold text-xs border border-indigo-500/30">
+                                ${conn.machine.substring(0,2)}
+                            </div>
+                            <span class="font-bold text-white">${conn.machine}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 font-mono text-slate-300 text-xs">${conn.ip}</td>
+                    <td class="px-6 py-4 font-mono text-slate-400 text-xs truncate max-w-[100px]" title="${conn.sid}">${conn.sid}</td>
+                    <td class="px-6 py-4 text-slate-300">${dateStr}</td>
+                    <td class="px-6 py-4 text-right space-y-2">
+                        <button onclick="showMessageModal('${conn.machine}')" class="w-full text-sky-300 hover:text-white hover:bg-sky-900/30 px-3 py-1.5 rounded-lg transition border border-transparent hover:border-sky-500/30 text-xs font-bold uppercase">
+                            Message
+                        </button>
+                        <button onclick="disconnectClient('${conn.sid}')" class="w-full text-red-400 hover:text-red-300 hover:bg-red-900/30 px-3 py-1.5 rounded-lg transition border border-transparent hover:border-red-500/30 text-xs font-bold uppercase">
+                            Disconnect
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function renderPasswordRequests(requests) {
+            const panel = document.getElementById('password-requests-panel');
+            const tbody = document.getElementById('requests-table-body');
+            const badge = document.getElementById('req-count-badge');
+            
+            // Play sound if a new request has arrived (count increased)
+            if (requests.length > lastRequestCount) {
+                notificationSound.currentTime = 0; // Rewind to start
+                notificationSound.play().catch(e => console.warn("Audio blocked by browser. Interaction required.", e));
+            }
+            lastRequestCount = requests.length;
+
+            if (requests.length === 0) {
+                panel.classList.add('hidden');
+                return;
+            }
+            
+            panel.classList.remove('hidden');
+            badge.textContent = requests.length;
+            tbody.innerHTML = '';
+            
+            requests.forEach(req => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-800/30 transition";
+                tr.innerHTML = `
+                    <td class="px-4 py-3 font-bold text-indigo-300">${req.user_id}</td>
+                    <td class="px-4 py-3 font-mono text-slate-400">${req.new_password}</td>
+                    <td class="px-4 py-3 text-slate-500">${req.timestamp}</td>
+                    <td class="px-4 py-3 text-right flex justify-end gap-2">
+                        <button onclick="handlePassAction(${req.id}, 'approve')" class="bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white px-2 py-1 rounded text-[10px] font-black transition">ACCEPT</button>
+                        <button onclick="handlePassAction(${req.id}, 'reject')" class="bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white px-2 py-1 rounded text-[10px] font-black transition">REJECT</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function handlePassAction(requestId, action) {
+            const event = action === 'approve' ? 'admin_approve_password_request' : 'admin_reject_password_request';
+            socket.emit(event, { request_id: requestId, password: storedPassword });
+        }
+
+        function triggerAppUpdate() {
+            if (!adminToken && !storedPassword) {
+                loginModal.classList.remove('hidden');
+                document.getElementById('admin-password').focus();
+                return;
+            }
+            document.getElementById('app-update-input').click();
+        }
+
+        async function handleAppFileUpdate(input) {
+            if (!input.files || input.files.length === 0) return;
+            
+            const file = input.files[0];
+            const password = storedPassword;
+            
+            if (!confirm(`Are you sure you want to update ${file.name}? This will replace the source code of the application component.`)) {
+                input.value = '';
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('password', password);
+
+            try {
+                const response = await fetch('/update_app_file', { method: 'POST', body: formData });
+                const result = await response.json();
+                if (response.ok) {
+                    alert(result.message);
+                    if (file.name === 'server_control.html' || file.name === 'script.js') location.reload();
+                } else {
+                    alert('Update failed: ' + (result.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error updating app file:', error);
+                alert('Error uploading update file.');
+            }
+            input.value = '';
+        }
+
+        function forceGlobalLogin() {
+            if(confirm("This will immediately redirect ALL connected workers and dashboards to the login page. Continue?")) {
+                socket.emit('admin_force_login_all', { password: storedPassword });
+            }
+        }
+
+        // Actions
+        function disconnectClient(sid) {
+            if(confirm("Are you sure you want to disconnect this client?")) {
+                socket.emit('admin_disconnect_client', { sid: sid, password: storedPassword });
+            }
+        }
+
+        function showShutdownModal() {
+            shutdownModal.classList.remove('hidden');
+        }
+
+        function closeShutdownModal() {
+            shutdownModal.classList.add('hidden');
+        }
+
+        function confirmShutdown() {
+            socket.emit('admin_shutdown_server', { password: storedPassword });
+            closeShutdownModal();
+            alert("Shutdown command sent. The server will stop momentarily.");
+        }
+
+        // Periodic Refresh
+        setInterval(() => {
+            if(adminToken) {
+                socket.emit('admin_get_connections');
+                socket.emit('request_server_info');
+            }
+        }, 2000);
+
+    </script>
+</body>
+</html>

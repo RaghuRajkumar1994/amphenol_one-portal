@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily MIS Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: #ffffff;
+            --glass-border: #e2e8f0;
+            --accent-blue: #3b82f6;
+            --accent-amber: #f59e0b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            background: #f0fdf4;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            overflow-x: hidden;
+        }
+        
+        /* Modern Entrance Animation - kept for smooth transitions */
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #dcfce7;
+            border-right: 1px solid #dcfce7;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.03);
+            min-height: 100vh;
+            z-index: 1000;
+        }
+
+        .sidebar .nav-link {
+            color: #4b5563;
+            padding: 0.75rem 1.25rem;
+            margin: 0.3rem 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar .nav-link i {
+            font-size: 1.15rem;
+            width: 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Colorful Icons System */
+        .icon-dashboard { color: #6366f1; }
+        .icon-reports { color: #10b981; }
+        .icon-forecast { color: #f59e0b; }
+        .icon-entry { color: #3b82f6; }
+        .icon-inventory { color: #06b6d4; }
+        .icon-prod { color: #f43f5e; }
+        .icon-quality { color: #8b5cf6; }
+        .icon-hr { color: #14b8a6; }
+        .icon-admin { color: #f97316; }
+
+        .sidebar .nav-link:hover i {
+            transform: scale(1.2) rotate(5deg);
+            filter: drop-shadow(0 0 8px currentColor);
+        }
+
+        .sidebar .nav-link:hover {
+            color: #111827 !important;
+            background: rgba(22, 101, 52, 0.08);
+            transform: translateX(10px) scale(1.02);
+        }
+        .sidebar .nav-link.active {
+            color: #ffffff !important;
+            background: #2563eb;
+            font-weight: 600;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.5);
+        }
+        .sidebar .nav-link.active {
+            border-left: none;
+        }
+
+        /* Logo Alignment */
+        .brand-container {
+            letter-spacing: -1.5px;
+            line-height: 0.85;
+            cursor: pointer;
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+        }
+        .brand-amphenol {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        .brand-automotive {
+            color: #b45309;
+            font-weight: 700;
+            font-size: 0.55em;
+            padding-left: 6.70em; /* Precisely aligns under the 'h' in Amphenol */
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 0.1em;
+        }
+        .sidebar .nav-link.active i { filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)); }
+
+        .main-content { 
+            flex-grow: 1; 
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        .navbar {
+            background: #ffffff !important; /* Solid white for clarity */
+            backdrop-filter: blur(0px); /* Removed blur */
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .report-card {
+            background: #ffffff; /* Solid white for clarity */
+            backdrop-filter: blur(0px); /* Removed blur */
+            border: 2px solid #cbd5e1; /* High contrast border */
+            border-radius: 16px; 
+            color: #1e293b; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            transition: all 0.3s ease; 
+        }
+        .glass-panel {
+            background: #ffffff; /* Solid white for clarity */
+            backdrop-filter: blur(0px); /* Removed blur */
+            border: 2px solid #cbd5e1; /* High contrast border */
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* 3D UI Enhancements */
+        .user-icon-3d {
+            color: #2563eb;
+            filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.25));
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .user-icon-3d:hover { transform: scale(1.15); }
+
+        .btn-3d-logout {
+            background: #dc2626 !important; /* Slightly deeper red */
+            border: none !important;
+            box-shadow: 0 4px 0 #991b1b !important;
+            transition: all 0.1s !important;
+            position: relative;
+            top: 0;
+        }
+        .btn-3d-logout:hover {
+            background: #ef4444 !important;
+            top: -1px;
+            box-shadow: 0 5px 0 #991b1b !important;
+        }
+        .btn-3d-logout:active {
+            top: 3px;
+            box-shadow: 0 1px 0 #991b1b !important;
+        }
+
+        /* Ultra-Wide Screen Optimization */
+        @media (min-width: 1800px) {
+            .main-content .container-fluid {
+                max-width: 1700px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .dept-card { height: 450px !important; }
+            .circular-progress-wrapper { width: 220px !important; height: 220px !important; }
+        }
+
+        /* Improved Meter Navigation Alignment */
+        .circular-progress-anchor {
+            width: 220px;
+            height: 220px;
+            position: relative;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (min-width: 1800px) {
+            .circular-progress-anchor { width: 220px; height: 220px; }
+        }
+
+        .fg-status-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fg-status-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .report-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        
+        .dept-card {
+            background: #ffffff; /* Solid white for clarity */
+            backdrop-filter: blur(0px); /* Removed blur */
+            border: 2px solid #cbd5e1; /* High contrast border */
+            border-radius: 28px;
+            overflow: hidden;
+            color: #1e293b;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .dept-card:hover { 
+            transform: translateY(-8px) scale(1.01); 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); 
+        }
+
+        /* Glossy shine effect */
+        .dept-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent); /* Increased shine opacity */
+            transition: all 0.6s;
+            z-index: 1;
+        }
+        .dept-card:hover::before { left: 100%; }
+
+        .dept-header {
+            color: #1e293b;
+            position: relative;
+        }
+        .dept-lv { 
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.15) 0%, rgba(255, 255, 255, 0) 100%); /* Increased opacity */
+            border-top: 6px solid #2563eb; 
+            border-bottom: 1px solid rgba(0,0,0,0.03); 
+        }
+        .dept-ev { 
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.15) 0%, rgba(255, 255, 255, 0) 100%); /* Increased opacity */
+            border-top: 6px solid #f59e0b; 
+            border-bottom: 1px solid rgba(0,0,0,0.03); 
+        }
+
+        /* Modern Segmented Toggle & Granularity Style */
+        .modern-toggle, .granularity-toggle {
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 14px;
+            display: inline-flex;
+            gap: 5px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        @media (max-width: 768px) {
+            .modern-toggle, .granularity-toggle, .category-navigator { width: 100%; justify-content: center; }
+            .nav-arrow { flex-grow: 1; }
+        }
+        .toggle-btn, .gran-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .toggle-btn.active, .gran-btn.active {
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .gran-btn.active {
+            background: #0f172a; /* Slate 900 for dark modern look */
+        }
+        .toggle-btn.btn-both.active {
+            background: #475569; /* Professional Slate color */
+        }
+        .toggle-btn.btn-lv.active {
+            background: #2563eb; /* LV Blue */
+        }
+        .toggle-btn.btn-ev.active {
+            background: #f59e0b; /* EV Amber */
+        }
+        .toggle-btn:hover:not(.active), .gran-btn:hover:not(.active) {
+            color: #1e293b;
+            background: rgba(0,0,0,0.02);
+        }
+
+        /* Category Navigator Styling */
+        .category-navigator {
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .nav-arrow {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: #64748b;
+            transition: all 0.2s;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+        }
+        .nav-arrow:hover { background: #f1f5f9; color: #2563eb; }
+        #activeCategoryDisplay {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #0f172a;
+            padding: 0 15px;
+            min-width: 160px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chart-container { position: relative; height: 300px; width: 100%; }
+
+        /* Circular Progress Meter */
+        .circular-progress-wrapper {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 1.5rem;
+            background: #f8fafc;
+            border-radius: 50%;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .liquid-wave {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: 100%;
+            left: -50%;
+            background: currentColor;
+            opacity: 0.2;
+            border-radius: 38%;
+            animation: rotate-wave 7s linear infinite;
+            transition: top 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+        .liquid-wave::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: currentColor;
+            opacity: 0.3;
+            border-radius: 42%;
+            animation: rotate-wave 10s linear infinite;
+        }
+
+        @keyframes rotate-wave {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .circular-progress-wrapper svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .circular-progress-wrapper .bg {
+            fill: none;
+            stroke: rgba(0, 0, 0, 0.04);
+            stroke-width: 3;
+        }
+        .circular-progress-wrapper .meter {
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-dasharray: 100;
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.5s ease;
+        }
+        
+        /* Modern Slider Controls */
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            left: -55px;
+            right: -55px;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            z-index: 10;
+            pointer-events: none; /* Allow clicks to pass through to arrows */
+        }
+        .slider-arrow {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #64748b;
+            pointer-events: auto;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Slightly stronger shadow */
+            animation: arrow-pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes arrow-pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+            50% { transform: scale(1.08); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+            100% { transform: scale(1); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        }
+
+        .slider-arrow:hover { 
+            animation: none;
+            transform: scale(1.15); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .dept-lv .slider-arrow:hover { background: #2563eb; color: #fff; }
+        .dept-ev .slider-arrow:hover { background: #f59e0b; color: #fff; }
+        
+        .slider-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 70%; /* Reduced width to ensure text stays clear of the arc */
+            pointer-events: none;
+        }
+        .percentage-label {
+            font-size: 2.8rem; /* Reduced size for better visual fit */
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+        .category-name {
+            font-size: 0.85rem; /* Reduced category font size */
+            line-height: 1.1;
+            margin-top: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-transform: uppercase;
+            padding: 0 5px;
+        }
+
+        /* Small category list box on the right */
+        .category-select-wrapper {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            z-index: 20;
+        }
+        .category-selector {
+            width: 120px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border-radius: 8px; /* Slightly smaller radius */
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--glass-border);
+            padding: 4px 8px;
+        }
+        
+        .table thead th {
+            background-color: #f8fafc;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #0f172a; /* Darker header text */
+            font-weight: 800;
+            padding: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+        }
+        .table thead th:last-child { border-right: none; }
+        
+        .modal-table tbody td {
+            border-right: 1px solid #f1f5f9;
+            padding: 0.75rem 1rem;
+            vertical-align: middle;
+            font-weight: 600 !important; /* High visibility weight */
+            color: #1e293b !important; /* High contrast slate */
+        }
+        .modal-table tbody td:last-child { border-right: none; }
+        
+        .modal-table tbody tr:nth-child(even) {
+            background-color: rgba(248, 250, 252, 0.5);
+        }
+
+        .modal-table .param-col { width: 45%; }
+        .modal-table .val-col { width: 35%; text-align: center; }
+        .modal-table .total-col { width: 20%; text-align: center; color: var(--accent-blue); }
+
+        .modal-content {
+            border-radius: 16px; /* Slightly smaller radius for modals */
+            border: none;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            color: #1e293b;
+        }
+        .modal-header { border-bottom: 1px solid #f1f5f9; }
+        .table td { border-color: #f1f5f9; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <nav class="sidebar d-none d-lg-block">
+            <div class="p-4 border-bottom border-success border-opacity-10 mb-2">
+                <div class="brand-container" onclick="window.location.href='/'">
+                    <span class="brand-amphenol text-primary" style="font-size: 1.5rem;">MIS</span>
+                    <span class="brand-automotive" style="padding-left: 1.8em; font-size: 0.5em; color: var(--text-muted);">PORTAL SYSTEM</span>
+                </div>
+            </div>
+            <ul class="nav flex-column">
+                {% if user == 'admin' or 'daily_report' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link active" href="{{ url_for('daily_report') }}">
+                        <i class="fa-solid fa-chart-pie icon-reports"></i> <span>MIS Reports</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'sales_forecast' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('sales_forecast') }}">
+                        <i class="fa-solid fa-arrow-trend-up icon-forecast"></i> <span>IFIL Forecast</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'production' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('production_dashboard') }}">
+                        <i class="fa-solid fa-industry icon-prod"></i> <span>Production Dashboard</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'live_dashboard' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('live_dashboard') }}">
+                        <i class="fa-solid fa-tower-broadcast icon-dashboard"></i> <span>Live Dashboard</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'scrap' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('scrap_analytics') }}">
+                        <i class="fa-solid fa-recycle icon-hr"></i> <span>Scrap Analytics</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' or 'maintenance' in user_permissions %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('maintenance_dashboard') }}">
+                        <i class="fa-solid fa-screwdriver-wrench icon-quality"></i> <span>Maintenance</span>
+                    </a>
+                </li>
+                {% endif %}
+                {% if user == 'admin' %}
+                <li class="nav-item"><a class="nav-link text-warning" href="{{ url_for('admin_panel') }}">
+                    <i class="fa-solid fa-user-shield icon-admin"></i> <span>Admin Panel</span>
+                    {% if pending_reset_count > 0 %}
+                    <span class="badge rounded-pill bg-danger ms-auto">{{ pending_reset_count }}</span>
+                    {% endif %}
+                </a></li>
+                {% endif %}
+                {% if user in ['dataentry', 'admin', 'manager'] %}
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="collapse" href="#dataEntryMenu" role="button"><i class="fa-solid fa-file-pen icon-entry"></i> <span>Data Entry</span> <i class="fa-solid fa-chevron-down ms-auto small opacity-50"></i></a>
+                    <div class="collapse" id="dataEntryMenu">
+                        <ul class="nav flex-column ps-3 mt-1">
+                            <li class="nav-item"><a class="nav-link py-2" href="{{ url_for('data_entry_page') }}"><i class="fa-solid fa-table-list me-2"></i>Production</a></li>
+                            <li class="nav-item"><a class="nav-link py-2" href="{{ url_for('data_entry_page') }}#forecast"><i class="fa-solid fa-map-location-dot me-2"></i>Sales Forecast</a></li>
+                        </ul>
+                    </div>
+                </li>
+                {% endif %}
+            </ul>
+            
+            <div class="mt-auto p-4 border-top border-white border-opacity-10">
+                <a class="nav-link text-danger p-0 opacity-75" href="/logout">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i> <span>Sign Out</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <nav class="navbar sticky-top p-3 shadow-sm">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center w-100 justify-content-between">
+                        <div class="fw-bold h4 mb-0 d-none d-md-block" style="letter-spacing: -1.5px; cursor: pointer; line-height: 0.85;" onclick="window.location.href='/'">
+                            <span style="color: #2563eb;">Amphenol</span>
+                            <span style="color: #b45309; font-weight: 700; font-size: 0.55em; padding-left: 3.95em; letter-spacing: 1px; text-transform: uppercase; display: block; margin-top: 0.1em;">Automotive</span>
+                        </div>
+                        <span class="d-md-none h5 fw-bold text-dark mb-0">MIS Report</span>
+                    </div>
+
+                    <div class="position-absolute start-50 translate-middle-x">
+                        <div class="fw-bold text-dark mb-0 fs-5 text-center">{{ month }} Plant Performance Overview</div>
+                    </div>
+
+                    <div class="ms-auto d-flex align-items-center gap-3">
+                        {% if user == 'dataentry' %}
+                        <a href="{{ url_for('data_entry_page') }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                            <i class="bi bi-plus-circle me-1"></i> Update Data
+                        </a>
+                        {% endif %}
+                        <div class="position-relative d-inline-block">
+                            <i class="bi bi-calendar-check-fill me-2 text-primary fs-5" style="cursor: pointer;" onclick="document.getElementById('monthPicker').showPicker()"></i>
+                            <input type="month" id="monthPicker" class="position-absolute opacity-0" style="top:0; left:0; width:20px; height:1px; pointer-events: none;" 
+                                   value="{{ selected_month }}" onchange="window.location.href='/daily-report?month=' + this.value">
+                        </div>
+                    <span class="text-secondary small fw-semibold"><i class="bi bi-person-circle me-1 user-icon-3d"></i> {{ user }}</span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm rounded-pill px-3 ms-2 btn-3d-logout">
+                        <i class="bi bi-box-arrow-right me-1"></i> Logout
+                    </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4 py-5">
+                <!-- Summary Stats Row -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="report-card p-3 text-center h-100 bg-white shadow-sm">
+                            <div class="text-muted x-small fw-bold text-uppercase ls-1 mb-1">Monthly Produced Vol.</div>
+                            <h4 class="fw-bold mb-0 text-primary">{{ monthly_stats.total_volume }}</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="report-card p-3 text-center h-100 bg-white shadow-sm">
+                            <div class="text-muted x-small fw-bold text-uppercase ls-1 mb-1">Average Plant Yield</div>
+                            <h4 class="fw-bold mb-0 text-success">{{ monthly_stats.overall_yield }}</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="report-card p-3 text-center h-100 bg-white shadow-sm">
+                            <div class="text-muted x-small fw-bold text-uppercase ls-1 mb-1">Delivery Performance</div>
+                            <h4 class="fw-bold mb-0 text-info">{{ monthly_stats.delivery_perf }}</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="report-card p-3 text-center h-100 bg-white shadow-sm">
+                            <div class="text-muted x-small fw-bold text-uppercase ls-1 mb-1">Monthly Kaizens</div>
+                            <div class="d-flex align-items-center justify-content-center gap-2">
+                                <h4 class="fw-bold mb-0 text-warning">{{ monthly_stats.active_kaizens }}</h4>
+                                <i class="bi bi-lightbulb-fill text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- LV Department Rectangle Layer -->
+                    <div class="col-md-6">
+                        <div class="dept-card h-100">
+                            <div class="dept-header dept-lv text-center py-5">
+                                <h3 class="fw-bold mb-4">LV Plant</h3>
+                                <div class="category-select-wrapper">
+                                    <select id="lv-selector" class="form-select category-selector shadow-sm border-0" onchange="jumpToCategory('lv', this.value)"></select>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-center px-4">
+                                    <div class="circular-progress-anchor">
+                                        <div class="slider-nav">
+                                            <i class="bi bi-chevron-left slider-arrow" onclick="slideMeter('lv', -1)"></i>
+                                            <i class="bi bi-chevron-right slider-arrow" onclick="slideMeter('lv', 1)"></i>
+                                        </div>
+                                    <div class="circular-progress-wrapper" id="lv-meter-wrap" style="margin-bottom: 0;">
+                                        <div class="liquid-wave" id="lv-wave"></div>
+                                        <svg viewBox="0 0 36 36">
+                                            <circle class="bg" cx="18" cy="18" r="16"></circle>
+                                            <circle class="meter shadow-sm" id="lv-circle" cx="18" cy="18" r="16" stroke="#2563eb" style="stroke-dashoffset: 100;" data-target="{{ 100 - (lv_avg_perf or 0) }}"></circle>
+                                        </svg>
+                                        <div class="slider-inner">
+                                            <div class="percentage-label" id="lv-val" data-value="{{ lv_avg_perf or 0 }}">0%</div>
+                                            <div class="category-name" id="lv-name">Overall Total</div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#lvReportModal">
+                                    <i class="bi bi-file-earmark-text me-2"></i>View Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EV Department Rectangle Layer -->
+                    <div class="col-md-6">
+                        <div class="dept-card h-100">
+                            <div class="dept-header dept-ev text-center py-5">
+                                <h3 class="fw-bold mb-4">EV Plant</h3>
+                                <div class="category-select-wrapper">
+                                    <select id="ev-selector" class="form-select category-selector shadow-sm border-0" onchange="jumpToCategory('ev', this.value)"></select>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-center px-4">
+                                    <div class="circular-progress-anchor">
+                                        <div class="slider-nav">
+                                            <i class="bi bi-chevron-left slider-arrow" onclick="slideMeter('ev', -1)"></i>
+                                            <i class="bi bi-chevron-right slider-arrow" onclick="slideMeter('ev', 1)"></i>
+                                        </div>
+                                    <div class="circular-progress-wrapper" id="ev-meter-wrap" style="margin-bottom: 0;">
+                                        <div class="liquid-wave" id="ev-wave"></div>
+                                        <svg viewBox="0 0 36 36">
+                                            <circle class="bg" cx="18" cy="18" r="16"></circle>
+                                            <circle class="meter shadow-sm" id="ev-circle" cx="18" cy="18" r="16" stroke="#f59e0b" style="stroke-dashoffset: 100;" data-target="{{ 100 - (ev_avg_perf or 0) }}"></circle>
+                                        </svg>
+                                        <div class="slider-inner">
+                                            <div class="percentage-label" id="ev-val" data-value="{{ ev_avg_perf or 0 }}">0%</div>
+                                            <div class="category-name" id="ev-name">Overall Total</div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-warning rounded-pill px-5 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#evReportModal">
+                                    <i class="bi bi-file-earmark-text me-2"></i>View Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Layers -->
+                <div class="row g-4 mt-md-2">
+                    <!-- LV Analytics -->
+                    <div class="col-lg-6">
+                        <div class="glass-panel h-100">
+                            <div class="d-flex justify-content-center align-items-center mb-4 position-relative">
+                                <h5 class="fw-bold mb-0 text-primary"><i class="bi bi-graph-up me-2"></i>LV Trend</h5>
+                                <div class="position-absolute end-0 top-50 translate-middle-y">
+                                    <select class="form-select form-select-sm w-auto rounded-pill" onchange="updateChart('lv', this.value)">
+                                        <option value="day">Day-wise</option>
+                                        <option value="week">Week-wise</option>
+                                        <option value="month">Monthly</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="lvTrendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EV Analytics -->
+                    <div class="col-lg-6">
+                        <div class="glass-panel h-100">
+                            <div class="d-flex justify-content-center align-items-center mb-4 position-relative">
+                                <h5 class="fw-bold mb-0 text-warning"><i class="bi bi-activity me-2"></i>EV Trend</h5>
+                                <div class="position-absolute end-0 top-50 translate-middle-y">
+                                    <select class="form-select form-select-sm w-auto rounded-pill" onchange="updateChart('ev', this.value)">
+                                        <option value="day">Day-wise</option>
+                                        <option value="week">Week-wise</option>
+                                        <option value="month">Monthly</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="evTrendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Wise Comparison Layer -->
+                <div class="row g-4 mt-md-2">
+                    <div class="col-12">
+                        <div class="glass-panel shadow-lg border-0">
+                            <div class="d-flex flex-column flex-xl-row justify-content-between align-items-center mb-4 gap-3">
+                                <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-bar-chart-steps me-2 text-primary"></i>Category Analysis</h5>
+                                <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+                                    <button class="btn btn-outline-success btn-sm rounded-pill px-3 fw-bold border-2" data-bs-toggle="modal" data-bs-target="#fgStockModal">
+                                        <i class="bi bi-box-seam me-1"></i> FG STOCK
+                                    </button>
+                                    
+                                    <!-- Modern Timeframe Selection Buttons -->
+                                    <div class="granularity-toggle shadow-sm">
+                                        <button type="button" class="gran-btn active" id="btn-gran-day" onclick="setCompGranularity('day', this)">Daily</button>
+                                        <button type="button" class="gran-btn" id="btn-gran-week" onclick="setCompGranularity('week', this)">Weekly</button>
+                                        <button type="button" class="gran-btn" id="btn-gran-month" onclick="setCompGranularity('month', this)">Monthly</button>
+                                    </div>
+
+                                    <!-- Chart Style Toggle -->
+                                    <div class="granularity-toggle shadow-sm">
+                                        <button type="button" class="gran-btn active" id="btn-comp-bar" onclick="setCompChartType('bar', this)">Bar</button>
+                                        <button type="button" class="gran-btn" id="btn-comp-line" onclick="setCompChartType('line', this)">Line</button>
+                                    </div>
+
+                                    <!-- Category Navigation -->
+                                    <div class="category-navigator">
+                                        <button class="nav-arrow" onclick="navigateCategory(-1)"><i class="bi bi-chevron-left"></i></button>
+                                        <span id="activeCategoryDisplay">Loading...</span>
+                                        <button class="nav-arrow" onclick="navigateCategory(1)"><i class="bi bi-chevron-right"></i></button>
+                                    </div>
+
+                                    <div class="modern-toggle">
+                                        <button type="button" class="toggle-btn active btn-lv" onclick="filterComparison('lv', this)">LV Plant</button>
+                                        <button type="button" class="toggle-btn btn-ev" onclick="filterComparison('ev', this)">EV Plant</button>
+                                        <button type="button" class="toggle-btn btn-both" onclick="filterComparison('both', this)">Both Plants</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-container" style="height: 350px;">
+                                <canvas id="categoryComparisonChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LV Modal Window -->
+    <div class="modal fade" id="lvReportModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-table me-2"></i>LV Plant Detailed MIS Report - {{ month }}</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover modal-table mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="param-col" style="width: 35%;">Main Category</th>
+                                    <th class="val-col" style="width: 25%;">Staff Name</th>
+                                    <th class="detail-col">Details</th>
+                                    <th class="total-col">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in lv_data %}
+                                <tr>
+                                    {% if row.first_of_group %}
+                                    <td class="param-col fw-semibold small" rowspan="{{ row.rowspan }}">{{ row.main_title }}</td>
+                                    <td class="val-col fw-bold bg-light-subtle" rowspan="{{ row.rowspan }}">{{ row.staff }}</td>
+                                    {% endif %}
+                                    <td class="detail-col text-muted small">{{ row.sub_detail }}</td>
+                                    <td class="text-center fw-semibold text-primary">{{ row.total if row.total is not none else '0' }}{% if row.is_percent %}%{% endif %}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EV Modal Window -->
+    <div class="modal fade" id="evReportModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark border-0">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-table me-2"></i>EV Plant Detailed MIS Report - {{ month }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover modal-table mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="param-col" style="width: 35%;">Main Category</th>
+                                    <th class="val-col" style="width: 25%;">Staff Name</th>
+                                    <th class="detail-col">Details</th>
+                                    <th class="total-col">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in ev_data %}
+                                <tr>
+                                    {% if row.first_of_group %}
+                                    <td class="param-col fw-semibold small" rowspan="{{ row.rowspan }}">{{ row.main_title }}</td>
+                                    <td class="val-col fw-bold bg-light-subtle" rowspan="{{ row.rowspan }}">{{ row.staff }}</td>
+                                    {% endif %}
+                                    <td class="detail-col text-muted small">{{ row.sub_detail }}</td>
+                                    <td class="text-center fw-semibold text-warning">{{ row.total if row.total is not none else '0' }}{% if row.is_percent %}%{% endif %}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FG Stock Modal -->
+    <div class="modal fade" id="fgStockModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header bg-success bg-gradient text-white border-0 py-3">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-box bg-white bg-opacity-25 rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; margin-bottom: 0;">
+                            <i class="bi bi-box-seam fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold mb-0">FG Stock</h5>
+                        </div>
+                    </div>
+                    <div class="ms-auto d-flex align-items-center gap-2">
+                    <div id="fgSearchContainer" class="d-none" style="width: 250px;">
+                        <input type="text" id="fgStockSearch" class="form-control form-control-sm rounded-pill border-0 shadow-sm" placeholder="Search customer or part no..." onkeyup="filterFGStockTable()">
+                        </div>
+                        <button class="btn btn-link text-white p-0 shadow-none" onclick="toggleFGSearch()" title="Filter by Customer Name">
+                            <i class="bi bi-search fs-5"></i>
+                        </button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                </div>
+                <div class="modal-body p-4 bg-light bg-opacity-50">
+                    <!-- FG Health Summary Bar -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="p-3 bg-white rounded-4 border shadow-sm text-center fg-status-card" style="cursor: pointer;" onclick="filterFGByStatus('all')">
+                                <p class="x-small text-muted fw-bold text-uppercase mb-1 ls-1">Total SKUs</p>
+                                <h4 class="fw-bold mb-0 text-dark">{{ fg_summary.total }}</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-white rounded-4 border border-success border-opacity-25 shadow-sm text-center fg-status-card" style="background: linear-gradient(to bottom, #ffffff, #f0fdf4); cursor: pointer;" onclick="filterFGByStatus('support')">
+                                <p class="x-small text-success fw-bold text-uppercase mb-1 ls-1">Supportable</p>
+                                <h4 class="fw-bold mb-0 text-success">{{ fg_summary.support }}</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-white rounded-4 border border-danger border-opacity-25 shadow-sm text-center fg-status-card" style="background: linear-gradient(to bottom, #ffffff, #fef2f2); cursor: pointer;" onclick="filterFGByStatus('critical')">
+                                <p class="x-small text-danger fw-bold text-uppercase mb-1 ls-1">Critical Shortage</p>
+                                <h4 class="fw-bold mb-0 text-danger">{{ fg_summary.critical }}</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3 bg-white rounded-4 border border-warning border-opacity-25 shadow-sm text-center fg-status-card" style="background: linear-gradient(to bottom, #ffffff, #fffbeb); cursor: pointer;" onclick="filterFGByStatus('warning')">
+                                <p class="x-small text-warning fw-bold text-uppercase mb-1 ls-1">Warning/Risk</p>
+                                <h4 class="fw-bold mb-0 text-warning">{{ fg_summary.warning }}</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive" style="max-height: 60vh;">
+                        <table class="table table-hover table-striped modal-table mb-0" id="fgStockTable">
+                            <thead class="bg-white sticky-top shadow-sm">
+                                <tr class="text-uppercase x-small fw-bold text-muted">
+                                    <th class="ps-4" style="width: 70px;">S.NO</th>
+                                    <th>Customer Name</th>
+                                    <th>Part No</th>
+                                    <th class="text-center">Coverage</th>
+                                    <th class="text-center">Target</th>
+                                    <th class="text-center">Schedule</th>
+                                    <th class="text-center">Material Supportability</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if fg_stock_details %}
+                                    {% for item in fg_stock_details %}
+                                    {% set cov = item.coverage | float if item.coverage is not none and item.coverage != '' else 0 %}
+                                    {% set tgt = item.should_be | float if item.should_be is not none and item.should_be != '' else 0 %}
+                                    
+                                    {% if cov < 4 %}
+                                        {% set row_color = 'table-danger' %}
+                                        {% set cov_badge = 'bg-danger text-white' %}
+                                    {% elif tgt > 0 and cov >= tgt %}
+                                        {% set row_color = 'table-success' %}
+                                        {% set cov_badge = 'bg-success text-white' %}
+                                    {% else %}
+                                        {% set row_color = 'table-warning' %}
+                                        {% set cov_badge = 'bg-warning text-dark' %}
+                                    {% endif %}
+
+                                    <tr class="{{ row_color }} bg-opacity-25">
+                                        <td class="ps-4 text-dark fw-bold small">{{ item.s_no }}</td>
+                                        <td class="small fw-bold">{{ item.customer if item.customer else '-' }}</td>
+                                        <td><span class="badge bg-white text-dark border shadow-sm fw-bold px-2 py-1 rounded small">{{ item.part_number if item.part_number else '-' }}</span></td>
+                                        <td class="text-center p-2">
+                                            <span class="badge {{ cov_badge }} rounded-3 shadow-sm py-2 px-3 fw-bold w-100" style="font-size: 0.9rem; min-width: 60px;">
+                                                {{ "{:,.1f}".format(item.coverage|float) if item.coverage is not none and item.coverage != '' else '0.0' }}
+                                            </span>
+                                        </td>
+                                        <td class="text-center text-dark fw-bold small">
+                                            {{ "{:,.0f}".format(item.should_be|float) if item.should_be is not none and item.should_be != '' else '' }}
+                                        </td>
+                                        <td class="text-center text-dark fw-bold">
+                                            {{ "{:,.0f}".format(item.schedule|float) if item.schedule is not none and item.schedule != '' else '' }}
+                                        </td>
+                                        <td class="text-center">
+                                            {% if 'Support' in item.supportability %}
+                                                {% set badge_style = 'background-color: #dcfce7; color: #14532d; border: 1px solid #14532d44;' %}
+                                            {% elif 'Critical' in item.supportability %}
+                                                {% set badge_style = 'background-color: #fee2e2; color: #7f1d1d; border: 1px solid #7f1d1d44;' %}
+                                            {% else %}
+                                                {% set badge_style = 'background-color: #fef3c7; color: #78350f; border: 1px solid #78350f44;' %}
+                                            {% endif %}
+                                            <span class="badge rounded-pill px-3 py-1 fw-bold" style="font-size: 0.75rem; {{ badge_style }}">
+                                                {{ item.supportability }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted py-5">
+                                            <div class="mb-3"><i class="bi bi-inbox fs-1 opacity-25"></i></div>
+                                            No FG Stock data available. Please upload via Data Entry portal.
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0 py-2 d-flex justify-content-between">
+                    <small class="text-muted fw-semibold">
+                        <i class="bi bi-clock-history me-1 text-primary"></i> Last Updated: {{ last_updated_fg_stock }}
+                    </small>
+                    <small class="text-muted fw-semibold">Total Records: {{ fg_stock_details|length if fg_stock_details else 0 }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="application/json" id="monthly-chart-data">
+        {
+            "lv": {{ lv_analytics | tojson | safe }},
+            "ev": {{ ev_analytics | tojson | safe }},
+            "comparison": {{ category_analytics | tojson | safe }},
+            "lvSlider": {{ lv_slider | tojson | safe }},
+            "evSlider": {{ ev_slider | tojson | safe }}
+        }
+    </script>
+
+    <script>
+        const analyticsData = JSON.parse(document.getElementById('monthly-chart-data').textContent);
+        let comparisonChart;
+        const charts = {};
+        const sliderIdx = { lv: 0, ev: 0 };
+        const chartTypes = { lv: 'day', ev: 'day' };
+
+        function slideMeter(dept, dir) {
+            const data = (dept === 'lv' ? analyticsData.lvSlider : analyticsData.evSlider) || [];
+            if (data.length === 0) {
+                document.getElementById(`${dept}-val`).textContent = '0%';
+                document.getElementById(`${dept}-name`).textContent = 'No Data';
+                return;
+            }
+            sliderIdx[dept] = (sliderIdx[dept] + dir + data.length) % data.length;
+            const current = data[sliderIdx[dept]];
+            
+            // Update UI
+            const circle = document.getElementById(`${dept}-circle`);
+            const label = document.getElementById(`${dept}-val`);
+            const name = document.getElementById(`${dept}-name`);
+            const selector = document.getElementById(`${dept}-selector`);
+            
+            circle.style.strokeDashoffset = 100 - current.perf;
+
+            // Unified Traffic Light Color Logic: Transitions based on performance levels
+            let activeColor;
+            if (current.perf < 15) activeColor = '#ef4444'; // Critical: Red (< 15%)
+            else if (current.perf < 80) activeColor = '#f59e0b'; // Warning: Orange (15% - 80%)
+            else activeColor = '#10b981'; // Good: Green (>= 80%)
+
+            circle.style.stroke = activeColor;
+            label.classList.remove('text-primary', 'text-warning', 'text-danger');
+            label.style.color = activeColor;
+
+            const wave = document.getElementById(`${dept}-wave`);
+            if (wave) {
+                wave.style.top = (100 - current.perf) + '%';
+                wave.style.color = activeColor;
+            }
+
+            name.textContent = current.name;
+            if (selector) selector.value = sliderIdx[dept];
+            
+            updateChart(dept, chartTypes[dept], current.name);
+
+            // Animate percentage
+            let start = parseFloat(label.textContent.replace('%', '')) || 0;
+            let end = current.perf;
+            let duration = 500;
+            let startTime = performance.now();
+            function up(t) {
+                let progress = Math.min((t - startTime) / duration, 1);
+                let currentVal = (start + (end - start) * progress).toFixed(1);
+                label.textContent = currentVal + '%';
+                if (progress < 1) requestAnimationFrame(up);
+            }
+            requestAnimationFrame(up);
+        }
+
+        function jumpToCategory(dept, val) {
+            sliderIdx[dept] = parseInt(val);
+            slideMeter(dept, 0);
+        }
+
+        function initSelectors() {
+            ['lv', 'ev'].forEach(dept => {
+                const data = (dept === 'lv' ? analyticsData.lvSlider : analyticsData.evSlider) || [];
+                const sel = document.getElementById(`${dept}-selector`);
+                if (!sel) return;
+                sel.innerHTML = data.map((item, i) => `<option value="${i}">${item.name}</option>`).join('');
+            });
+        }
+
+        function filterFGByStatus(status) {
+            const rows = document.querySelectorAll('#fgStockTable tbody tr');
+            // Clear text search when using status quick-filter for better UX
+            const searchInput = document.getElementById('fgStockSearch');
+            if (searchInput) searchInput.value = '';
+
+            rows.forEach(row => {
+                if (row.cells.length < 7) {
+                    row.style.display = (status === 'all') ? '' : 'none';
+                    return;
+                }
+                
+                const cov = parseFloat(row.cells[3].innerText) || 0;
+                const tgt = parseFloat(row.cells[4].innerText) || 0;
+                
+                if (status === 'all') {
+                    row.style.display = '';
+                } else if (status === 'support') {
+                    row.style.display = (cov >= tgt && tgt > 0 && cov >= 4) ? '' : 'none';
+                } else if (status === 'critical') {
+                    row.style.display = (cov < 4) ? '' : 'none';
+                } else if (status === 'warning') {
+                    row.style.display = (cov >= 4 && (tgt === 0 || cov < tgt)) ? '' : 'none';
+                }
+            });
+        }
+
+        function toggleFGSearch() {
+            const container = document.getElementById('fgSearchContainer');
+            const input = document.getElementById('fgStockSearch');
+            const icon = document.querySelector('[onclick="toggleFGSearch()"] i');
+
+            if (container.classList.contains('d-none')) {
+                container.classList.remove('d-none');
+                icon.classList.replace('bi-search', 'bi-x-lg');
+                input.focus();
+            } else {
+                container.classList.add('d-none');
+                icon.classList.replace('bi-x-lg', 'bi-search');
+                input.value = '';
+                filterFGStockTable(); // Reset any active filters
+            }
+        }
+
+        function filterFGStockTable() {
+            const query = document.getElementById('fgStockSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#fgStockTable tbody tr');
+            rows.forEach(row => {
+                if (row.cells.length < 3) return; // Skip empty/error rows
+                const customerName = row.cells[1].innerText.toLowerCase();
+                const partNo = row.cells[2].innerText.toLowerCase();
+                row.style.display = (customerName.includes(query) || partNo.includes(query)) ? '' : 'none';
+            });
+        }
+
+        function getDynamicColor(val, baseColor, target = 180) {
+            if (val === 0) return 'rgba(0,0,0,0.05)';
+            if (val < 100) return 'rgba(239, 68, 68, 0.6)'; // Red alert for low volume
+            const r = parseInt(baseColor.slice(1, 3), 16);
+            const g = parseInt(baseColor.slice(3, 5), 16);
+            const b = parseInt(baseColor.slice(5, 7), 16);
+            const alpha = Math.min(Math.max(val / target, 0.3), 0.8);
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        function initChart(dept, color) {
+            const ctx = document.getElementById(`${dept}TrendChart`).getContext('2d');
+            const catData = analyticsData[dept]["Overall Total"] || { days: [], day_values: [] };
+            charts[dept] = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: catData.days,
+                    datasets: [{
+                        label: 'Value',
+                        data: catData.day_values,
+                        backgroundColor: (ctx) => getDynamicColor(ctx.raw, color),
+                        borderColor: color,
+                        borderWidth: 2,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            grid: { color: '#e2e8f0' },
+                            ticks: { color: '#1e293b', font: { family: 'Inter', weight: '600' } }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { color: '#1e293b', font: { family: 'Inter', weight: '600' } }
+                        }
+                    }
+                }
+            });
+            charts[dept].currentCategory = "Overall Total";
+        }
+
+        function updateChart(dept, type, category) {
+            if (category) charts[dept].currentCategory = category;
+            const cat = charts[dept].currentCategory || "Overall Total";
+
+            if (type) chartTypes[dept] = type;
+            const currentType = chartTypes[dept];
+
+            const oldChart = charts[dept];
+            const catData = analyticsData[dept][cat] || { days: [], day_values: [], weeks: [], week_values: [], months: [], month_values: [] };
+            const baseColor = dept === 'lv' ? '#2563eb' : '#f59e0b';
+            
+            let newType = 'bar';
+            const config = oldChart.config;
+
+            if (currentType === 'day') {
+                config.data.labels = catData.days;
+                config.data.datasets[0].data = catData.day_values;
+                config.data.datasets[0].backgroundColor = (ctx) => getDynamicColor(ctx.raw, baseColor);
+            } else if (currentType === 'week') {
+                newType = 'line';
+                config.data.labels = catData.weeks;
+                config.data.datasets[0].data = catData.week_values;
+                config.data.datasets[0].backgroundColor = baseColor + '22';
+            } else {
+                config.data.labels = catData.months;
+                config.data.datasets[0].data = catData.month_values;
+                config.data.datasets[0].backgroundColor = (ctx) => getDynamicColor(ctx.raw, baseColor, 5000);
+            }
+
+            config.type = newType;
+            const catMeta = charts[dept].currentCategory;
+            oldChart.destroy();
+            const ctx = document.getElementById(`${dept}TrendChart`).getContext('2d');
+            charts[dept] = new Chart(ctx, config);
+            charts[dept].currentCategory = catMeta;
+        }
+
+        function animateMeters() {
+            document.querySelectorAll('.meter[data-target]').forEach(meter => {
+                const target = meter.getAttribute('data-target');
+                meter.style.strokeDashoffset = target;
+            });
+
+            document.querySelectorAll('.percentage-label[data-value]').forEach(label => {
+                const target = parseFloat(label.getAttribute('data-value'));
+                let start = 0;
+                const duration = 1500;
+                const startTime = performance.now();
+
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const current = (progress * target).toFixed(1);
+                    label.textContent = current + '%';
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+                }
+                requestAnimationFrame(update);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart('lv', '#2563eb');
+            initChart('ev', '#f59e0b');
+            initSelectors();
+            
+            // Initialize Granularity and Category tracking
+            window.currentCompGranularity = 'day';
+            window.currentCompCatIdx = 0;
+
+            // Initialize sliders to show Overall Total first
+            slideMeter('lv', 0);
+            slideMeter('ev', 0);
+
+            // Initialize Modern Category Comparison Chart
+            const catCtx = document.getElementById('categoryComparisonChart').getContext('2d');
+            comparisonChart = new Chart(catCtx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: 'LV Plant',
+                            data: [],
+                            backgroundColor: '#6366f1',
+                            hoverBackgroundColor: '#4f46e5',
+                            borderColor: '#6366f1',
+                            borderRadius: 10,
+                            maxBarThickness: 24,
+                            borderWidth: 0
+                        },
+                        {
+                            label: 'EV Plant',
+                            data: [],
+                            backgroundColor: '#f43f5e',
+                            hoverBackgroundColor: '#e11d48',
+                            borderColor: '#f43f5e',
+                            borderRadius: 10,
+                            maxBarThickness: 24,
+                            borderWidth: 0
+                        },
+                        {
+                            label: 'Target',
+                            data: [],
+                            type: 'line',
+                            borderColor: '#1e293b',
+                            borderWidth: 1.5,
+                            borderDash: [5, 5],
+                            pointRadius: 0,
+                            fill: false,
+                            order: -1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    categoryPercentage: 0.85,
+                    barPercentage: 0.9,
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            grid: { color: '#e2e8f0', drawBorder: false },
+                            ticks: { color: '#1e293b', font: { family: 'Inter', size: 11, weight: '600' } }
+                        },
+                        x: { 
+                            grid: { display: false },
+                            ticks: { color: '#1e293b', font: { family: 'Inter', size: 11, weight: '600' } }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Trend Comparison',
+                            font: { family: 'Inter', size: 14, weight: '700' },
+                            padding: { bottom: 20 }
+                        },
+                        legend: { 
+                            position: 'bottom',
+                            labels: { 
+                                usePointStyle: true, 
+                                padding: 20, 
+                                color: '#1e293b',
+                                font: { family: 'Inter', size: 12, weight: '700' } 
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Default to LV Only visibility to match the UI state
+            comparisonChart.setDatasetVisibility(1, false);
+            comparisonChart.update();
+
+            // Initial update for comparison chart
+            refreshComparisonUI();
+
+            setTimeout(animateMeters, 200);
+        });
+
+        function setCompGranularity(gran, btn) {
+            window.currentCompGranularity = gran;
+            const buttons = btn.parentElement.querySelectorAll('.gran-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            refreshComparisonUI();
+        }
+
+        function setCompChartType(type, btn) {
+            window.currentCompChartType = type;
+            const buttons = btn.parentElement.querySelectorAll('.gran-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Set types for plant datasets (indices 0 and 1)
+            comparisonChart.data.datasets[0].type = type;
+            comparisonChart.data.datasets[1].type = type;
+            
+            refreshComparisonUI();
+        }
+
+        function navigateCategory(dir) {
+            const cats = analyticsData.comparison.labels;
+            window.currentCompCatIdx = (window.currentCompCatIdx + dir + cats.length) % cats.length;
+            refreshComparisonUI();
+        }
+
+        function refreshComparisonUI() {
+            const tf = analyticsData.comparison.timeframes;
+            const gran = window.currentCompGranularity || 'day';
+            const catIdx = window.currentCompCatIdx;
+            const chartType = window.currentCompChartType || 'bar';
+            const cats = analyticsData.comparison.labels || [];
+            if (cats.length === 0) return;
+            const catName = cats[catIdx] || "N/A";
+            const isPercentage = catName.includes('%') || catName.toLowerCase().includes('percentage');
+
+            document.getElementById('activeCategoryDisplay').innerText = catName;
+
+            let labels = [];
+            let lvData = [];
+            let evData = [];
+
+            let sourceObj = gran === 'day' ? tf.days : (gran === 'week' ? tf.weeks : tf.history);
+            
+            // Sort keys (dates/weeks/months)
+            const sortedKeys = Object.keys(sourceObj).sort();
+            
+            const keysToDisplay = sortedKeys;
+
+            const monthNames = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+            keysToDisplay.forEach(key => {
+                let label = key;
+                if (gran === 'day') {
+                    const parts = key.split('-');
+                    if (parts.length === 3) {
+                        label = `${parts[2]}/${monthNames[parseInt(parts[1], 10) - 1]}`;
+                    }
+                }
+                if (gran === 'month') label = new Date(key + '-01').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
+                
+                labels.push(label);
+                lvData.push(sourceObj[key].lv[catIdx]);
+                evData.push(sourceObj[key].ev[catIdx]);
+            });
+
+            comparisonChart.data.labels = labels;
+            comparisonChart.data.datasets[0].data = lvData;
+            comparisonChart.data.datasets[1].data = evData;
+            comparisonChart.data.datasets[2].data = labels.map(() => isPercentage ? 100 : 180);
+
+            // Fixed solid dark colors for consistent visibility
+            // LV (Indigo Theme)
+            if (chartType === 'line') {
+                comparisonChart.data.datasets[0].backgroundColor = 'rgba(99, 102, 241, 0.1)';
+                comparisonChart.data.datasets[0].borderColor = '#6366f1';
+                comparisonChart.data.datasets[0].fill = true;
+                comparisonChart.data.datasets[0].tension = 0.4;
+                comparisonChart.data.datasets[0].pointRadius = 4;
+                comparisonChart.data.datasets[0].borderWidth = 2.5;
+            } else {
+                comparisonChart.data.datasets[0].backgroundColor = '#6366f1';
+                comparisonChart.data.datasets[0].borderColor = '#6366f1';
+                comparisonChart.data.datasets[0].fill = false;
+                comparisonChart.data.datasets[0].pointRadius = 0;
+                comparisonChart.data.datasets[0].borderWidth = 0;
+            }
+            
+            // EV (Rose/Crimson Theme)
+            if (chartType === 'line') {
+                comparisonChart.data.datasets[1].backgroundColor = 'rgba(244, 63, 94, 0.1)';
+                comparisonChart.data.datasets[1].borderColor = '#f43f5e';
+                comparisonChart.data.datasets[1].fill = true;
+                comparisonChart.data.datasets[1].tension = 0.4;
+                comparisonChart.data.datasets[1].pointRadius = 4;
+                comparisonChart.data.datasets[1].borderWidth = 2.5;
+            } else {
+                comparisonChart.data.datasets[1].backgroundColor = '#f43f5e';
+                comparisonChart.data.datasets[1].borderColor = '#f43f5e';
+                comparisonChart.data.datasets[1].fill = false;
+                comparisonChart.data.datasets[1].pointRadius = 0;
+                comparisonChart.data.datasets[1].borderWidth = 0;
+            }
+
+            // Update Y-axis and Tooltip for percentage values
+            comparisonChart.options.scales.y.ticks.callback = function(value) {
+                return value + (isPercentage ? '%' : '');
+            };
+            
+            comparisonChart.options.plugins.tooltip.callbacks = {
+                label: function(context) {
+                    let label = context.dataset.label || '';
+                    if (label) label += ': ';
+                    if (context.parsed.y !== null) {
+                        label += context.parsed.y.toLocaleString() + (isPercentage ? '%' : '');
+                    }
+                    return label;
+                }
+            };
+
+            comparisonChart.options.plugins.title.text = `${catName} (${gran.toUpperCase()} TREND)`;
+            comparisonChart.update();
+        }
+
+        function filterComparison(type, btn) {
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (type === 'lv') {
+                comparisonChart.setDatasetVisibility(0, true); comparisonChart.setDatasetVisibility(1, false);
+            } else if (type === 'ev') {
+                comparisonChart.setDatasetVisibility(0, false); comparisonChart.setDatasetVisibility(1, true);
+            } else {
+                comparisonChart.setDatasetVisibility(0, true); comparisonChart.setDatasetVisibility(1, true);
+            }
+            comparisonChart.update();
+        }
+    </script>
+</body>
+</html>

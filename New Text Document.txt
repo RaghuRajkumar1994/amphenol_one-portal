@@ -1,0 +1,9 @@
+1.Python Install 
+
+2.Microsoft ODBC Driver for SQL Server:
+
+3.python -m pip install --upgrade pip
+
+4.pip install flask flask-sqlalchemy flask-socketio eventlet pandas numpy pyodbc psutil openpyxl werkzeug
+
+5.

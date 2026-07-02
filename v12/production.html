@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Team Dashboard</title>
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <style>
+        [data-theme="dark"] .shortcut-item {
+            color: #ff8c00 !important;
+            border-color: #ff8c00 !important;
+            background: rgba(255, 140, 0, 0.1) !important;
+        }
+        /* Basic table styles for the new reports modal */
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+        .activity-table th, .activity-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .activity-table th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        .activity-table pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            margin: 0;
+            font-size: 0.85em;
+            background-color: #f8f9fa;
+            padding: 5px;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/hammer.js/2.0.8/hammer.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-zoom/2.0.1/chartjs-plugin-zoom.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="dashboard-container" data-theme="default">
+        
+        <header class="dashboard-header">
+            <div class="header-logo">
+                <div class="brand-container">
+                    <span class="brand-amphenol">Amphenol</span>
+                    <span class="brand-automotive">Automotive</span>
+                </div>
+                <input type="date" id="date-selector" class="header-date"> 
+                <span id="yesterday-date-display-header" class="header-yesterday-date"></span>
+            </div>
+            <h1 class="header-title"><i class="fa-solid fa-industry"></i> PRODUCTION DASHBOARD</h1>
+            <div class="header-controls">
+                <div class="menu-container">
+                    <button class="control-btn menu-toggle-btn" id="main-menu-btn" title="Menu"><i class="fa-solid fa-bars"></i></button>
+                    <div class="menu-dropdown" id="main-menu-dropdown">
+                        <div class="menu-section-title">Navigate</div>
+                        <button class="menu-item-btn menu-blue" onclick="window.location.href='/dashboard'"><i class="fa-solid fa-tv"></i> LIVE DASHBOARD</button>
+                        
+                        <div class="menu-section-title">Data Management</div>
+                        <button class="menu-item-btn menu-green password-protected-btn" data-action="daily-update"><i class="fa-solid fa-edit"></i> DAILY UPDATE</button>
+                        <button class="menu-item-btn menu-green password-protected-btn" data-action="trend-update"><i class="fa-solid fa-pen-to-square"></i> TREND UPDATE</button>
+                        <button class="menu-item-btn menu-green password-protected-btn" data-action="chart-trend-update"><i class="fa-solid fa-file-upload"></i> UPDATE CHART</button>
+                        <button class="menu-item-btn menu-purple password-protected-btn" data-action="restore-backup"><i class="fa-solid fa-clock-rotate-left"></i> RESTORE BACKUP</button>
+                        
+                        <div class="menu-section-title">Download Formats</div>
+                        <button class="menu-item-btn menu-blue" id="download-daily-template-btn"><i class="fa-solid fa-file-arrow-down"></i> DAILY UPDATE FORMAT</button>
+                        <button class="menu-item-btn menu-blue" id="download-trend-template-btn"><i class="fa-solid fa-file-arrow-down"></i> TREND UPDATE FORMAT</button>
+
+                        <div class="menu-section-title">Analysis & Export</div>
+                        <button class="menu-item-btn menu-orange" id="export-excel-btn"><i class="fa-solid fa-file-excel"></i> EXPORT EXCEL</button>
+                        <button class="menu-item-btn menu-orange" id="compare-data-btn"><i class="fa-solid fa-right-left"></i> COMPARE DATA</button>
+                        <button class="menu-item-btn menu-orange" id="partwise-output-btn"><i class="fa-solid fa-list-check"></i> PARTWISE OUTPUT</button>
+                        <button class="menu-item-btn menu-orange" id="reports-btn"><i class="fa-solid fa-file-alt"></i> REPORTS</button>
+                        
+                        <div class="menu-section-title">System</div>
+                        <button class="menu-item-btn menu-purple" id="change-password-btn"><i class="fa-solid fa-key"></i> CHANGE PASSWORD</button>
+
+                        <div class="menu-item-toggle">
+                            <span>Dark Mode</span>
+                            <label class="switch">
+                                <input type="checkbox" id="dark-mode-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <input type="file" id="dailyFileInput" accept=".xlsx, .xls, .json" style="display: none;">
+                <input type="file" id="trendFileInput" accept=".xlsx, .xls, .json" style="display: none;">
+                <input type="file" id="chartTrendFileInput" accept=".xlsx, .xls, .json" style="display: none;">
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <section class="top-row-panels">
+                
+                <div class="panel machine-output">
+                    <div class="panel-header"><i class="fa-solid fa-cogs"></i> MACHINE TOTAL OUTPUT <span id="current-month-year-display"></span></div> 
+                    <div class="output-list">
+                        <div class="output-item auto-crimp"><span>AUTO CRIMP</span><span id="auto-crimp-output">0</span></div>
+                        <div class="output-item semi-crimp"><span>SEMI CRIMP</span><span id="semi-crimp-output">0</span></div> 
+                        <div class="output-item soldering"><span>SOLDERING</span><span id="soldering-output">0</span></div> 
+                        <div class="head-count-separator">
+                            <div class="head-count-title">HEAD COUNT</div>
+                            <div class="output-item"><span>PLANT 2</span><span id="head-count-p2">0</span></div>
+                            <div class="output-item"><span>PLANT 7</span><span id="head-count-p7">0</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="moved-panels-group"> 
+                    <div class="panel production-summary-layer" style="padding: 25px 15px;">
+                        <div class="production-value-group" style="display: flex; gap: 0; align-items: center;">
+                            <div class="lv-value-panel" style="flex: 1; text-align: center;">
+                                <div class="panel-header" style="border-bottom: none; margin-bottom: 5px; justify-content: center; font-size: 0.95em; padding: 0; font-weight: 800;">PRODUCED QTY (Yesterday)</div>
+                                <div class="lv-value" style="font-size: 3em; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                    <i class="fa-solid fa-boxes-stacked" style="font-size: 0.45em; opacity: 0.5;"></i>
+                                    <span id="produced-qty-today-val">0</span>
+                                </div>
+                            </div>
+
+                            <div class="lv-value-panel" style="flex: 1; text-align: center; border-left: 2px solid var(--panel-border-color); border-right: 2px solid var(--panel-border-color);">
+                                <div class="panel-header" style="border-bottom: none; margin-bottom: 5px; justify-content: center; font-size: 0.95em; padding: 0; font-weight: 800;">PRODUCTION VALUE (Yesterday)</div>
+                                <div class="lv-value" style="font-size: 3em; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <i class="fa-solid fa-indian-rupee-sign" style="font-size: 0.5em; opacity: 0.6;"></i>
+                                    <span id="production-value-today">0</span>
+                                </div>
+                            </div>
+                            
+                            <div class="lv-value-panel" style="flex: 1; text-align: center;">
+                                <div class="panel-header" style="border-bottom: none; margin-bottom: 5px; justify-content: center; font-size: 0.95em; padding: 0; font-weight: 800;">PRODUCTION VALUE (Month)</div>
+                                <div class="lv-value" style="font-size: 3em; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <i class="fa-solid fa-calendar-days" style="font-size: 0.5em; opacity: 0.5;"></i>
+                                    <span id="production-value-yesterday">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel charts-panel">
+                        <div class="chart-container">
+                            <div class="chart-item chart-layered-bg">
+                                <div class="chart productivity-chart">
+                                    <canvas id="productivityChart"></canvas>
+                                    <span class="chart-value" id="productivity-value">0%</span>
+                                </div>
+                                <div class="chart-label"><i class="fa-solid fa-chart-pie"></i> PRODUCTIVITY</div>
+                            </div>
+
+                            <div class="chart-center-line"></div>
+
+                            <div class="chart-item chart-layered-bg">
+                                <div class="chart schedule-chart">
+                                    <canvas id="scheduleChart"></canvas>
+                                    <span class="chart-value" id="schedule-value">0%</span>
+                                </div>
+                                <div class="chart-label"><i class="fa-solid fa-tasks"></i> SCHEDULE AVG</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel cut-qty">
+                    <div class="panel-header"><i class="fa-solid fa-layer-group"></i> MACHINE WISE CUT'S HOUR QTY <span id="yesterday-date-display-cuts"></span></div> 
+                    <div class="table-responsive">
+                        <table class="activity-table">
+                            <thead>
+                                <tr style="text-align: center;">
+                                    <th style="text-align: left;">MACHINE NAME</th>
+                                    <th>SHIFT A</th>
+                                    <th>SHIFT B</th>
+                                    <th>SHIFT C</th>
+                                    <th>AVG</th>
+                                </tr>
+                            </thead>
+                            <tbody style="text-align: center;">
+                                <tr>
+                                    <td style="text-align: left; font-weight: 700;"><i class="fa-solid fa-robot" style="width: 20px; color: var(--accent-color-1);"></i> AUTO CRIMP</td>
+                                    <td id="auto-crimp-shift-a">0</td>
+                                    <td id="auto-crimp-shift-b">0</td>
+                                    <td id="auto-crimp-shift-c">0</td>
+                                    <td style="font-weight: 800; color: var(--accent-color-1); background: rgba(0, 86, 179, 0.05);" id="auto-crimp-average">0</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: left; font-weight: 700;"><i class="fa-solid fa-plug-circle-bolt" style="width: 20px; color: var(--accent-color-2);"></i> SEMI CRIMP</td>
+                                    <td id="semi-crimp-shift-a">0</td>
+                                    <td id="semi-crimp-shift-b">0</td>
+                                    <td id="semi-crimp-shift-c">0</td>
+                                    <td style="font-weight: 800; color: var(--accent-color-1); background: rgba(0, 86, 179, 0.05);" id="semi-crimp-average">0</td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align: left; font-weight: 700;"><i class="fa-solid fa-fire-burner" style="width: 20px; color: #ef4444;"></i> SOLDERING</td>
+                                    <td id="soldering-shift-a">0</td>
+                                    <td id="soldering-shift-b">0</td>
+                                    <td id="soldering-shift-c">0</td>
+                                    <td style="font-weight: 800; color: var(--accent-color-1); background: rgba(0, 86, 179, 0.05);" id="soldering-average">0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Head Count Average Summary at bottom of Cuts Panel -->
+                    <div class="head-count-summary mt-3" style="border-top: 1px solid var(--panel-border-color); padding-top: 15px;">
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                            <div class="output-item" style="margin-bottom: 0; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border: 1px solid rgba(37, 99, 235, 0.2); background: rgba(37, 99, 235, 0.03);"><span style="font-size: 0.7em; color: var(--text-color); opacity: 0.7;">PLANT 2 AVG HC</span><span id="avg-head-count-p2" style="font-size: 1.2em;">0</span></div>
+                            <div class="output-item" style="margin-bottom: 0; flex-direction: column; align-items: center; justify-content: center; padding: 8px; border: 1px solid rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.03);"><span style="font-size: 0.7em; color: var(--text-color); opacity: 0.7;">PLANT 7 AVG HC</span><span id="avg-head-count-p7" style="font-size: 1.2em;">0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="bottom-row-panels">
+                <div class="panel breakdown-time" onclick="openBreakdownPopup()" style="cursor: pointer;">
+                    <div class="panel-header"><i class="fa-solid fa-clock"></i> BREAKDOWN TIME <span id="yesterday-date-display-breakdown"></span></div> 
+                    <div class="breakdown-grid-container">
+                        <div class="breakdown-section daily-section">
+                            <div class="col-label daily-label">DAILY (Hrs)</div>
+                            <div class="breakdown-data-item"><span>MSF P2</span><span class="data-value" id="msf-plant-2">0.00</span></div>
+                            <div class="breakdown-data-item"><span>MSF P7</span><span class="data-value" id="msf-plant-7">0.00</span></div>
+                            <div class="breakdown-separator"></div>
+                            <div class="breakdown-data-item"><span>ASSEMBLY P2</span><span class="data-value" id="assembly-plant-2">0.00</span></div>
+                            <div class="breakdown-data-item"><span>ASSEMBLY P7</span><span class="data-value" id="assembly-plant-7">0.00</span></div>
+                        </div>
+
+                        <div class="breakdown-section monthly-section">
+                            <div class="col-label monthly-label">MONTHLY TOTAL (Hrs)</div>
+                            <div class="breakdown-data-item"><span>MSF P2</span><span class="data-value" id="m-total-msf-p2">0.00</span></div>
+                            <div class="breakdown-data-item"><span>MSF P7</span><span class="data-value" id="m-total-msf-p7">0.00</span></div>
+                            <div class="breakdown-separator"></div>
+                            <div class="breakdown-data-item"><span>ASSEMBLY P2</span><span class="data-value" id="m-total-assembly-p2">0.00</span></div>
+                            <div class="breakdown-data-item"><span>ASSEMBLY P7</span><span class="data-value" id="m-total-assembly-p7">0.00</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel trend-customer-panel">
+                    <div class="panel-header"><i class="fa-solid fa-chart-line"></i> CUSTOMER PRODUCTION OUTPUT TREND <span id="current-month-display"></span></div>
+                    <div class="customer-list-header">
+                        <span>NAME</span>
+                        <span>SCHEDULE</span>
+                        <span> OUTPUT(%)</span>
+                    </div>
+                    <div class="customer-breakdown-list" id="customer-breakdown-list">
+                        <div class="customer-item" style="display: none;"><span>HONDA</span><span class="customer-output">0</span><span class="customer-percentage">0%</span></div>
+                    </div>
+                </div>
+                
+                <div class="panel shortcut-panel">
+                    <div class="panel-header"><i class="fa-solid fa-chart-bar"></i> TREND DATA CHARTS</div>
+                    <div class="shortcut-grid">
+                        <div class="shortcut-item" data-chart="lv_production_value">LV PRODUCTION VALUE</div>
+                        <div class="shortcut-item" data-chart="productivity_schedule">PRODUCTIVITY & SCHEDULE</div>
+                        <div class="shortcut-item" data-chart="cuts_average">SHIFT BREAKDOWN AVERAGE</div>
+                        <div class="shortcut-item" data-chart="machine_output_daily">MACHINE OUTPUT (DAILY)</div>
+                        <div class="shortcut-item" data-chart="msf_breakdown_daily">MSF BREAKDOWN (DAILY)</div>
+                        <div class="shortcut-item" data-chart="msf_breakdown">MSF BREAKDOWN (MONTHLY)</div>
+                        <div class="shortcut-item" data-chart="assembly_breakdown_daily">ASSEMBLY BREAKDOWN (DAILY)</div>
+                        <div class="shortcut-item" data-chart="assembly_breakdown">ASSEMBLY BREAKDOWN (MONTHLY)</div>
+                        <div class="shortcut-item" id="upload-customer-trend-btn">UPLOAD CUSTOMER TREND</div>
+                        <input type="file" id="customerTrendFileInput" accept=".xlsx, .xls" style="display: none;">
+
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="password-prompt-modal" class="modal">
+        <div class="modal-content update-modal-content small-modal">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-lock"></i> AUTHENTICATION REQUIRED</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="password-prompt-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <form id="auth-form" class="password-form">
+                    <input type="hidden" id="auth-action-type">
+                    <label for="auth-password-input" class="full-width-label">Enter Password to Proceed:</label>
+                    <input type="password" id="auth-password-input" class="modal-input" required>
+                    <p id="auth-error-message" style="color: var(--error-color); margin-top: 10px; display: none; text-align: center;">Incorrect Password.</p>
+                    <p id="admin-password-error-message" class="text-danger small mt-2 hidden">Incorrect password.</p>
+                    <div class="modal-actions full-width">
+                        <button type="submit" class="control-btn">SUBMIT</button>
+                        <button type="button" class="control-btn cancel-modal-btn" style="background-color: var(--accent-color-3);" data-modal="password-prompt-modal">CANCEL</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div id="chart-trend-update-modal" class="modal">
+        <div class="modal-content update-modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-file-upload"></i> CHART TREND DATA UPDATE</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="chart-trend-update-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-controls-panel">
+                    <button class="control-btn" id="upload-chart-trend-btn">UPLOAD EXCEL FILE</button>
+                    <span id="chart-trend-upload-status" class="upload-status"></span>
+                </div>
+                
+                <form id="chart-trend-update-form" class="update-form">
+                    <div class="trend-data-list" id="chart-trend-data-list">
+                        <div class="section-title"><i class="fa-solid fa-list"></i> Historical Data Points</div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="control-btn" id="reset-chart-trend-btn" style="background-color: var(--warning-color); margin-right: auto;">RESET FORM</button>
+                        <button type="button" class="control-btn" id="add-chart-trend-item-btn">ADD DATA POINT</button>
+                        <button type="submit" class="control-btn" id="save-chart-trend-btn">SAVE CHART DATA</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="daily-update-modal" class="modal">
+        <div class="modal-content update-modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-edit"></i> DAILY DATA UPDATE <span id="daily-update-date-display"></span> <span id="daily-draft-indicator" class="draft-status" style="display: none;">(Draft Saved)</span></h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="daily-update-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-controls-panel">
+                    <button class="control-btn" id="upload-daily-btn">UPLOAD EXCEL FILE</button>
+                    <span id="daily-upload-status" class="upload-status"></span>
+                </div>
+                <form id="daily-update-form" class="update-form">
+                    <div class="modal-field-grid">
+                        <label for="lv_production_value">LV Production Value:</label>
+                        <input type="number" id="lv_production_value" name="lv_production_value" class="modal-input" step="any">
+
+                        <label for="produced_qty_daily">Produced Qty (Daily):</label>
+                        <input type="number" id="produced_qty_daily" name="produced_qty_daily" class="modal-input">
+                        
+                        <label for="productivity_value">Productivity (%):</label>
+                        <input type="number" id="productivity_value" name="productivity_value" class="modal-input" step="any" min="0" max="100">
+                        
+                        <label for="schedule_average">Schedule Avg (%):</label>
+                        <input type="number" id="schedule_average" name="schedule_average" class="modal-input" step="any" min="0" max="100">
+                        
+                        <label for="production_value_month">Prod. Value (Month):</label>
+                        <input type="number" id="production_value_month" name="production_value_month" class="modal-input" step="any">
+                        
+                        <label for="head_count_p2">Head Count P2:</label>
+                        <input type="number" id="head_count_p2" name="head_count_p2" class="modal-input">
+
+                        <label for="head_count_p7">Head Count P7:</label>
+                        <input type="number" id="head_count_p7" name="head_count_p7" class="modal-input">
+
+                        <label for="input_man_hours_msf">Input MH MSF:</label>
+                        <input type="number" id="input_man_hours_msf" name="input_man_hours_msf" class="modal-input" step="any">
+
+                        <label for="output_man_hours_msf">Output MH MSF:</label>
+                        <input type="number" id="output_man_hours_msf" name="output_man_hours_msf" class="modal-input" step="any">
+
+                        <label for="input_man_hours_assy">Input MH ASSY:</label>
+                        <input type="number" id="input_man_hours_assy" name="input_man_hours_assy" class="modal-input" step="any">
+
+                        <label for="output_man_hours_assy">Output MH ASSY:</label>
+                        <input type="number" id="output_man_hours_assy" name="output_man_hours_assy" class="modal-input" step="any">
+
+                        <label>MSF Efficiency:</label>
+                        <input type="text" id="msf_efficiency_modal" class="modal-input" readonly style="background-color: #f0f0f0;">
+
+                        <label>ASSY Efficiency:</label>
+                        <input type="text" id="assy_efficiency_modal" class="modal-input" readonly style="background-color: #f0f0f0;">
+                    </div>
+
+                    <div class="section-title"><i class="fa-solid fa-industry"></i> MACHINE TOTAL OUTPUT (DAILY)</div>
+                    <div class="modal-field-grid">
+                        <label for="auto_crimp_output">Auto Crimp Output:</label>
+                        <input type="number" id="auto_crimp_output" name="auto_crimp_output" class="modal-input">
+                        
+                        <label for="semi_crimp_output">Semi Crimp Output:</label>
+                        <input type="number" id="semi_crimp_output" name="semi_crimp_output" class="modal-input">
+                        
+                        <label for="soldering_output">Soldering Output:</label>
+                        <input type="number" id="soldering_output" name="soldering_output" class="modal-input">
+                    </div>
+
+                    <div class="section-title"><i class="fa-solid fa-layer-group"></i> MACHINE WISE CUT'S HOUR QTY</div>
+                    <div class="table-responsive">
+                        <table class="activity-table" style="margin-top: 10px;">
+                            <thead>
+                                <tr style="text-align: center;">
+                                    <th style="text-align: left;">MACHINE</th>
+                                    <th>SHIFT A</th>
+                                    <th>SHIFT B</th>
+                                    <th>SHIFT C</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">AUTO CRIMP</td>
+                                    <td><input type="number" id="auto_crimp_shift_a" name="auto_crimp_shift_a" class="modal-input" style="padding: 5px;"></td>
+                                    <td><input type="number" id="auto_crimp_shift_b" name="auto_crimp_shift_b" class="modal-input" style="padding: 5px;"></td>
+                                    <td><input type="number" id="auto_crimp_shift_c" name="auto_crimp_shift_c" class="modal-input" style="padding: 5px;"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">SEMI CRIMP</td>
+                                    <td><input type="number" id="semi_crimp_shift_a" name="semi_crimp_shift_a" class="modal-input" style="padding: 5px;"></td>
+                                    <td><input type="number" id="semi_crimp_shift_b" name="semi_crimp_shift_b" class="modal-input" style="padding: 5px;"></td>
+                                    <td><input type="number" id="semi_crimp_shift_c" name="semi_crimp_shift_c" class="modal-input" style="padding: 5px;"></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">SOLDERING</td>
+                                    <td><input type="number" id="soldering_shift_a" name="soldering_shift_a" class="modal-input" style="padding: 5px;"></td>
+                                    <td><input type="number" id="soldering_shift_b" name="soldering_shift_b" class="modal-input" style="padding: 5px;"></td>
+                                    <td><input type="number" id="soldering_shift_c" name="soldering_shift_c" class="modal-input" style="padding: 5px;"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="section-title"><i class="fa-solid fa-stopwatch"></i> DAILY BREAKDOWN TIME (Hours)</div>
+                    <div class="breakdown-entry-grid">
+                        <div class="col-label">MSF</div>
+                        <div class="modal-field">
+                            <label for="msf_plant_2">P2:</label>
+                            <input type="number" id="msf_plant_2" name="msf_plant_2" class="modal-input" step="any">
+                        </div>
+                        <div class="modal-field">
+                            <label for="msf_plant_7">P7:</label>
+                            <input type="number" id="msf_plant_7" name="msf_plant_7" class="modal-input" step="any">
+                        </div>
+
+                        <div class="col-label">ASSEMBLY</div>
+                        <div class="modal-field">
+                            <label for="assembly_plant_2">P2:</label>
+                            <input type="number" id="assembly_plant_2" name="assembly_plant_2" class="modal-input" step="any">
+                        </div>
+                        <div class="modal-field">
+                            <label for="assembly_plant_7">P7:</label>
+                            <input type="number" id="assembly_plant_7" name="assembly_plant_7" class="modal-input" step="any">
+                        </div>
+                    </div>
+
+                    <div class="section-title"><i class="fa-solid fa-calculator"></i> MONTHLY TOTALS (for Chart Trend)</div>
+                    <div class="breakdown-entry-grid">
+                        <div class="col-label">MSF Total</div>
+                        <div class="modal-field">
+                            <label for="m_total_msf_p2">P2:</label>
+                            <input type="number" id="m_total_msf_p2" name="m_total_msf_p2" class="modal-input" step="any">
+                        </div>
+                        <div class="modal-field">
+                            <label for="m_total_msf_p7">P7:</label>
+                            <input type="number" id="m_total_msf_p7" name="m_total_msf_p7" class="modal-input" step="any">
+                        </div>
+
+                        <div class="col-label">Assembly Total</div>
+                        <div class="modal-field">
+                            <label for="m_total_assembly_p2">P2:</label>
+                            <input type="number" id="m_total_assembly_p2" name="m_total_assembly_p2" class="modal-input" step="any">
+                        </div>
+                        <div class="modal-field">
+                            <label for="m_total_assembly_p7">P7:</label>
+                            <input type="number" id="m_total_assembly_p7" name="m_total_assembly_p7" class="modal-input" step="any">
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="control-btn" id="reset-daily-btn" style="background-color: var(--warning-color); margin-right: auto;">RESET FORM</button>
+                        <button type="submit" class="control-btn" id="save-daily-btn">SAVE DAILY DATA</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="trend-update-modal" class="modal">
+        <div class="modal-content update-modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-pen-to-square"></i> TREND DATA UPDATE <span id="trend-update-month-display"></span> <span id="trend-draft-indicator" class="draft-status" style="display: none;">(Draft Saved)</span></h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="trend-update-modal">X</button>
+            </div>
+            <div class="modal-body">
+                 <div class="modal-controls-panel">
+                    <button class="control-btn" id="upload-trend-btn">UPLOAD EXCEL FILE</button>
+                    <span id="trend-upload-status" class="upload-status"></span>
+                </div>
+                
+                <form id="trend-update-form" class="update-form">
+                    <input type="text" id="trend-search-input" class="modal-input" placeholder="Search Customer..." style="margin-bottom: 10px;">
+                    <div class="trend-data-list" id="trend-data-list">
+                        <div class="section-title"><i class="fa-solid fa-list"></i> Customer Breakdown List</div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="control-btn" id="reset-trend-btn" style="background-color: var(--warning-color); margin-right: auto;">RESET FORM</button>
+                        <button type="button" class="control-btn" id="add-trend-item-btn">ADD CUSTOMER</button>
+                        <button type="submit" class="control-btn" id="save-trend-btn">SAVE TREND DATA</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="restore-backup-modal" class="modal">
+        <div class="modal-content update-modal-content small-modal">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> RESTORE BACKUP</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="restore-backup-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <div id="backup-list" class="backup-list-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="password-modal" class="modal">
+        <div class="modal-content update-modal-content small-modal">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-key"></i> CHANGE PASSWORD</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="password-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <form id="change-password-form" class="password-form">
+                    <label for="current-password-input" class="full-width-label">Current Password:</label>
+                    <input type="password" id="current-password-input" class="modal-input" required>
+                    <label for="new-password-input" class="full-width-label">New Password:</label>
+                    <input type="password" id="new-password-input" class="modal-input" required>
+                    <p id="change-password-error-message" class="text-danger small mt-2 hidden">Incorrect password.</p>
+                    <div class="modal-actions full-width">
+                        <button type="submit" class="control-btn">SET NEW PASSWORD</button>
+                        <button type="button" class="control-btn cancel-modal-btn" style="background-color: var(--warning-color);" data-modal="password-modal">CANCEL</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div id="chart-modal" class="modal">
+        <div class="modal-content chart-modal-content">
+            <div class="modal-header chart-modal-header">
+                <span id="chart-title"><i class="fa-solid fa-chart-area"></i> DATA TREND CHART</span>
+                <div class="chart-controls-panel">
+                    <div style="display: flex; align-items: center; gap: 5px; margin-right: 15px;">
+                        <label for="chart-start-date" style="font-size: 0.9em; font-weight: 600;">From:</label>
+                        <input type="date" id="chart-start-date" class="modal-input" style="padding: 5px; width: auto; font-size: 0.9em;">
+                        <label for="chart-end-date" style="font-size: 0.9em; font-weight: 600;">To:</label>
+                        <input type="date" id="chart-end-date" class="modal-input" style="padding: 5px; width: auto; font-size: 0.9em;">
+                        <button type="button" class="control-btn" id="reset-chart-filter-btn" style="padding: 5px 10px; font-size: 0.8em; background-color: var(--accent-color-3);" title="Reset Filter"><i class="fa-solid fa-rotate-left"></i></button>
+                    </div>
+                    <span id="upload-status" class="upload-status"></span>
+                    <button type="button" class="control-btn" id="toggle-chart-type-btn" style="background-color: var(--accent-color-1); margin-right: 10px;" title="Toggle Chart Type"><i class="fa-solid fa-chart-line"></i></button>
+                    <button type="button" class="control-btn" id="export-chart-csv-btn" style="background-color: var(--success-color); margin-right: 10px;"><i class="fa-solid fa-file-csv"></i> EXPORT CSV</button>
+                    <button type="button" class="control-btn close-chart-btn" id="close-chart-btn">X</button>
+                </div>
+            </div>
+            <div class="modal-body chart-modal-body">
+                <div class="chart-canvas-container">
+                    <canvas id="largeTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partwise Output Modal -->
+    <div id="partwise-modal" class="modal">
+        <div class="modal-content update-modal-content" style="max-width: 850px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-list-check"></i> PARTWISE PRODUCTION OUTPUT</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="partwise-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-controls-panel" style="display: flex; gap: 10px; margin-bottom: 15px; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; gap: 10px;">
+                        <button class="control-btn" id="upload-partwise-btn"><i class="fa-solid fa-file-upload"></i> UPLOAD DATA</button>
+                        <button class="control-btn" id="export-partwise-btn" style="background-color: var(--success-color);"><i class="fa-solid fa-file-excel"></i> EXPORT EXCEL</button>
+                    </div>
+                    <div id="partwise-search-wrapper" style="position: relative; display: flex; align-items: center; justify-content: flex-end;">
+                        <input type="text" id="partwise-search-input" class="modal-input" placeholder="Search Part No or Customer..." 
+                               style="width: 0; padding: 0; border: none; margin: 0; transition: all 0.3s ease; opacity: 0; pointer-events: none; height: 35px;">
+                        <i class="fa-solid fa-search" id="partwise-search-trigger" style="cursor: pointer; font-size: 1.2rem; color: var(--accent-color-1); margin-left: 8px;"></i>
+                    </div>
+                    <input type="file" id="partwiseFileInput" accept=".xlsx, .xls" style="display: none;">
+                </div>
+                <div class="table-responsive">
+                    <table class="activity-table" id="partwise-table">
+                        <thead>
+                            <tr>
+                                <th>Customer Name</th>
+                                <th>Part No</th>
+                                <th>Schedule</th>
+                                <th>complet output %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="partwise-table-body"></tbody>
+                        <tfoot id="partwise-table-foot"></tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="comparison-modal" class="modal">
+        <div class="modal-content update-modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-right-left"></i> DAILY DATA COMPARISON</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="comparison-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <div class="comparison-table">
+                    <div class="comparison-header">
+                        <span>METRIC</span>
+                        <span id="comparison-today-header">TODAY</span>
+                        <span id="comparison-yesterday-header">YESTERDAY</span>
+                        <span>DIFFERENCE</span>
+                    </div>
+                    <div id="comparison-data-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmation-modal" class="modal">
+        <div class="modal-content update-modal-content small-modal">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-circle-question"></i> CONFIRM ACTION</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="confirmation-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmation-message" style="margin-bottom: 20px; font-size: 1.1em; text-align: center;"></p>
+                <div class="modal-actions full-width">
+                    <button type="button" class="control-btn" id="confirm-action-btn">CONFIRM</button>
+                    <button type="button" class="control-btn cancel-modal-btn" style="background-color: var(--accent-color-3);" data-modal="confirmation-modal">CANCEL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Drilldown Modal -->
+    <div id="customer-drilldown-modal" class="modal">
+        <div class="modal-content update-modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2 id="drilldown-title">CUSTOMER DETAIL</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="customer-drilldown-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="activity-table" id="drilldown-table">
+                        <thead>
+                            <tr>
+                                <th>Part No</th>
+                                <th>Plant</th>
+                                <th>Schedule</th>
+                                <th>Total Output</th>
+                                <th>Status (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="drilldown-table-body"></tbody>
+                    </table>
+                </div>
+                <div id="customer-daily-output-chart-container" class="chart-container mt-4" style="height: 300px; margin-top: 20px;">
+                    <canvas id="customer-daily-output-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Modal -->
+    <div id="reports-modal" class="modal">
+        <div class="modal-content update-modal-content"> <!-- Reusing existing modal styles -->
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-file-alt"></i> Activity Reports</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="reports-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <!-- Filter controls -->
+                <div class="modal-controls-panel" style="display: flex; gap: 10px; align-items: center; margin-bottom: 15px;">
+                    <label for="historyFilterStart" style="color: var(--text-color);">From:</label>
+                    <input type="date" id="historyFilterStart" class="modal-input" style="width: auto;">
+                    <label for="historyFilterEnd" style="color: var(--text-color);">To:</label>
+                    <input type="date" id="historyFilterEnd" class="modal-input" style="width: auto;">
+                    <button id="applyHistoryFilterBtn" class="control-btn">Filter</button>
+                    <button id="resetHistoryFilterBtn" class="control-btn" style="background-color: var(--warning-color);">Reset</button>
+                </div>
+                <!-- Table -->
+                <div style="max-height: 60vh; overflow-y: auto;">
+                    <table class="activity-table" id="activityHistoryTable">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Activity Type</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityHistoryTableBody">
+                            <!-- Content will be loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breakdown Detail Popup Modal -->
+    <div id="breakdown-detail-modal" class="modal">
+        <div class="modal-content update-modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-clock"></i> BREAKDOWN & MAN HOURS DETAIL</h2>
+                <button type="button" class="control-btn close-modal-btn" data-modal="breakdown-detail-modal">X</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-controls-panel">
+                    <select id="breakdown-dept-filter" class="modal-input" style="width: auto;" onchange="filterBreakdownTable()">
+                        <option value="ALL">All Departments</option>
+                        <option value="MSF">Machine Shop (MSF)</option>
+                        <option value="ASSY">Assembly (ASSY)</option>
+                    </select>
+                    <button class="control-btn" id="upload-breakdown-detail-btn" style="margin-left: 10px;"><i class="fa-solid fa-file-upload"></i> UPLOAD DATA</button>
+                    <span id="breakdown-detail-upload-status" class="upload-status" style="margin-left: 10px;"></span>
+                </div>
+                <div class="table-responsive">
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Department</th>
+                                <th>Down Hours</th>
+                                <th>Input Man Hours</th>
+                                <th>Output Man Hours</th>
+                                <th>Efficiency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="breakdown-detail-body">
+                            <!-- Populated via script -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer mt-3 pt-3 border-top text-end">
+                <button type="button" class="control-btn" onclick="closeModal('breakdown-detail-modal')">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="breakdownDetailFileInput" accept=".xlsx, .xls" style="display: none;">
+
+    <script src="script.js?v=2.0"></script>
+</body>
+</html>

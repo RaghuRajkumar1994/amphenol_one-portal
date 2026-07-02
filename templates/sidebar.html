@@ -1,0 +1,79 @@
+<nav class="sidebar d-none d-lg-block">
+    <div class="p-4 mb-2">
+        <div class="d-flex align-items-center gap-2" style="cursor: pointer;" onclick="window.location.href='/'">
+            <div class="bg-primary rounded-3 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                <i class="fa-solid fa-shield-halved text-white" style="font-size: 0.9rem;"></i>
+            </div>
+            <div>
+                <span class="fw-bold text-dark h5 mb-0" style="letter-spacing: -0.5px;">MIS Admin</span>
+            </div>
+        </div>
+    </div>
+    <ul class="nav flex-column">
+        {% if user == 'admin' or 'daily_report' in user_permissions %}
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'daily_report' }}" href="{{ url_for('daily_report') }}">
+                <i class="fa-solid fa-chart-pie icon-reports"></i> <span>MIS Reports</span>
+            </a>
+        </li>
+        {% endif %}
+        {% if user == 'admin' or 'sales_forecast' in user_permissions %}
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'sales_forecast' }}" href="{{ url_for('sales_forecast') }}">
+                <i class="fa-solid fa-arrow-trend-up icon-forecast"></i> <span>IFIL Forecast</span>
+            </a>
+        </li>
+        {% endif %}
+        {% if user == 'admin' or 'production' in user_permissions %}
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'production_dashboard' }}" href="{{ url_for('production_dashboard') }}">
+                <i class="fa-solid fa-industry icon-prod"></i> <span>Production Dashboard</span>
+            </a>
+        </li>
+        {% endif %}
+        {% if user == 'admin' or 'live_dashboard' in user_permissions %}
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'live_dashboard' }}" href="{{ url_for('live_dashboard') }}">
+                <i class="fa-solid fa-tower-broadcast icon-dashboard"></i> <span>Live Dashboard</span>
+            </a>
+        </li>
+        {% endif %}
+        {% if user == 'admin' or 'scrap' in user_permissions %}
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'scrap_analytics' }}" href="{{ url_for('scrap_analytics') }}">
+                <i class="fa-solid fa-recycle icon-hr"></i> <span>Scrap Analytics</span>
+            </a>
+        </li>
+        {% endif %}
+        {% if user == 'admin' or 'maintenance' in user_permissions %}
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'maintenance_dashboard' }}" href="{{ url_for('maintenance_dashboard') }}">
+                <i class="fa-solid fa-screwdriver-wrench icon-quality"></i> <span>Maintenance</span>
+            </a>
+        </li>
+        {% endif %}
+        {% if user == 'admin' or 'dataentry' in user_permissions %}
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'data_entry_page' }}" href="{{ url_for('data_entry_page') }}">
+                <i class="fa-solid fa-file-pen icon-entry"></i> <span>Data Entry</span>
+            </a>
+        </li>
+        {% endif %}
+        {% if user == 'admin' %}
+        <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'admin_panel' }}" href="{{ url_for('admin_panel') }}">
+                <i class="fa-solid fa-user-shield icon-admin"></i> <span>Admin Panel</span>
+                <span id="pending-badge-sidebar" class="badge rounded-pill bg-danger ms-auto {{ 'd-none' if (pending_reset_count | default(0)) == 0 }}">
+                    {{ pending_reset_count | default(0) }}
+                </span>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+    
+    <div class="mt-auto p-4 border-top border-white border-opacity-10">
+        <a class="nav-link text-danger p-0 opacity-75" href="/logout">
+            <i class="fa-solid fa-right-from-bracket me-2"></i> <span>Sign Out</span>
+        </a>
+    </div>
+</nav>
